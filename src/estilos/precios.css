@@ -187,3 +187,8 @@
     grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
   }
 }
+
+/* De noche, lo elegido se enciende en vez de hundirse. */
+[data-theme='dark'] .familia-elige__puesta {
+  background: color-mix(in srgb, var(--a-tinta) 17%, transparent);
+}
