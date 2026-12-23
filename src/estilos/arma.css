@@ -20,6 +20,7 @@
   backdrop-filter: blur(var(--a-blur-tarjeta)) saturate(var(--a-sat-cristal));
 }
 .arma__paso {
+  container-type: inline-size;
   padding-block: 18px;
   border-top: 1px solid var(--a-raya);
 }
@@ -61,7 +62,9 @@
   background: none;
   color: var(--a-tinta);
   font: inherit;
-  font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+  /* Un nombre largo se hace más chico para verse entero. */
+  font-size: min(clamp(1.75rem, 2.5vw, 2.35rem), calc(100cqw / var(--largo, 10) / 0.47));
+  line-height: 1.45;
   font-weight: 290;
   letter-spacing: -0.045em;
   transition: border-color 0.2s;

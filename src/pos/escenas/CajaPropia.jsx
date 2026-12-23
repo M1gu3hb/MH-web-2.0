@@ -110,8 +110,20 @@ export default function CajaPropia({ nombre, venta, nota = 'Caja 1 · 13:41' }) 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [folio]);
 
-  const cobrar = () => {
+  /* El botón que se tocó desaparece con la cuenta: el teclado sigue en el de al lado, no vuelve al principio de la página. */
+  const siguiente = useRef(null);
+  const carta = useRef(null);
+  const conTeclado = useRef(false);
+  const cuando = (e) => (conTeclado.current = e.detail === 0);
+  useEffect(() => {
+    if (!conTeclado.current) return;
+    conTeclado.current = false;
+    (folio ? siguiente.current?.querySelector('button.cp-ancho, .cp-ancho') : carta.current?.querySelector('button'))?.focus({ preventScroll: true });
+  }, [folio]);
+
+  const cobrar = (e) => {
     if (!total || cobrando) return;
+    cuando(e);
     const fin = () => {
       cerrar();
       reiniciar();
@@ -121,7 +133,8 @@ export default function CajaPropia({ nombre, venta, nota = 'Caja 1 · 13:41' }) 
     if (pago === 'tarjeta') correr([[0, 'entra'], [1100, 'espera'], [2600, 'pliega'], [3300, 'listo'], [3900, fin]]);
     else correr([[0, 'entra'], [300, () => setContar(true)], [650, 'cambio'], [2100, 'pliega'], [2800, 'listo'], [3300, fin]]);
   };
-  const otra = () => {
+  const otra = (e) => {
+    cuando(e);
     apagar();
     nueva();
   };
@@ -133,7 +146,7 @@ export default function CajaPropia({ nombre, venta, nota = 'Caja 1 · 13:41' }) 
         <h3 style={{ '--largo': Math.max(8, nombre.length) }}>{nombre}</h3>
       </Suelta>
 
-      <div className="cp-carta" role="group" aria-label="Productos" inert={ticket || cobrando ? true : undefined}>
+      <div ref={carta} className="cp-carta" role="group" aria-label="Productos" inert={ticket || cobrando ? true : undefined}>
         {productos.map((p, i) => {
           const n = cuenta[p.id] ?? 0;
           return (
@@ -150,7 +163,7 @@ export default function CajaPropia({ nombre, venta, nota = 'Caja 1 · 13:41' }) 
 
       <Tarjeta i={4} hueco="cp-venta" destacada>
         {ticket ? (
-          <div className="cp-papel">
+          <div ref={siguiente} className="cp-papel">
             <Impresion control={impresora} etiqueta={`Ticket de ${nombre}`} nombre="Impresora de la barra" papel={<PapelImpreso partes={partes} suyo />} />
             <Boton onClick={otra} className="cp-ancho">Nueva venta</Boton>
           </div>

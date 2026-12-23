@@ -6,7 +6,7 @@ const trae = (src) => {
   if (!guardadas.has(src)) {
     const img = new Image();
     img.src = src;
-    guardadas.set(src, img.decode().then(() => img));
+    guardadas.set(src, img.decode().then(() => img, () => null));
   }
   return guardadas.get(src);
 };
@@ -20,5 +20,5 @@ export async function rotulosDe(nombre = null) {
     return base;
   }
   const [logo, tinta] = await Promise.all([trae('/mpos/marca/morphiq-full-oscuro-sin-fondo.svg'), trae('/mpos/marca/morphiq-ticket-una-tinta-icon.svg'), letras()]);
-  return { ...base, logo, tinta, soloLogo: true };
+  return { ...base, logo, tinta, soloLogo: Boolean(logo) };
 }

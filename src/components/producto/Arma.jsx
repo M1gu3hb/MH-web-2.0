@@ -157,7 +157,7 @@ export default function Arma({ paleta, alCambiarPaleta }) {
 
   const control = {
     nombre: (
-      <input id={`${id}-nombre`} className="arma__nombre" type="text" value={escrito} maxLength={18} placeholder="Tu negocio" autoComplete="off" autoCapitalize="words" spellCheck="false" enterKeyHint="done" onChange={(e) => setEscrito(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
+      <input id={`${id}-nombre`} className="arma__nombre" style={{ '--largo': Math.max(10, escrito.length) }} type="text" value={escrito} maxLength={28} placeholder="Tu negocio" autoComplete="off" autoCapitalize="words" spellCheck="false" enterKeyHint="done" onChange={(e) => setEscrito(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
     ),
     color: <Colores nombre={`${id}-color`} elegido={color} libre={libre} alElegir={elegir} alMezclar={mezclar} />,
     estilo: <Estilos nombre={`${id}-estilo`} elegido={estilo} alElegir={setEstilo} />,
