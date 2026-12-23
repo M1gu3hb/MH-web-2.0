@@ -1,0 +1,44 @@
+/** Un proyecto: su pantalla usándose dentro del cristal de la casa y, abajo, lo que es. Lo de adentro es del cliente: no se toca. */
+import { Link } from 'react-router-dom';
+import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons';
+
+import { rutaProyecto } from '../../content/proyectos';
+import { DemoProyecto } from '../proyectos';
+import { Icono } from './Icono';
+import { Llega } from './index';
+import '../../estilos/proyectos.css';
+
+/** La pantalla del proyecto. La imagen se ve primero y se queda si se pidió menos movimiento; la demostración llega encima. */
+export function Muestra({ proyecto, pronto = false, alt }) {
+  return (
+    <span className="muestra">
+      <span className="muestra__hueco">
+        {proyecto.imagen && proyecto.slug !== 'morphiqpos' && <img src={proyecto.imagen} alt={alt ?? `Maqueta del proyecto ${proyecto.nombre}`} loading={pronto ? 'eager' : 'lazy'} width="760" height="480" />}
+        <DemoProyecto slug={proyecto.slug} pronto={pronto} />
+      </span>
+    </span>
+  );
+}
+
+export function Proyecto({ proyecto, i = 0, grande = false, nivel: N = 'h3' }) {
+  return (
+    <Llega as="article" i={i} className={`proyecto ${grande ? 'proyecto--grande' : ''}`}>
+      <Link to={rutaProyecto(proyecto.slug)}>
+        <Muestra proyecto={proyecto} />
+        <div className="proyecto__texto">
+          <p className="proyecto__industria">{proyecto.industria}</p>
+          <N className="proyecto__nombre">
+            {proyecto.nombre}
+            <span className="proyecto__ver"><span>Ver el caso</span> <Icono i={ArrowUpRight01Icon} t={22} trazo={1.4} /></span>
+          </N>
+          <p className="proyecto__tipo">{proyecto.tipo}</p>
+          <p className="proyecto__resumen">{proyecto.resumen}</p>
+          {grande && proyecto.resultado && <p className="proyecto__resultado">{proyecto.resultado}</p>}
+          <ul className="proyecto__etiquetas">
+            {proyecto.etiquetas.slice(0, grande ? 4 : 3).map((e) => <li key={e}>{e}</li>)}
+          </ul>
+        </div>
+      </Link>
+    </Llega>
+  );
+}

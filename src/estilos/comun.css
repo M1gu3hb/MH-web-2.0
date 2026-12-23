@@ -69,6 +69,10 @@
 .t2 .fuerte {
   font-weight: 470;
 }
+.fuerte {
+  font-style: normal;
+  font-weight: 560;
+}
 .guia {
   font-size: var(--letra-guia);
   line-height: 1.5;
@@ -311,6 +315,23 @@ html[data-tema-cambia]::view-transition-new(root) {
   line-height: 1;
   letter-spacing: -0.045em;
   font-weight: 280;
+}
+
+/* ── Objetos 3D ────────────────────────────────────────────── */
+.objeto {
+  display: block;
+  aspect-ratio: 1;
+}
+.objeto img {
+  width: 100%;
+  height: 100%;
+}
+.objeto__noche,
+[data-theme='dark'] .objeto__dia {
+  display: none;
+}
+[data-theme='dark'] .objeto__noche {
+  display: block;
 }
 
 /* ── Preguntas ─────────────────────────────────────────────── */

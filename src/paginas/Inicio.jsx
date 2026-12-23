@@ -1,47 +1,30 @@
 /**
- * La home deja de ser un recorrido de 9 secciones y pasa a ser un
- * distribuidor: responde en pocos segundos qué es Morphiq y manda a cada
- * visitante a lo suyo.
- *
- * El orden contesta, en este orden, las preguntas que se hace alguien que
- * acaba de llegar:
- *   qué hacen → ¿es para mí? → ¿son buenos? → ¿me alcanza? → ¿cómo trabajan?
- *   → ¿quién está detrás? → dudas → me interesa.
- *
- * Cada bloque de la home es un resumen con salida a su página. Nada se
- * cuenta aquí completo: para eso están las páginas.
+ * ============================================================
+ * INICIO
+ * ============================================================
+ * El símbolo de Morphiq en metal; el punto de venta funcionando; lo que se puede pedir; trabajo que está en línea; los precios
+ * a la vista; cómo se trabaja y con quién. Los textos son los de siempre (src/content, src/config/pricing.js).
  */
-
+import { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Check } from 'lucide-react';
-import {
-  Acordeon,
-  BotonPrincipal,
-  BotonSecundario,
-  Contenedor,
-  Precio,
-  Seccion,
-  Statement,
-  TarjetaProyecto,
-  TituloSeccion,
-} from '../components/ui';
-import { CampoPuntos, MarcoExpansivo, Reveal } from '../components/reactbits';
-import { Escala, Lateral, Secuencia } from '../components/motion';
-import { TarjetaSolucion } from '../components/ui/TarjetaSolucion';
-import { Presentacion } from '../components/ui/Presentacion';
-import { PortadaHero } from '../components/hero/PortadaHero';
-import { SeccionPosInicio } from '../components/pos/SeccionPosInicio';
-import { Seo, nodoPagina, nodoPreguntas } from '../lib/seo';
-import { SERVICIOS } from '../content/servicios';
-import { PROYECTOS_DESTACADOS, rutaProyecto } from '../content/proyectos';
-import { ANCLAS_HOME } from '../config/pricing';
-import { RUTAS } from '../config/rutas';
-import { CONTACT, PREGUNTAS_INICIO } from '../content';
+import { ArrowRight02Icon, ArrowUpRight01Icon, Mail01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
 
-/* El title y la description de la home son los de producción; se respetan
-   para no cambiar una decisión de posicionamiento dentro de un rediseño. Si
-   se quiere alinearlos con el nuevo H1, se cambia aquí y en index.html, que
-   son los dos únicos sitios donde viven. */
+import Simbolo from '../components/inicio/Simbolo';
+import { Objeto } from '../components/producto/Objeto';
+import { useCerca } from '../components/producto/useVista';
+import { Boton, Cabeza, Cierre, Icono, Llega, MarcaMorphiq, MarcaPos, Pasos, Precio, Preguntas, RUTAS, Seccion, Titulo, contactoCon } from '../components/piezas';
+import { Proyecto } from '../components/piezas/Proyecto';
+import { ANCLAS_HOME } from '../config/pricing';
+import { ABOUT, CONTACT, HERO, PREGUNTAS_INICIO } from '../content';
+import { POS_INICIO } from '../content/morphiqpos';
+import { PROYECTOS_DESTACADOS } from '../content/proyectos';
+import { SERVICIOS } from '../content/servicios';
+import { gmailUrl } from '../lib/correo';
+import { Seo, nodoPagina, nodoPreguntas } from '../lib/seo';
+import '../estilos/inicio.css';
+
+const PosInicio = lazy(() => import('../components/inicio/PosInicio'));
+
 const TITLE = 'Morphiq | Digitalizamos la operación de tu negocio en CDMX';
 const DESC =
   'Diseñamos y construimos páginas web, puntos de venta, CRM y automatizaciones para negocios de la Ciudad de México, con precio cerrado antes de empezar.';
@@ -53,219 +36,194 @@ const PROCESO_CORTO = [
   { titulo: 'Sale en línea', cuerpo: 'Publicación, capacitación y acompañamiento los primeros días.' },
 ];
 
+const FRENTES = [
+  ['Páginas web', RUTAS.paginasWeb],
+  ['Sistemas', RUTAS.sistemas],
+  ['CRM', RUTAS.crmAutomatizacion],
+  ['Automatización', RUTAS.crmAutomatizacion],
+  ['Software a medida', RUTAS.softwareAMedida],
+];
+
+function Portada() {
+  const [antes, ven, medio, necesita] = HERO.claim;
+  return (
+    <Seccion paleta="electrico" className="portada" id="inicio">
+      <div className="lienzo portada__lienzo">
+        <Simbolo />
+        <Titulo nivel="h1" talla="t1" className="portada__titulo" lineas={HERO.title.map((l) => l.text)} resalte={HERO.title[2].text} />
+        <div className="portada__abajo">
+          <Llega i={2} as="p" className="guia portada__frase">
+            {antes}<em className="fuerte">{ven}</em>{medio}<em className="fuerte">{necesita}</em>
+          </Llega>
+          <Llega i={3} className="acciones">
+            <Boton to={RUTAS.servicios} grande>Ver soluciones</Boton>
+            <Boton to={RUTAS.proyectos} tono="secundario" grande>Ver proyectos</Boton>
+          </Llega>
+          <Llega i={4} as="ul" className="portada__frentes">
+            {FRENTES.map(([n, a]) => <li key={n}><Link to={a}>{n}</Link></li>)}
+          </Llega>
+        </div>
+        <dl className="portada__datos">
+          {HERO.credentials.map((c, i) => (
+            <Llega key={c.label} i={i + 3}>
+              <dt>{c.label}</dt>
+              <dd>{c.note}</dd>
+            </Llega>
+          ))}
+        </dl>
+        <p className="solo-lector">Morphiq. {CONTACT.location}</p>
+      </div>
+    </Seccion>
+  );
+}
+
+function ElPos() {
+  const [caja, cerca] = useCerca('90% 0px');
+  return (
+    <Seccion paleta="brasa" className="pos-inicio" id="morphiqpos" aria-labelledby="pos-inicio-titulo">
+      <div className="lienzo">
+        <div className="pos-inicio__cabeza">
+          <div>
+            <Llega className="pos-inicio__marca"><MarcaPos forma="full" alto={54} /></Llega>
+            <Titulo id="pos-inicio-titulo" lineas={POS_INICIO.lineas} resalte={POS_INICIO.resalte} />
+          </div>
+          <Llega i={1} className="pos-inicio__texto">
+            <p className="rotulo">{POS_INICIO.eyebrow}</p>
+            <p className="guia">{POS_INICIO.entrada}</p>
+            <ul className="puntos">
+              {POS_INICIO.puntos.map((p) => <li key={p}><Icono i={Tick02Icon} t={18} trazo={1.7} /> {p}</li>)}
+            </ul>
+            <div className="acciones">
+              <Boton to={RUTAS.morphiqpos} grande>Conocer MorphiqPOS</Boton>
+              <Boton to={contactoCon('sistema')} tono="secundario" grande flecha={false}>Pedir una demostración</Boton>
+            </div>
+          </Llega>
+        </div>
+      </div>
+      <div ref={caja} className="pos-inicio__sitio" data-sin-flotante="">
+        {cerca && <Suspense fallback={null}><PosInicio /></Suspense>}
+      </div>
+    </Seccion>
+  );
+}
+
+/** Lo que se puede pedir: seis renglones con su objeto. Al señalar uno, su objeto se levanta y el renglón se vuelve cristal. */
+function Soluciones() {
+  return (
+    <ul className="soluciones">
+      {SERVICIOS.map((s, i) => (
+        <Llega as="li" key={s.id} i={Math.min(i, 3)} className="solucion">
+          <Link to={s.ruta}>
+            <Objeto id={s.id} className="solucion__objeto" />
+            <div className="solucion__que">
+              <h3>{s.nombre}</h3>
+              <p className="solucion__promesa">{s.promesa}</p>
+            </div>
+            <div className="solucion__mas">
+              <p>{s.paraTi}</p>
+              <ul>{s.puntos.map((p) => <li key={p}>{p}</li>)}</ul>
+            </div>
+            <span className="solucion__ver"><span>Ver el servicio</span><Icono i={ArrowRight02Icon} t={24} trazo={1.4} /></span>
+          </Link>
+        </Llega>
+      ))}
+    </ul>
+  );
+}
 
 export default function Inicio() {
-  const grafo = [
-    nodoPagina({ path: RUTAS.inicio, title: TITLE, description: DESC }),
-    nodoPreguntas({ path: RUTAS.inicio, preguntas: PREGUNTAS_INICIO }),
-  ];
-
+  const grafo = [nodoPagina({ path: RUTAS.inicio, title: TITLE, description: DESC }), nodoPreguntas({ path: RUTAS.inicio, preguntas: PREGUNTAS_INICIO })];
   return (
     <>
       <Seo title={TITLE} description={DESC} path={RUTAS.inicio} grafo={grafo} />
 
-      <PortadaHero />
+      <Portada />
+      <ElPos />
 
-      {/* ============ MORPHIQPOS ============
-          El producto de la casa, lo primero debajo del hero. Va antes de la
-          rejilla de servicios a propósito: los servicios son lo que se
-          hace a pedido; esto es lo que ya existe y se puede ver funcionando. */}
-      <SeccionPosInicio />
+      <Seccion paleta="cielo" id="que-necesitas">
+        <div className="lienzo">
+          <Cabeza reparto rotulo="Empieza por aquí" titulo="¿Qué necesita tu negocio?" resalte="tu negocio" entrada="Elige lo que más se parezca a tu situación. Cada camino lleva a una explicación completa, con precios." />
+          <Soluciones />
+          <Llega as="p" className="nota nota--pie">
+            ¿No sabes cuál? <Link className="enlace" to={RUTAS.contacto}>Cuéntanos qué te está costando trabajo</Link> y te decimos.
+          </Llega>
+        </div>
+      </Seccion>
 
-      {/* ============ ¿QUÉ NECESITAS? ============ */}
-      <Seccion tono="elevado" id="que-necesitas" className="rampa rampa--1">
-        <div className="contenedor contenedor--amplio">
-          {/* El encabezado deja de estar centrado en una columna estrecha:
-              el titular ocupa siete columnas y la entrada se va abajo a la
-              derecha. */}
-          <TituloSeccion
-            eyebrow="Empieza por aquí"
-            titulo="¿Qué necesita tu negocio?"
-            resalte="tu negocio"
-            entrada="Elige lo que más se parezca a tu situación. Cada camino lleva a una explicación completa, con precios."
-          />
-          {/* Rejilla asimétrica: las dos primeras soluciones —las que más se
-              piden— ocupan más ancho que las tres siguientes. Cinco tarjetas
-              iguales en una rejilla automática dejaban un hueco impar y se
-              leían como una lista; así se leen como una portada. */}
-          {/* La entrada la lleva cada tarjeta (ver TarjetaSolucion): llegan
-              echadas hacia atrás y se enderezan una tras otra. Por eso aquí
-              ya no va una `Cascada` envolviéndolas. */}
-          <div className="rejilla-soluciones">
-            {SERVICIOS.map((s, i) => (
-              <TarjetaSolucion key={s.id} servicio={s} indice={i} />
-            ))}
+      <Seccion paleta="uva">
+        <div className="lienzo">
+          <Cabeza ancha rotulo="Trabajo real" titulo="Negocios que ya funcionan con esto." resalte="ya funcionan" entrada="No son maquetas de portafolio. Están en línea y los puedes abrir." />
+          <div className="proyectos proyectos--salto">
+            {PROYECTOS_DESTACADOS.map((p, i) => <Proyecto key={p.slug} proyecto={p} i={i % 2} />)}
           </div>
-          <Reveal>
-            <p className="rejilla-servicios__pie">
-              ¿No sabes cuál? <Link to={RUTAS.contacto}>Cuéntanos qué te está costando trabajo</Link> y te decimos.
-            </p>
-          </Reveal>
+          <Llega className="acciones acciones--pie"><Boton to={RUTAS.proyectos} tono="secundario" grande>Ver el trabajo real</Boton></Llega>
         </div>
       </Seccion>
 
-      {/* ============ PROYECTOS ============ */}
-      <Seccion className="seccion--portafolio rampa rampa--2">
-        <div className="contenedor contenedor--amplio">
-          <TituloSeccion
-            eyebrow="Trabajo real"
-            titulo="Negocios que ya funcionan con esto."
-            resalte="ya funcionan"
-            entrada="No son maquetas de portafolio. Están en línea y los puedes abrir."
-          />
-          {/* El bloque de proyectos se ensancha mientras pasa por la
-              pantalla. No fija nada ni toca la rueda: si bajas rápido lo ves
-              ya abierto. */}
-          <MarcoExpansivo desde={0.92}>
-            <div className="rejilla-proyectos rejilla-proyectos--destacados">
-              {PROYECTOS_DESTACADOS.map((p, i) => (
-                <Escala key={p.slug} delay={i * 0.08} desde={0.95}>
-                  <TarjetaProyecto proyecto={p} ruta={rutaProyecto(p.slug)} />
-                </Escala>
-              ))}
-            </div>
-          </MarcoExpansivo>
-          <Reveal>
-            <div className="seccion__pie">
-              <BotonSecundario to={RUTAS.proyectos}>Ver el trabajo real</BotonSecundario>
-            </div>
-          </Reveal>
-        </div>
-      </Seccion>
-
-      {/* ============ PRECIOS COMO ANCLA ============ */}
-      <Seccion tono="elevado" id="precios" className="rampa rampa--3">
-        <div className="contenedor contenedor--amplio">
-          <TituloSeccion
-            eyebrow="Precios"
-            titulo="Los precios están publicados."
-            resalte="publicados"
-            entrada="Ninguna agencia te los enseña antes de la llamada. Aquí están, con lo que incluye cada uno y lo que lo encarece."
-            aparte={
-              <p className="titulo-seccion__dato">
-                Desde <strong>$2,000</strong> MXN
-              </p>
-            }
-          />
-          <div className="anclas">
-            {ANCLAS_HOME.map((plan, i) => (
-              <Lateral key={plan.id} desde={i % 2 ? 'derecha' : 'izquierda'} delay={i * 0.05} distancia={4}>
-                <Link to={RUTAS.precios} className="ancla">
-                  <h3 className="ancla__nombre">{plan.nombre}</h3>
-                  <Precio plan={plan} tamano="compacto" />
-                  <p className="ancla__resumen">{plan.resumen}</p>
-                  <span className="ancla__ver">
-                    Ver detalle
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </span>
-                </Link>
-              </Lateral>
+      <Seccion paleta="lima" id="precios">
+        <div className="lienzo">
+          <Cabeza reparto rotulo="Precios" titulo="Los precios están publicados." resalte="publicados" entrada="Ninguna agencia te los enseña antes de la llamada. Aquí están, con lo que incluye cada uno y lo que lo encarece.">
+            <p className="desde-chico">Desde <strong>$2,000</strong> MXN</p>
+          </Cabeza>
+          <Llega className="anclas">
+            {ANCLAS_HOME.map((plan) => (
+              <Link key={plan.id} to={RUTAS.precios} className="ancla">
+                <h3>{plan.nombre}</h3>
+                <Precio plan={plan} />
+                <p>{plan.resumen}</p>
+                <span className="ancla__ver">Ver detalle <Icono i={ArrowUpRight01Icon} t={20} /></span>
+              </Link>
             ))}
+          </Llega>
+          <Llega className="acciones acciones--pie"><Boton to={RUTAS.precios} tono="secundario" grande>Ver todos los precios</Boton></Llega>
+        </div>
+      </Seccion>
+
+      <Seccion paleta="cielo">
+        <div className="lienzo">
+          <header className="cabeza">
+            <p className="rotulo cierre__rotulo"><span>Cómo trabajamos</span> <span>Cuatro pasos</span></p>
+            <Titulo talla="t1" lineas={['Aquí no se trabaja', 'a puerta cerrada.']} resalte="a puerta cerrada" />
+            <Llega i={1} className="cabeza__entrada"><p className="guia">Vas viendo el proyecto y vas opinando mientras todavía es barato cambiar de idea.</p></Llega>
+          </header>
+          <Pasos pasos={PROCESO_CORTO} />
+        </div>
+      </Seccion>
+
+      <Seccion paleta="electrico" className="quienes">
+        <div className="lienzo quienes__lienzo">
+          <div className="quienes__marca">
+            <MarcaMorphiq forma="stack" nombre="Morphiq" />
+            <small>{ABOUT.signature}</small>
           </div>
-          <Reveal>
-            <div className="seccion__pie">
-              <BotonSecundario to={RUTAS.precios}>Ver todos los precios</BotonSecundario>
-            </div>
-          </Reveal>
+          <div className="quienes__texto">
+            <Llega as="p" className="rotulo">Quiénes somos</Llega>
+            <Titulo lineas={ABOUT.title} resalte={ABOUT.title[1]} />
+            <Llega as="p" i={1} className="quienes__frase">Hacemos páginas que <em className="fuerte">venden</em> y sistemas que <em className="fuerte">ordenan.</em></Llega>
+            <Llega i={2} className="corrido">{ABOUT.paragraphs.slice(0, 2).map((p) => <p key={p}>{p}</p>)}</Llega>
+            <Llega i={3} className="quienes__firma">
+              <strong>Morphiq</strong>
+              <span>{CONTACT.role}</span>
+              <a className="enlace" href={gmailUrl(CONTACT.email)} target="_blank" rel="noreferrer"><Icono i={Mail01Icon} t={18} /> {CONTACT.email}</a>
+            </Llega>
+            <Llega i={3} className="acciones"><Boton to={RUTAS.sobre} tono="secundario" grande>Cómo trabajamos, en detalle</Boton></Llega>
+          </div>
         </div>
       </Seccion>
 
-      {/* ============ CÓMO TRABAJAMOS ============
-          El caso más claro de lo que había que arreglar: un lienzo enorme
-          con un bloque pequeño dentro. Ahora la frase es un statement de
-          nivel A que ocupa su propia pantalla, y los cuatro pasos se
-          encienden uno a uno conforme bajas. No se fija nada ni se secuestra
-          la rueda: quien baja rápido ve la lista completa y sigue. */}
-      <Seccion className="seccion--proceso rampa rampa--4">
-        <div className="contenedor contenedor--amplio">
-          <Statement
-            lineas={['Aquí no se trabaja', 'a puerta cerrada.']}
-            eyebrow="Cómo trabajamos"
-            kicker="Cuatro pasos"
-            resalte="a puerta cerrada"
-            className="proceso-statement"
-          >
-            <p className="proceso-statement__entrada">
-              Vas viendo el proyecto y vas opinando mientras todavía es barato cambiar de idea.
-            </p>
-          </Statement>
-
-          <Secuencia as="ol" className="proceso-corto" paso={0.06}>
-            {PROCESO_CORTO.map((paso, i) => (
-              <li key={paso.titulo}>
-                <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{paso.titulo}</h3>
-                <p>{paso.cuerpo}</p>
-              </li>
-            ))}
-          </Secuencia>
+      <Seccion paleta="humo">
+        <div className="lienzo lienzo--medio">
+          <Cabeza titulo="Lo que todos preguntan primero." resalte="preguntan primero" />
+          <Preguntas items={PREGUNTAS_INICIO} />
         </div>
       </Seccion>
 
-      {/* ============ QUIÉNES SOMOS ============
-          Vuelve la sección de producción: la placa del logo con su efecto de
-          agua al pasar el cursor, la firma de la marca y la rúbrica con el
-          correo. Antes era un párrafo centrado en una columna estrecha, o
-          sea puro texto, justo en la sección que tiene que demostrar oficio. */}
-      <Seccion tono="acento" className="seccion--presentacion rampa rampa--5">
-        <div className="contenedor contenedor--amplio">
-          <Presentacion>
-            <div className="presentacion__acciones">
-              <BotonSecundario to={RUTAS.sobre}>Cómo trabajamos, en detalle</BotonSecundario>
-            </div>
-          </Presentacion>
-        </div>
-      </Seccion>
-
-      {/* ============ DUDAS ============ */}
-      <Seccion className="rampa rampa--6">
-        <Contenedor ancho="medio">
-          {/* Aquí sí conviene el modo simple: un acordeón se lee mejor en
-              una columna, y meterle una segunda columna de entrada sería
-              composición por composición. */}
-          <TituloSeccion titulo="Lo que todos preguntan primero." resalte="preguntan primero" variante="simple" />
-          <Acordeon items={PREGUNTAS_INICIO} />
-        </Contenedor>
-      </Seccion>
-
-      {/* ============ CIERRE ============
-          Antes era una caja de 350 px centrada en medio de un monitor de
-          1920. Ahora es lo que era en producción: el mensaje ocupa la
-          pantalla y el resto de la página trabaja a su favor. */}
-      <Seccion tono="elevado" className="cierre">
-        <CampoPuntos className="cierre__campo" />
-        {/* El símbolo de la marca, enorme y translúcido, detrás del mensaje.
-            Es lo que convierte el cierre en un final con firma en vez de en
-            una sección más con un botón. */}
-        <img className="cierre__marca" src="/marca/simbolo-v2-lg.webp" alt="" aria-hidden="true" loading="lazy" />
-        <div className="contenedor contenedor--amplio">
-          <Statement
-            lineas={['¿Empezamos?']}
-            eyebrow="Hablemos"
-            kicker="¿Tienes una idea?"
-            className="cierre__statement"
-          >
-            {/* El `Titular` del cierre son dos líneas a 0.82 s con paso de
-                0.075: el pie tiene que salir cuando la segunda ya está
-                subiendo, no antes. De ahí el 0.42 — sale detrás y no compite
-                con el «¿Empezamos?». */}
-            <Reveal className="cierre__reparto" delay={0.42}>
-              <p className="cierre__cuerpo">
-                Cuéntanos qué hace tu negocio y qué te está costando trabajo. Con eso ya podemos decirte por dónde
-                empezar y cuánto costaría, aunque acabemos en la opción más barata.
-              </p>
-              <div className="cierre__acciones">
-                <BotonPrincipal to={RUTAS.contacto} grande>
-                  Cuéntanos tu proyecto
-                </BotonPrincipal>
-                <BotonSecundario to={RUTAS.precios} grande>
-                  Ver precios primero
-                </BotonSecundario>
-              </div>
-            </Reveal>
-          </Statement>
-        </div>
-      </Seccion>
+      <Cierre
+        lineas={['¿Empezamos?']}
+        cuerpo="Cuéntanos qué hace tu negocio y qué te está costando trabajo. Con eso ya podemos decirte por dónde empezar y cuánto costaría, aunque acabemos en la opción más barata."
+        segunda={<Boton to={RUTAS.precios} tono="secundario" grande>Ver precios primero</Boton>}
+        conNota={false}
+      />
     </>
   );
 }

@@ -1,7 +1,7 @@
 /**
  * Demostraciones de los productos propios y de los puntos de venta:
  * GLYPHOS, Pastelería Confetti, Electrotécnica Berlín, GESTECH, MH Photo
- * Booth, NFC Manager, Morphiq UI y MorphiqPOS.
+ * Booth, NFC Manager y Morphiq UI. (MorphiqPOS va vivo: pos.jsx.)
  *
  * Los datos que se ven —nombres de piezas, modos, semillas— salen de cada
  * proyecto. Las cifras de venta son de demostración: enseñan cómo se mueve
@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion as Motion } from 'motion/react';
 import { Camera, Check, Code2, Dice5, Download, Folder, Globe, Mail, Music, Smartphone, Wifi, WifiOff } from 'lucide-react';
 
-import { Cifra, pesos } from '../pos/kit';
+import { Cifra, pesos } from './nucleo';
 import { Hecho, MUELLE, Marco, POP, REBOTE, SUBE, Ventana, guion, useEscena } from './base';
 import './producto.css';
 
@@ -716,97 +716,6 @@ export function MorphiqUi() {
             {e.ya('exportar') ? 'Copiado' : 'Exportar'}
           </span>
         </div>
-      </div>
-    </Marco>
-  );
-}
-
-/* ============================================================
-   MORPHIQPOS — el mismo sistema, otro negocio
-   ============================================================ */
-
-const GIROS = [
-  { id: 'resto', n: 'Restaurante', color: '#3ddc97', cabeza: 'Mesa 7 · 4 personas', teclas: ['Tacos', 'Enchiladas', 'Agua fresca'], lineas: [['Tacos de sirloin', 145], ['Agua de jamaica', 38]] },
-  { id: 'cafe', n: 'Cafetería', color: '#f0a92b', cabeza: 'Para llevar · Ana', teclas: ['Latte', 'Americano', 'Panqué'], lineas: [['Latte grande', 62], ['Panqué de nuez', 45]] },
-  { id: 'ferre', n: 'Ferretería', color: '#5b8def', cabeza: 'Venta por medida', teclas: ['Cable · m', 'Tubo · m', 'Tornillo · pza'], lineas: [['Cable 3.5 m', 98], ['12 tornillos', 36]] },
-  { id: 'salon', n: 'Estética', color: '#ff7ab8', cabeza: 'Cita 4:30 · Luis', teclas: ['Corte', 'Barba', 'Tinte'], lineas: [['Corte clásico', 180], ['Arreglo de barba', 120]] },
-];
-
-const G_POS = guion([
-  { espera: 1100 },
-  { a: 'cafe', marca: 'cafe' },
-  { espera: 1100 },
-  { a: 'salon', marca: 'salon', ir: 560 },
-  { espera: 1100 },
-  { a: 'cobrar', marca: 'cobrado', ir: 800 },
-  { espera: 2600 },
-]);
-
-const ET_POS = [
-  [0, 'Un restaurante cobra por mesa'],
-  ['cafe', 'Otro negocio: cambian sus pantallas y sus palabras'],
-  ['salon', 'Una estética cobra por cita'],
-  ['cobrado', 'El mismo sistema debajo de todos'],
-];
-
-export function MorphiqPos() {
-  const e = useEscena(G_POS);
-  const giro = GIROS[e.ya('salon') ? 3 : e.ya('cafe') ? 1 : 0];
-  const total = giro.lineas.reduce((s, [, p]) => s + p, 0);
-  const cobrado = e.ya('cobrado');
-
-  return (
-    <Marco e={e} clase="pe--mpos" etapas={ET_POS}>
-      <div className="mp" style={{ '--pe-ac': giro.color }}>
-        <div className="mp__giros">
-          {GIROS.map((g) => (
-            <span key={g.id} data-t={g.id} className={`pe-ficha ${giro.id === g.id ? 'is-activa' : ''}`}>
-              {g.n}
-            </span>
-          ))}
-        </div>
-
-        <AnimatePresence mode="popLayout" initial={false}>
-          <Motion.div
-            key={giro.id}
-            className="mp__pantalla"
-            initial={{ opacity: 0, x: 26, filter: 'blur(6px)' }}
-            animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-            exit={{ opacity: 0, x: -26, filter: 'blur(6px)' }}
-            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="mp__teclas">
-              {giro.teclas.map((t, i) => (
-                <Motion.span key={t} initial={{ opacity: 0, y: 12, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ ...REBOTE, delay: 0.1 + i * 0.07 }}>
-                  <i />
-                  {t}
-                </Motion.span>
-              ))}
-            </div>
-            <div className="mp__cuenta">
-              <b>{giro.cabeza}</b>
-              {giro.lineas.map(([n, p]) => (
-                <span key={n}>
-                  {n}
-                  <em>{pesos(p)}</em>
-                </span>
-              ))}
-              <span className="mp__total">
-                Total
-                <Cifra valor={total} />
-              </span>
-              <span data-t="cobrar" className={`pe-boton ${cobrado ? 'is-hecho' : ''} ${e.pulsando === 'cobrar' ? 'is-pulsado' : ''}`}>
-                {cobrado ? (
-                  <>
-                    <Check size="1.05em" aria-hidden="true" /> Cobrado
-                  </>
-                ) : (
-                  'Cobrar'
-                )}
-              </span>
-            </div>
-          </Motion.div>
-        </AnimatePresence>
       </div>
     </Marco>
   );

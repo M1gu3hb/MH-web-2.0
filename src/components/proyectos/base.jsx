@@ -28,11 +28,12 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion as Motion } from 'motion/react';
 import { Check, CheckCheck } from 'lucide-react';
 
-import { Cursor, useGuion } from '../pos/kit';
+import { FIRME, SUAVE, VIVO } from '../../lib/resortes';
+import { Cursor, useGuion } from './nucleo';
 import './base.css';
 
-export const MUELLE = { type: 'spring', stiffness: 420, damping: 24 };
-export const REBOTE = { type: 'spring', stiffness: 520, damping: 17 };
+export const MUELLE = FIRME;
+export const REBOTE = VIVO;
 export const POP = {
   initial: { opacity: 0, scale: 0.6, y: 10 },
   animate: { opacity: 1, scale: 1, y: 0 },
@@ -146,27 +147,21 @@ export function Marco({ e, clase = '', etapas, children, dedo = false, sinCursor
   );
 }
 
+/** Qué está pasando, en una cápsula de cristal sobre la pantalla. */
 function Rotulo({ n, total, texto }) {
   return (
     <div className="pe-rotulo">
-      <span className="pe-rotulo__n">
-        {n + 1}
-        <i>/{total}</i>
-      </span>
-      <span className="pe-rotulo__caja">
+      <Motion.div layout className="pe-rotulo__capsula" transition={SUAVE}>
+        <Motion.span layout="position" className="pe-rotulo__n" transition={SUAVE}>
+          {n + 1}
+          <i>/{total}</i>
+        </Motion.span>
         <AnimatePresence mode="popLayout" initial={false}>
-          <Motion.span
-            key={texto}
-            className="pe-rotulo__t"
-            initial={{ opacity: 0, y: '0.7em', filter: 'blur(4px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            exit={{ opacity: 0, y: '-0.7em', filter: 'blur(4px)' }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <Motion.span key={texto} className="pe-rotulo__t" initial={{ opacity: 0, y: '0.8em', filter: 'blur(5px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: '-0.8em', filter: 'blur(5px)' }} transition={{ ...SUAVE, filter: { duration: 0.24 } }}>
             {texto}
           </Motion.span>
         </AnimatePresence>
-      </span>
+      </Motion.div>
     </div>
   );
 }

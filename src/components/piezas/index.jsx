@@ -19,7 +19,7 @@ export { MarcaMorphiq, MarcaPos } from '../marco/Marca';
 /* ── Cómo llega cada cosa ──────────────────────────────────── */
 let ojo;
 const mirar = (n) => {
-  ojo ??= new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('ya'), ojo.unobserve(e.target))), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  ojo ??= new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('ya'), ojo.unobserve(e.target))), { rootMargin: '0px 0px -3% 0px', threshold: 0 });
   ojo.observe(n);
   return () => ojo.unobserve(n);
 };
@@ -35,8 +35,8 @@ export function Llega({ as: E = 'div', i = 0, className = '', style, children, .
 }
 
 /* ── Secciones y títulos ───────────────────────────────────── */
-export function Seccion({ paleta, intensidad, estilo, className = '', children, ...resto }) {
-  const ref = usePaletaDe(paleta, { intensidad, estilo });
+export function Seccion({ paleta, intensidad, estilo, fija, className = '', children, ...resto }) {
+  const ref = usePaletaDe(paleta, { intensidad, estilo, fija });
   return (
     <section ref={ref} className={`seccion ${className}`} {...resto}>
       {children}

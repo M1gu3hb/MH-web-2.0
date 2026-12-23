@@ -434,23 +434,6 @@
   margin-right: 14%;
 }
 
-/* ── Objetos 3D ────────────────────────────────────────────── */
-.objeto {
-  display: block;
-  aspect-ratio: 1;
-}
-.objeto img {
-  width: 100%;
-  height: 100%;
-}
-.objeto__noche,
-[data-theme='dark'] .objeto__dia {
-  display: none;
-}
-[data-theme='dark'] .objeto__noche {
-  display: block;
-}
-
 /* ── Los giros ─────────────────────────────────────────────── */
 .giros__repisa {
   position: relative;

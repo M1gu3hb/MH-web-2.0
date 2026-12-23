@@ -28,6 +28,7 @@ const GRUPOS = {
   jch: () => import('./jch'),
   web: () => import('./web'),
   producto: () => import('./producto'),
+  pos: () => import('./pos'),
 };
 
 /* slug del proyecto → [grupo, componente] */
@@ -49,7 +50,7 @@ const DONDE = {
   gestech: ['producto', 'Gestech'],
   'mh-photo-booth': ['producto', 'PhotoBooth'],
   'nfc-manager': ['producto', 'Nfc'],
-  morphiqpos: ['producto', 'MorphiqPos'],
+  morphiqpos: ['pos', 'PosVivo'],
   'morphiq-ui': ['producto', 'MorphiqUi'],
 };
 
@@ -87,7 +88,8 @@ export function DemoProyecto({ slug, pronto = false }) {
     return () => io.disconnect();
   }, [cerca]);
 
-  if (!Escena || sinMovimiento) return null;
+  /* El punto de venta no es una ilustración: sin movimiento también se ve, quieto. */
+  if (!Escena || (sinMovimiento && slug !== 'morphiqpos')) return null;
 
   return (
     <span ref={ancla} className="demo-proyecto" aria-hidden="true">

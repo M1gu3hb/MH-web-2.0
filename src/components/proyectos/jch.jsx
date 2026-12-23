@@ -10,7 +10,7 @@
 import { AnimatePresence, motion as Motion } from 'motion/react';
 import { CalendarDays, Check, Play, QrCode, Send, Share2, Users } from 'lucide-react';
 
-import { Cifra } from '../pos/kit';
+import { Cifra } from './nucleo';
 import { Barras, Hecho, MUELLE, Marco, Mensaje, POP, REBOTE, SUBE, guion, useEscena } from './base';
 import './jch.css';
 

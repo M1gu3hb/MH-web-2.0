@@ -29,6 +29,14 @@
   background: none !important;
   box-shadow: none !important;
 }
+/* Sin marco propio: llena el de quien lo pone. */
+.escenario--lleno {
+  --esc-canto: 0px;
+  --esc-r: 0px;
+  padding: 0;
+  background: none !important;
+  box-shadow: none !important;
+}
 .escenario__hueco {
   position: relative;
   overflow: hidden;

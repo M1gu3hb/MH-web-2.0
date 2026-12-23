@@ -51,7 +51,7 @@ export default function Resto() {
         </div>
       </Seccion>
 
-      <Seccion paleta={paletaMia} id="a-tu-marca" className="seccion--arma">
+      <Seccion paleta={paletaMia} fija id="a-tu-marca" className="seccion--arma">
         <div className="lienzo">
           <Cabeza reparto rotulo={POS_PERSONALIZA.eyebrow} titulo={POS_PERSONALIZA.titulo} resalte={POS_PERSONALIZA.resalte} entrada={POS_PERSONALIZA.entrada} />
           <Arma paleta={paletaMia} alCambiarPaleta={setPaletaMia} />

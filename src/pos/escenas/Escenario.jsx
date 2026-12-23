@@ -22,7 +22,7 @@ export const TABLETA = { ancho: 1194, alto: 834 };
 export const COMPUTADORA = { ancho: 1366, alto: 860 };
 export const TELEFONO = { ancho: 390, alto: 780 };
 
-export function Escenario({ medida = TABLETA, paleta = 'lima', ajustes = null, negocio = null, marco = 'tableta', nav = null, children, className = '', refCaja, inerte = false, etiqueta, guion = null, enMarcha = true, clave, forma }) {
+export function Escenario({ medida = TABLETA, paleta = 'lima', ajustes = null, negocio = null, marco = 'tableta', nav = null, children, className = '', refCaja, inerte = false, etiqueta, guion = null, enMarcha = true, clave, forma, alAcabar }) {
   const hueco = useRef(null);
   const mia = useRef(null);
   const [escala, setEscala] = useState(0);
@@ -49,6 +49,10 @@ export function Escenario({ medida = TABLETA, paleta = 'lima', ajustes = null, n
   /* La demostración: mientras corre, la pantalla no recibe foco (no le quita el lugar a quien lee). Al primer toque de la
      persona la mano se va y la pantalla es suya. */
   const cursor = useRef(null);
+  const acaba = useRef(alAcabar);
+  useEffect(() => {
+    acaba.current = alAcabar;
+  });
   const [capas, setCapas] = useState(null);
   const [tomada, setTomada] = useState(false);
   const demuestra = !!guion && !tomada;
@@ -58,7 +62,7 @@ export function Escenario({ medida = TABLETA, paleta = 'lima', ajustes = null, n
     if (!guion || !demuestra || !enMarcha || !escala || !caja || prefs().movimiento === 'calma') return undefined;
     const corte = new AbortController();
     const mano = crearMano({ caja, cursor: cursor.current, senal: corte.signal, escala: () => caja.getBoundingClientRect().width / ancho, tactil: ancho < 640 });
-    guion(mano).catch((e) => e.name !== 'AbortError' && console.warn('[demostración]', e)).finally(() => !corte.signal.aborted && mano.esconde());
+    guion(mano).then(() => acaba.current?.()).catch((e) => e.name !== 'AbortError' && console.warn('[demostración]', e)).finally(() => !corte.signal.aborted && mano.esconde());
     return () => {
       corte.abort();
       mano.esconde();

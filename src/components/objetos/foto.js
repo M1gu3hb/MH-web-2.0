@@ -23,3 +23,16 @@ window.foto = async (id, noche, lado = 1000) => {
   dibujo.forceContextLoss();
   return url;
 };
+
+/** El símbolo de la portada, visto como llega (para la imagen que va mientras el 3D carga). */
+window.fotoSimbolo = async (noche) => {
+  const { montarSimbolo } = await import('../inicio/simbolo-3d.js');
+  const lienzo = document.createElement('canvas');
+  const s = montarSimbolo({ lienzo, foto: true });
+  s.talla(1100);
+  s.quieta(true);
+  s.vestir('electrico', noche);
+  const u = lienzo.toDataURL('image/png');
+  s.desmontar();
+  return u;
+};

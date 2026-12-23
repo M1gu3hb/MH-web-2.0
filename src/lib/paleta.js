@@ -7,6 +7,8 @@ import { useEffect, useRef } from 'react';
 import { ponerPaleta } from '~/site/router';
 import { prefs, setPrefs } from '~/site/prefs';
 
+import { useTema } from './tema';
+
 const activas = new Map();
 let orden = 0;
 
@@ -23,8 +25,10 @@ function decidir() {
 }
 
 /** Pone la paleta mientras el nodo cruza la mitad de la ventana. */
-export function usePaletaDe(paleta, { intensidad, estilo } = {}) {
+export function usePaletaDe(pedida, { intensidad, estilo, fija } = {}) {
   const ref = useRef(null);
+  /* La noche es carbón y naranja: el azul se queda para el día, salvo que lo haya elegido la persona. */
+  const paleta = useTema() === 'dark' && pedida === 'electrico' && !fija ? 'humo' : pedida;
   useEffect(() => {
     const nodo = ref.current;
     if (!nodo || !paleta) return undefined;
