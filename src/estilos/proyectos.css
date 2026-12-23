@@ -155,19 +155,19 @@
     grid-column: span 5;
   }
   /* El que se queda solo va a lo largo: su texto de un lado y la pantalla del otro. */
-  .proyectos--salto > :nth-child(4n + 3):last-child {
+  .proyectos--salto > :nth-child(odd):last-child {
     grid-column: 1 / -1;
   }
-  .proyectos--salto > :nth-child(4n + 3):last-child > .proyecto__caja {
+  .proyectos--salto > :nth-child(odd):last-child > .proyecto__caja {
     display: grid;
     grid-template-columns: 5fr 7fr;
     align-items: end;
     gap: clamp(28px, 4vw, 72px);
   }
-  .proyectos--salto > :nth-child(4n + 3):last-child .muestra {
+  .proyectos--salto > :nth-child(odd):last-child .muestra {
     order: 2;
   }
-  .proyectos--salto > :nth-child(4n + 3):last-child .proyecto__texto {
+  .proyectos--salto > :nth-child(odd):last-child .proyecto__texto {
     padding: 0 0 clamp(6px, 0.75vw, 11px);
   }
   .proyectos--salto > :nth-child(4n + 4) {
@@ -199,18 +199,22 @@
     grid-column: span 7;
     margin-top: 9%;
   }
+  /* El que abre fila y se queda solo la ocupa entera. */
+  .proyectos--indice > :is(:nth-child(5n + 2), :nth-child(5n + 4)):last-child {
+    grid-column: 1 / -1;
+  }
 }
 @media (min-width: 1100px) {
-  .proyectos--indice > :nth-child(5n + 1) > .proyecto__caja {
+  .proyectos--indice > :is(:nth-child(5n + 1), :nth-child(5n + 2):last-child, :nth-child(5n + 4):last-child) > .proyecto__caja {
     display: grid;
     grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
     gap: clamp(20px, 2.6vw, 48px);
     align-items: end;
   }
-  .proyectos--indice > :nth-child(5n + 1) .proyecto__nombre {
+  .proyectos--indice > :is(:nth-child(5n + 1), :nth-child(5n + 2):last-child, :nth-child(5n + 4):last-child) .proyecto__enlace {
     display: block;
   }
-  .proyectos--indice > :nth-child(5n + 1) .proyecto__ver {
+  .proyectos--indice > :is(:nth-child(5n + 1), :nth-child(5n + 2):last-child, :nth-child(5n + 4):last-child) .proyecto__ver {
     display: flex;
     margin-top: 16px;
   }
