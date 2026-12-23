@@ -1,0 +1,513 @@
+/* ============================================================
+   EL MARCO: marcas, menú, hojas que nacen de su botón, pie, avisos.
+   ============================================================ */
+
+/* ── Las marcas ────────────────────────────────────────────── */
+.marca {
+  display: inline-block;
+  line-height: 0;
+}
+.marca img {
+  width: auto;
+  height: 100%;
+}
+.marca__noche,
+[data-theme='dark'] .marca__dia {
+  display: none;
+}
+[data-theme='dark'] .marca__noche {
+  display: block;
+}
+
+/* ── El menú ───────────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  z-index: 60;
+  inset: 14px 0 auto;
+  display: grid;
+  justify-items: center;
+  padding-inline: clamp(10px, 2vw, 28px);
+  pointer-events: none;
+}
+.nav__capsula {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 22px);
+  width: 100%;
+  max-width: 1320px;
+  height: 68px;
+  padding: 10px 10px 10px 22px;
+  border-radius: 999px;
+}
+.nav__marca {
+  display: block;
+  height: 46px;
+  border-radius: 14px;
+}
+.nav__marca .marca {
+  height: 100%;
+}
+.nav__enlaces {
+  display: none;
+  align-items: center;
+  margin-inline: auto;
+}
+.nav__enlace {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 48px;
+  padding-inline: clamp(11px, 1.15vw, 18px);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 480;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--a-tinta);
+  transition: background-color 0.2s var(--ease-out);
+}
+.nav__enlace > span:not(.nav__pastilla),
+.nav__enlace > svg {
+  position: relative;
+  transition: color 0.18s var(--ease-out);
+}
+.nav__enlace > [data-aqui],
+.nav__enlace[data-aqui] > span:not(.nav__pastilla),
+.nav__enlace[data-aqui] > svg {
+  color: var(--a-papel);
+}
+.nav__pastilla {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--a-tinta) 84%, white), var(--a-tinta) 62%);
+  box-shadow: 0 8px 16px -8px rgb(var(--a-sombra) / 0.55);
+}
+.nav__flecha {
+  transition: transform var(--a-resorte-vivo-ms) var(--a-resorte-vivo);
+}
+.nav__enlace[aria-expanded='true'] .nav__flecha {
+  transform: rotate(180deg);
+}
+.nav__servicios {
+  position: relative;
+}
+.nav__acciones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.nav__cotizar {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav__enlace:not([data-aqui], .active):hover {
+    background: var(--a-cristal-hundido);
+  }
+}
+@media (min-width: 620px) {
+  .nav__cotizar {
+    display: inline-flex;
+  }
+}
+@media (min-width: 1120px) {
+  .nav__enlaces {
+    display: flex;
+  }
+  .nav__acciones {
+    margin-left: 0;
+  }
+  .nav__menu {
+    display: none;
+  }
+}
+@media (max-width: 619px) {
+  .nav {
+    inset-block-start: 10px;
+  }
+  .nav__capsula {
+    height: 62px;
+    padding: 7px 7px 7px 18px;
+  }
+  .nav__marca {
+    height: 42px;
+  }
+}
+
+/* El sol se pone y sale la luna. */
+.boton-tema {
+  position: relative;
+  overflow: hidden;
+}
+.boton-tema > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition:
+    transform var(--a-resorte-suave-ms) var(--a-resorte-suave),
+    opacity 0.2s var(--ease-out);
+}
+.boton-tema__luna,
+[data-theme='dark'] .boton-tema__sol {
+  transform: translateY(110%) rotate(60deg);
+  opacity: 0;
+}
+[data-theme='dark'] .boton-tema__luna {
+  transform: none;
+  opacity: 1;
+}
+
+/* ── Una hoja que nace de su botón ─────────────────────────── */
+.hoja {
+  position: absolute;
+  z-index: 70;
+}
+.hoja__sombra {
+  position: absolute;
+  inset: 0;
+  border-radius: 32px;
+  box-shadow: var(--a-sombra-flotante);
+}
+.hoja__cuerpo {
+  position: relative;
+  border-radius: 32px;
+  background: var(--a-cristal-fuerte);
+  -webkit-backdrop-filter: blur(30px) saturate(1.35);
+  backdrop-filter: blur(30px) saturate(1.35);
+  box-shadow: inset 0 0 0 1px var(--a-filo), inset 0 1.5px 0 0 var(--a-brillo);
+}
+@supports (color: color-mix(in srgb, red, blue)) {
+  .hoja__cuerpo {
+    background: color-mix(in srgb, var(--a-papel) 55%, var(--a-cristal-fuerte));
+  }
+}
+.hoja li {
+  animation: hoja-fila var(--a-resorte-suave-ms) var(--a-resorte-suave) backwards;
+  animation-delay: calc(50ms + var(--i, 0) * 28ms);
+}
+@keyframes hoja-fila {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+    filter: blur(6px);
+  }
+}
+[data-movimiento='calma'] .hoja li {
+  animation: none;
+}
+.hoja--servicios {
+  top: 0;
+  left: 50%;
+  width: min(680px, 60vw);
+  margin-left: calc(min(680px, 60vw) / -2);
+}
+.hoja--servicios .hoja__cuerpo {
+  padding: 60px 14px 12px;
+}
+.hoja--servicios ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.hoja--servicios li a {
+  display: grid;
+  gap: 3px;
+  height: 100%;
+  padding: 14px 16px 16px;
+  border-radius: 20px;
+  transition: background-color 0.18s var(--ease-out);
+}
+.hoja--servicios strong {
+  font-size: 1.1875rem;
+  font-weight: 420;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.hoja--servicios li span {
+  font-size: 0.875rem;
+  line-height: 1.38;
+  color: var(--a-tinta-suave);
+}
+.hoja--servicios [aria-current='page'] {
+  background: var(--a-cristal-hundido);
+}
+.hoja__todos {
+  width: 100%;
+  margin-top: 6px;
+  padding: 16px;
+  border-top: 1px solid var(--a-raya);
+  font-size: 0.9375rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hoja--servicios li a:hover {
+    background: var(--a-cristal-hundido);
+  }
+}
+
+/* En el teléfono la hoja sale del botón del menú y ocupa la pantalla. */
+.hoja--telefono {
+  position: fixed;
+  z-index: 80;
+  inset: 10px clamp(10px, 2vw, 28px);
+}
+.hoja--telefono .hoja__cuerpo {
+  height: 100%;
+}
+.menu {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: 7px 7px 18px;
+  scrollbar-width: none;
+}
+.menu__alto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 11px;
+  min-height: 48px;
+}
+.menu__alto .marca {
+  height: 42px;
+}
+.menu__paginas {
+  padding-inline: 14px;
+}
+.menu__paginas a {
+  display: block;
+  padding-block: 0.13em;
+  font-size: clamp(2.1rem, 10vw, 3rem);
+  font-weight: 270;
+  letter-spacing: -0.052em;
+  line-height: 1.12;
+}
+.menu__paginas [aria-current='page'],
+.menu__servicios [aria-current='page'] strong {
+  font-weight: 520;
+}
+.menu__servicios {
+  display: grid;
+  gap: 8px;
+  padding-inline: 14px;
+}
+.menu__servicios ul {
+  display: grid;
+}
+@media (min-width: 700px) {
+  .menu__servicios ul {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 28px;
+  }
+}
+.menu__servicios a {
+  display: grid;
+  gap: 1px;
+  padding-block: 11px;
+  border-top: 1px solid var(--a-raya);
+}
+.menu__servicios strong {
+  font-weight: 460;
+  font-size: 1.0625rem;
+  letter-spacing: -0.02em;
+}
+.menu__servicios a span {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--a-tinta-suave);
+}
+.menu__pie {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+  padding-inline: 11px;
+}
+@media (min-width: 620px) {
+  .menu__pie {
+    display: flex;
+  }
+}
+
+/* ── El pie ────────────────────────────────────────────────── */
+.pie {
+  padding: 0 clamp(10px, 2vw, 28px) clamp(10px, 2vw, 28px);
+}
+.pie__hoja {
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+  padding: clamp(28px, 4.4vw, 72px) clamp(22px, 4.4vw, 72px) clamp(20px, 2.4vw, 34px);
+  border-radius: clamp(32px, 4vw, 56px);
+}
+.pie__alto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 60px;
+}
+.pie__marca {
+  display: block;
+  height: clamp(84px, 11vw, 168px);
+  margin-left: -0.6%;
+}
+.pie__marca .marca {
+  height: 100%;
+}
+.pie__columnas {
+  display: grid;
+  gap: 40px 48px;
+  margin-top: clamp(40px, 5vw, 80px);
+}
+.pie__columnas h2,
+.pie__casos h2 {
+  margin-bottom: 12px;
+}
+.pie__columnas a,
+.pie__columnas li > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  font-size: 1.0625rem;
+  letter-spacing: -0.015em;
+}
+.pie__contacto svg {
+  color: var(--a-tinta-suave);
+}
+@media (min-width: 560px) {
+  .pie__columnas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1000px) {
+  .pie__columnas {
+    grid-template-columns: 1fr 1fr 1.3fr;
+  }
+}
+.pie__casos {
+  margin-top: clamp(32px, 4vw, 56px);
+  padding-top: 26px;
+  border-top: 1px solid var(--a-raya);
+}
+.pie__casos a {
+  display: inline-block;
+  padding-block: 7px;
+}
+@media (hover: hover) {
+  .pie a:not(.pie__marca):hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 1px;
+  }
+}
+.pie__base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 20px;
+  margin-top: 22px;
+  font-size: 0.875rem;
+  color: var(--a-tinta-suave);
+}
+.pie__base button {
+  min-height: 48px;
+  color: var(--a-tinta);
+}
+
+/* ── El atajo y el aviso ───────────────────────────────────── */
+.flotante {
+  position: fixed;
+  z-index: 50;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 20px 0 22px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+.aviso {
+  border: 0;
+  padding: 12px;
+  width: min(100% - 12px, 500px);
+  max-width: none;
+  margin: auto auto 12px;
+  background: none;
+  color: var(--a-tinta);
+  overflow: visible;
+}
+@media (min-width: 620px) {
+  .aviso {
+    margin: auto;
+  }
+}
+.aviso::backdrop {
+  background: color-mix(in srgb, var(--a-papel) 55%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: aviso-telon 0.3s var(--ease-out);
+}
+@keyframes aviso-telon {
+  from {
+    opacity: 0;
+  }
+}
+.aviso__caja {
+  display: grid;
+  gap: 16px;
+  padding: 28px;
+  border-radius: 32px;
+  animation: llega-aviso var(--a-resorte-vivo-ms) var(--a-resorte-vivo);
+}
+@keyframes llega-aviso {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.93);
+    filter: blur(8px);
+  }
+}
+[data-movimiento='calma'] .aviso__caja,
+[data-movimiento='calma'] .aviso::backdrop {
+  animation: none;
+}
+.aviso__caja h2 {
+  display: grid;
+  gap: 14px;
+}
+.aviso__caja p {
+  color: var(--a-tinta-suave);
+}
+.aviso__acciones {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* ── Saltar al contenido ───────────────────────────────────── */
+.skip-link {
+  position: fixed;
+  z-index: 99;
+  top: 12px;
+  left: 12px;
+  padding: 14px 20px;
+  border-radius: 999px;
+  color: var(--a-papel);
+  background: var(--a-tinta);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+.cargando-ruta {
+  min-height: 100vh;
+}

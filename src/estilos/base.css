@@ -1,0 +1,81 @@
+/* Etiquetas. Todo aquí vive en @layer sitio (index.css). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--a-papel);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 110px;
+  overscroll-behavior-y: none;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--a-tinta);
+  background: transparent;
+  font-family: 'Geist Variable', 'Geist reserva', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+body.sin-rueda {
+  overflow: hidden;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote {
+  margin: 0;
+  padding: 0;
+}
+h1, h2, h3, h4 {
+  font-weight: inherit;
+  font-size: inherit;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+ul, ol {
+  list-style: none;
+}
+img, svg, canvas, video {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+em {
+  font-style: normal;
+}
+strong {
+  font-weight: 560;
+}
+::selection {
+  background: color-mix(in srgb, var(--a-acento) 40%, transparent);
+}
+:focus-visible {
+  outline: 2px solid var(--a-anillo);
+  outline-offset: 3px;
+}
+main:focus {
+  outline: none;
+}

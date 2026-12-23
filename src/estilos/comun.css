@@ -1,0 +1,499 @@
+/* ============================================================
+   LO COMÚN: medidas, títulos, secciones y cómo llega cada cosa.
+   ============================================================ */
+:root {
+  --margen: clamp(18px, 4.4vw, 64px);
+  --aire: clamp(96px, 13vw, 208px);
+  --titulo-1: clamp(2.9rem, 1.1rem + 7.6vw, 7.6rem);
+  --titulo-2: clamp(2.35rem, 1.2rem + 4.9vw, 5.5rem);
+  --titulo-3: clamp(1.5rem, 1.2rem + 1.2vw, 2.15rem);
+  --letra-guia: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
+}
+
+.lienzo {
+  width: min(100% - var(--margen) * 2, 1360px);
+  margin-inline: auto;
+}
+.lienzo--medio {
+  max-width: 940px;
+}
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Secciones ─────────────────────────────────────────────── */
+.seccion {
+  position: relative;
+  padding-block: calc(var(--aire) / 2);
+}
+.seccion:last-of-type {
+  padding-bottom: var(--aire);
+}
+
+/* ── Títulos: grandes y delgados. Lo que importa engorda, no cambia de color. ── */
+.rotulo {
+  font-size: 0.875rem;
+  line-height: 1.3;
+  font-weight: 450;
+  color: var(--a-tinta-suave);
+}
+.t1,
+.t2,
+.t3 {
+  font-weight: 260;
+  letter-spacing: -0.052em;
+  line-height: 0.95;
+}
+.t1 {
+  font-size: var(--titulo-1);
+}
+.t2 {
+  font-size: var(--titulo-2);
+  line-height: 0.97;
+}
+.t3 {
+  font-size: var(--titulo-3);
+  font-weight: 330;
+  letter-spacing: -0.034em;
+  line-height: 1.08;
+}
+.t1 .fuerte,
+.t2 .fuerte {
+  font-weight: 470;
+}
+.guia {
+  font-size: var(--letra-guia);
+  line-height: 1.5;
+  color: var(--a-tinta-suave);
+  max-width: 46ch;
+}
+.nota {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--a-tinta-suave);
+}
+.enlace {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+  color: var(--a-tinta);
+  font-weight: 480;
+  transition: text-decoration-color 0.2s var(--ease-out);
+}
+@media (hover: hover) {
+  .enlace:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* El encabezado de una sección: el título arriba a la izquierda, donde el fondo es casi blanco. */
+.cabeza {
+  display: grid;
+  gap: clamp(16px, 2vw, 28px);
+  margin-bottom: clamp(36px, 5vw, 76px);
+}
+.cabeza .rotulo {
+  margin-bottom: -4px;
+}
+.cabeza .t2 {
+  max-width: 15ch;
+}
+.cabeza--ancha .t2 {
+  max-width: 22ch;
+}
+@media (min-width: 1000px) {
+  .cabeza--reparto {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    column-gap: 6vw;
+    align-items: end;
+  }
+  .cabeza--reparto .rotulo {
+    grid-column: 1 / -1;
+  }
+  .cabeza--reparto .guia {
+    padding-bottom: 0.4em;
+  }
+}
+
+/* ── Acciones ──────────────────────────────────────────────── */
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.a-boton[data-talla='grande'] {
+  height: 58px;
+  padding-inline: 1.75rem;
+  font-size: 1.0625rem;
+}
+.a-boton svg {
+  flex-shrink: 0;
+}
+.boton-flecha {
+  transition: transform var(--a-resorte-vivo-ms) var(--a-resorte-vivo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .a-boton:hover .boton-flecha,
+  .con-flecha:hover .boton-flecha {
+    transform: translateX(4px);
+  }
+}
+.con-flecha {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+/* ── Listas ────────────────────────────────────────────────── */
+/* Renglones con aire y una raya fina: nada de casillas ni de cuadritos con ícono. */
+.renglones > li {
+  padding-block: 0.72em;
+  border-top: 1px solid var(--a-raya);
+}
+.renglones > li:first-child {
+  border-top: 0;
+}
+.corrido {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 0;
+  color: var(--a-tinta-suave);
+  font-size: 0.9375rem;
+}
+.corrido > li + li::before {
+  content: '·';
+  margin-inline: 0.6em;
+  color: var(--a-tinta-tenue);
+}
+
+/* ── Cifras y precios: enormes y delgados, con el signo y los centavos chicos ── */
+.monto {
+  display: inline-flex;
+  align-items: flex-start;
+  font-weight: var(--a-cifra-peso, 250);
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.monto__signo {
+  font-size: 0.42em;
+  line-height: 1;
+  margin: 0.1em 0.12em 0 0;
+  letter-spacing: 0;
+}
+.monto__cola {
+  align-self: flex-end;
+  font-size: 0.24em;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  margin-left: 0.5em;
+  font-weight: 420;
+  color: var(--a-tinta-suave);
+}
+
+/* ── Cómo llega cada cosa: desde el desenfoque, con resorte, en orden ── */
+@media (prefers-reduced-motion: no-preference) {
+  .con-js .llega {
+    opacity: 0;
+  }
+  .con-js .llega.ya {
+    opacity: 1;
+    animation: llega var(--a-resorte-suave-ms) var(--a-resorte-suave) backwards;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+  @keyframes llega {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0) scale(0.965);
+      filter: blur(12px);
+    }
+  }
+}
+
+/* ── El cambio de día a noche se abre desde el botón ───────── */
+html[data-tema-cambia]::view-transition-old(root),
+html[data-tema-cambia]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-tema-cambia]::view-transition-new(root) {
+  animation: tema-abre 900ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+@keyframes tema-abre {
+  from {
+    clip-path: circle(0 at var(--tema-x) var(--tema-y));
+  }
+  to {
+    clip-path: circle(var(--tema-r) at var(--tema-x) var(--tema-y));
+  }
+}
+
+/* ── Un título llega renglón por renglón ───────────────────── */
+.titulo__linea {
+  display: inline;
+}
+.titulo:has(.titulo__linea + .titulo__linea) .titulo__linea {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .con-js .titulo .titulo__linea {
+    opacity: 0;
+  }
+  .con-js .titulo:not(:has(.titulo__linea + .titulo__linea)) .titulo__linea {
+    display: inline-block;
+  }
+  .con-js .titulo.ya .titulo__linea {
+    opacity: 1;
+    animation: llega var(--a-resorte-flotar-ms) var(--a-resorte-suave) backwards;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+}
+
+/* ── Migas ─────────────────────────────────────────────────── */
+.migas ol {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+  color: var(--a-tinta-suave);
+}
+.migas li {
+  display: inline-flex;
+  align-items: center;
+}
+.migas li + li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin-inline: 11px;
+  border-top: 1.4px solid currentColor;
+  border-right: 1.4px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.55;
+}
+.migas a,
+.migas span {
+  padding-block: 9px;
+}
+.migas [aria-current] {
+  color: var(--a-tinta);
+}
+
+/* ── Precio ────────────────────────────────────────────────── */
+.precio {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  font-size: clamp(3.6rem, 2.4rem + 3.4vw, 5.6rem);
+}
+.precio__desde,
+.precio__extra {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--a-tinta-suave);
+}
+.precio[data-palabras] {
+  font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.9rem);
+}
+.monto--palabras {
+  white-space: normal;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-weight: 280;
+}
+
+/* ── Preguntas ─────────────────────────────────────────────── */
+.preguntas {
+  display: grid;
+}
+.pregunta {
+  position: relative;
+  border-radius: var(--a-r-tarjeta);
+  transition:
+    background-color 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out),
+    margin var(--a-resorte-suave-ms) var(--a-resorte-suave);
+}
+.pregunta + .pregunta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: clamp(16px, 2vw, 28px);
+  height: 1px;
+  background: var(--a-raya);
+  transition: opacity 0.2s;
+}
+.pregunta[data-abierta] {
+  margin-block: 10px;
+  background: var(--a-cristal-fuerte);
+  box-shadow: var(--a-sombra-tarjeta), inset 0 0 0 1px var(--a-filo), inset 0 1.5px 0 0 var(--a-brillo);
+}
+.pregunta[data-abierta]::before,
+.pregunta[data-abierta] + .pregunta::before {
+  opacity: 0;
+}
+.pregunta button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  padding: clamp(18px, 1.6vw, 26px) clamp(16px, 2vw, 28px);
+  text-align: left;
+  font-size: clamp(1.1875rem, 1.05rem + 0.6vw, 1.625rem);
+  font-weight: 380;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.pregunta__mas {
+  transition: transform var(--a-resorte-vivo-ms) var(--a-resorte-vivo);
+}
+[aria-expanded='true'] .pregunta__mas {
+  transform: rotate(135deg);
+}
+.pregunta__hueco {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--a-resorte-firme-ms) var(--a-resorte-firme);
+}
+.pregunta__hueco > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.pregunta__hueco p {
+  max-width: 66ch;
+  padding: 0 clamp(16px, 2vw, 28px) clamp(22px, 2vw, 30px);
+  color: var(--a-tinta-suave);
+  opacity: 0;
+  transform: translateY(-10px);
+  filter: blur(6px);
+  transition:
+    opacity 0.24s var(--ease-out),
+    filter 0.24s var(--ease-out),
+    transform var(--a-resorte-suave-ms) var(--a-resorte-suave);
+}
+.pregunta[data-abierta] .pregunta__hueco {
+  grid-template-rows: 1fr;
+}
+.pregunta[data-abierta] .pregunta__hueco p {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* ── Pasos ─────────────────────────────────────────────────── */
+.pasos {
+  display: grid;
+  gap: clamp(28px, 3vw, 48px);
+}
+.pasos__cifra {
+  display: block;
+  font-size: clamp(5rem, 3.4rem + 6vw, 10.5rem);
+  line-height: 0.8;
+  margin-left: -0.05em;
+}
+.pasos h3 {
+  margin-top: 0.75em;
+}
+.pasos p {
+  margin-top: 0.5em;
+  color: var(--a-tinta-suave);
+  max-width: 34ch;
+}
+@media (max-width: 699px) {
+  .pasos li {
+    display: grid;
+    grid-template-columns: 5.4rem minmax(0, 1fr);
+    column-gap: 14px;
+  }
+  .pasos__cifra {
+    grid-row: 1 / 3;
+  }
+  .pasos h3 {
+    margin-top: 0;
+  }
+}
+@media (min-width: 700px) {
+  .pasos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .pasos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  /* Cada paso un poco más abajo que el anterior: se lee como un camino. */
+  .pasos li {
+    margin-top: calc(var(--i) * 44px);
+  }
+}
+
+/* ── El cierre ─────────────────────────────────────────────── */
+.cierre {
+  display: grid;
+  align-items: center;
+  min-height: min(100svh, 980px);
+  padding-block: clamp(90px, 11vw, 170px);
+}
+.cierre__lienzo {
+  position: relative;
+}
+.cierre__rotulo {
+  display: flex;
+  gap: 1.6em;
+  margin-bottom: 26px;
+}
+.cierre__rotulo span + span {
+  color: var(--a-tinta);
+}
+.cierre .t1 {
+  position: relative;
+  max-width: 13ch;
+}
+.cierre__abajo {
+  position: relative;
+  display: grid;
+  gap: 26px;
+  margin-top: clamp(28px, 3.4vw, 52px);
+  max-width: 620px;
+}
+.cierre__abajo .nota {
+  max-width: 46ch;
+}
+.cierre__marca {
+  position: absolute;
+  right: -2%;
+  bottom: -6%;
+  width: clamp(230px, 34vw, 560px);
+  filter: drop-shadow(0 60px 60px rgb(var(--a-sombra) / 0.28));
+}
+.cierre__marca .marca {
+  width: 100%;
+}
+.cierre__marca img {
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 899px) {
+  .cierre__marca {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 132px;
+    margin-bottom: 30px;
+  }
+}
+@media (max-width: 619px) {
+  .acciones .a-boton[data-talla='grande'] {
+    width: 100%;
+  }
+}

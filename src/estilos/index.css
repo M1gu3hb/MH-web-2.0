@@ -1,0 +1,9 @@
+/* El sitio de Morphiq. El orden importa: primero los valores (tokens), luego el material (piezas) y al final lo propio.
+   Las reglas de etiqueta van en la capa `sitio`, la más débil: dentro de un escenario mandan las del punto de venta. */
+@layer sitio, properties, theme, base, components, utilities;
+@import './letras.css';
+@import './tokens.css';
+@import './piezas.css';
+@import './base.css' layer(sitio);
+@import './comun.css';
+@import './marco.css';

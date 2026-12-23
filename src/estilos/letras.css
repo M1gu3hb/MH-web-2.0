@@ -1,0 +1,31 @@
+/* Geist y Geist Mono (SIL Open Font License 1.1), sólo el subconjunto latino que usa el sitio. */
+@font-face {
+  font-family: 'Geist Variable';
+  src: url('../fuentes/geist-latin-v1.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist';
+  src: url('../fuentes/geist-latin-v1.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('../fuentes/geist-mono-latin-v1.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* La letra de reserva, con las medidas de Geist: al llegar la buena, nada salta. */
+@font-face {
+  font-family: 'Geist reserva';
+  src: local('Arial'), local('Helvetica Neue'), local('Roboto');
+  size-adjust: 104.5%;
+  ascent-override: 88%;
+  descent-override: 21%;
+  line-gap-override: 9%;
+}
