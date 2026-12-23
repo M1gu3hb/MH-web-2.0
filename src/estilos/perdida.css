@@ -40,8 +40,10 @@
   transform-origin: 50% 95%;
   transition: transform var(--a-resorte-vivo-ms) var(--a-resorte-vivo);
 }
-.salidas a:hover .objeto {
-  transform: scale(1.12) translateY(-3%);
+@media (hover: hover) {
+  .salidas a:hover .objeto {
+    transform: scale(1.12) translateY(-3%);
+  }
 }
 .salidas h2 {
   margin-top: 12px;

@@ -25,8 +25,6 @@ import { ESCALA, LENTO, origenReciente, TINTE, useEstadoLento, useTinte, type Es
 /** La paleta de la entrada con PIN: la de la marca. */
 const PALETA_PUERTA = 'lima' as const
 
-/** La primera pintura de la sesión se revela desde el papel; las siguientes ya no. */
-let primera = true
 
 // ─── El fondo responde a lo que pasa ────────────────────────────────────────
 // Quién responde, cuándo y cuánto lo decide fondo/reaccion.ts (lo llama `momento()`). Aquí sólo se pinta: una luz
@@ -293,8 +291,7 @@ export function Fondo() {
     m.pintar(ajustados)
     // Con la puerta entreabierta (la entrada con PIN), la malla nace ya así; si no, la primera pintura sube desde el papel.
     if (veloPuesto.hasta < 1) m.velo(veloPuesto.hasta, 0, veloPuesto)
-    else if (primera && movimiento !== 'calma') m.revelar(TIEMPOS.revelar)
-    primera = false
+    // La primera pintura aparece encima de la quieta (src/estilos/comun.css).
     const ro = new ResizeObserver(() => m.medir())
     ro.observe(c)
     return () => {

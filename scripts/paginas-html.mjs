@@ -90,8 +90,9 @@ function cabecera({ dominio, path, title, description, image, grafo }) {
  * base se eliminan antes, porque dos meta robots contradictorias en la
  * misma página son una ambigüedad que no hay razón para dejar ahí.
  */
-function aplicar(base, head, noscript, robots) {
+function aplicar(base, head, noscript, robots, paleta) {
   let html = base;
+  if (paleta) html = html.replace(/data-paleta="\w+"/, `data-paleta="${paleta}"`);
   if (robots) {
     html = html.replace(/\s*<meta name="(robots|googlebot)"[^>]*\/>/g, '');
   }
@@ -174,6 +175,8 @@ async function main() {
       .join('\n    ');
 
   const { RUTAS, DOMINIO, MENU } = await importar('src/config/rutas.js');
+  const { PALETA_DE, PALETA_PORTADA } = await importar('src/paginas/paletas.js');
+  const { paletaDeColor } = await importar('src/lib/color.js');
   const { PAGINAS_SERVICIO, SERVICIOS } = await importar('src/content/servicios.js');
   const { PROYECTOS } = await importar('src/content/proyectos.js');
   const { PLANES, precioEnLinea, rutaDelPlan } = await importar('src/config/pricing.js');
@@ -346,6 +349,7 @@ async function main() {
     paginas.push({
       path: ruta,
       modulo: 'ServicioDetalle',
+      paleta: PALETA_DE[p.id],
       title: p.seo.title,
       description: p.seo.description,
       migas: p.migas,
@@ -436,6 +440,7 @@ async function main() {
     paginas.push({
       path: ruta,
       modulo: 'ProyectoDetalle',
+      paleta: paletaDeColor(p.acento),
       title: `${p.tituloSeo ?? `${p.nombre}: ${p.tipo}`} | Morphiq`,
       description: p.resumen,
       image: imagenSocial,
@@ -549,7 +554,8 @@ async function main() {
       'O cambió de sitio. Desde aquí puedes seguir a donde ibas.',
       enlacesPrincipales
     ),
-    true
+    true,
+    PALETA_PORTADA.NoEncontrada
   );
   writeFileSync(join(DIST, '404.html'), html404);
 
@@ -567,7 +573,7 @@ async function main() {
     ];
     const preload = pag.modulo ? '\n    ' + precargar(pag.modulo) : '';
     const head = cabecera({ dominio: DOMINIO, ...pag, grafo }) + preload;
-    const html = aplicar(base, head, pag.noscript);
+    const html = aplicar(base, head, pag.noscript, false, pag.paleta ?? PALETA_PORTADA[pag.modulo]);
     const destino = join(DIST, pag.path, 'index.html');
     mkdirSync(dirname(destino), { recursive: true });
     writeFileSync(destino, html);

@@ -79,6 +79,10 @@ const PARCHES = [
   // three avisa en la consola cuando el desenfoque pide más muestras de las que da; éste es el máximo sin aviso.
   ['maqueta/fachada-viva.ts', 'new RoomEnvironment(), 0.06', 'new RoomEnvironment(), 0.04'],
   ['maqueta/viva.ts', 'new RoomEnvironment(), 0.06', 'new RoomEnvironment(), 0.04'],
+  // La página ya tiene su color, quieto, desde el primer cuadro (--a-malla-quieta): la malla viva aparece encima, no sube desde el papel.
+  ['fondo/fondo.tsx', '/** La primera pintura de la sesión se revela desde el papel; las siguientes ya no. */\nlet primera = true\n', ''],
+  ['fondo/fondo.tsx', '    primera = false\n', ''],
+  ['fondo/fondo.tsx', "else if (primera && movimiento !== 'calma') m.revelar(TIEMPOS.revelar)", '// La primera pintura aparece encima de la quieta (src/estilos/comun.css).'],
   // Las imágenes viven en otra carpeta.
   ['tokens.ts', '/morphiqpos/assets/maqueta/blanco/', '/mpos/maqueta/'],
   ['tokens.ts', '/morphiqpos/assets/maqueta/', '/mpos/maqueta/'],

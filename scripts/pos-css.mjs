@@ -25,6 +25,10 @@ const pos = path.join(raiz, 'src/pos');
 const tmp = await mkdtemp(path.join(os.tmpdir(), 'tokens-'));
 await build({ entryPoints: [path.join(pos, 'real/tokens.ts')], outfile: path.join(tmp, 't.mjs'), format: 'esm', bundle: true, logLevel: 'error' });
 const T = await import(pathToFileURL(path.join(tmp, 't.mjs')).href);
+// La malla de cada paleta, quieta y en CSS: es el fondo desde el primer cuadro, hasta que llega la viva (y sin WebGL, siempre).
+await build({ entryPoints: [path.join(pos, 'real/fondo/malla.ts')], outfile: path.join(tmp, 'm.mjs'), format: 'esm', bundle: true, logLevel: 'error', alias: { '~/tokens': path.join(pos, 'real/tokens.ts') } });
+const { ajustarColores, mallaCss } = await import(pathToFileURL(path.join(tmp, 'm.mjs')).href);
+const quietas = Object.entries(T.PALETAS).flatMap(([id, p]) => ['light', 'dark'].map((t) => `[data-theme='${t}'][data-paleta='${id}']{--a-malla-quieta:${mallaCss(ajustarColores(p[t], { intensidad: 0.74, saturacion: 1 }))}}`));
 const linear = Object.entries(T.RESORTES).map(([k, r]) => {
   const d = T.resorteDura(r), n = 36, p = [];
   for (let i = 0; i <= n; i++) p.push(i === n ? '1' : T.resorteEn(r, (i / n) * d).toFixed(4));
@@ -33,7 +37,7 @@ const linear = Object.entries(T.RESORTES).map(([k, r]) => {
 const personal = '--a-transparencia:0.4;--a-desenfoque:18px;--a-borde-fuerza:0.6;--a-borde-grosor:1.5px;--a-relleno-fuerza:0.6;--a-fondo-intensidad:1;--a-fondo-saturacion:1;--a-cifra-peso:250;--a-cifra-dec:0.42;--a-cifra-mon:0.42';
 await writeFile(
   path.join(raiz, 'src/estilos/tokens.css'),
-  `/* Generado por scripts/pos-css.mjs desde src/pos/real/tokens.ts. No se edita a mano. */\n${T.tokensCss()}\n@supports (transition-timing-function: linear(0, 1)){:root{${linear.join(';')}}}\n:root{${personal}}\n`,
+  `/* Generado por scripts/pos-css.mjs desde src/pos/real/tokens.ts. No se edita a mano. */\n${T.tokensCss()}\n@supports (transition-timing-function: linear(0, 1)){:root{${linear.join(';')}}}\n:root{${personal}}\n${quietas.join('\n')}\n`,
 );
 
 /* ── 2. Las hojas ─────────────────────────────────────────── */

@@ -2,7 +2,7 @@
    INICIO
    ============================================================ */
 
-/* ── La portada: el símbolo manda y la frase le pasa por delante ── */
+/* ── La portada: la frase de un lado y el símbolo, entero, del otro ── */
 .portada {
   min-height: 100svh;
   padding-top: clamp(84px, 11vh, 120px);
@@ -90,10 +90,12 @@
   color: var(--texto);
   transition: color 0.2s;
 }
-.portada__frentes a:hover {
-  color: var(--a-tinta);
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
+@media (hover: hover) {
+  .portada__frentes a:hover {
+    color: var(--a-tinta);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
 }
 .portada__datos dt {
   font-weight: 520;
@@ -103,17 +105,22 @@
   color: var(--texto);
 }
 @media (min-width: 1000px) {
-  .portada__titulo {
-    font-size: min(var(--titulo-1), 13vh);
+  .portada__lienzo {
+    --letra: min(var(--titulo-1), 12.6vh);
   }
+  .portada__titulo {
+    max-width: 6.4em;
+    font-size: var(--letra);
+  }
+  /* Ocupa lo que deja libre la frase: nunca la pisa. */
   .portada .simbolo {
     position: absolute;
-    top: -3%;
+    top: -2%;
     right: clamp(-60px, -2.6vw, -12px);
-    width: min(54%, 80vh);
+    width: min(100% - 5.95 * var(--letra) + 2.6vw, 80vh);
   }
   .portada__abajo {
-    max-width: 620px;
+    max-width: min(620px, 50%);
   }
   .portada__datos {
     position: absolute;

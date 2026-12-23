@@ -44,6 +44,7 @@ export default function Fachada({ nombre, paleta, noche }) {
     };
   }, []);
 
+  const armando = estado === 'arma';
   useEffect(() => {
     let sigue = true;
     rotulosDe(nombre).then((r) => {
@@ -63,7 +64,7 @@ export default function Fachada({ nombre, paleta, noche }) {
     return () => {
       sigue = false;
     };
-  }, [nombre, paleta, noche, estado === 'arma']);
+  }, [nombre, paleta, noche, armando]);
 
   const base = parecida(paleta);
   return (

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-MX" data-theme="light" data-paleta="lima" data-movimiento="normal" data-bordes="destacadas" data-borde-tecnica="esquina" data-borde-luz="si" data-relleno="no" data-brillo="si" data-vidrioso="si" data-fondo-estilo="fluida" data-cifras="delgada" data-estados="tipo">
+<html lang="es-MX" data-theme="light" data-paleta="electrico" data-movimiento="normal" data-bordes="destacadas" data-borde-tecnica="esquina" data-borde-luz="si" data-relleno="no" data-brillo="si" data-vidrioso="si" data-fondo-estilo="fluida" data-cifras="delgada" data-estados="tipo">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,6 +13,7 @@
         try {
           if (localStorage.getItem('morphiq-tema') === 'dark') {
             d.setAttribute('data-theme', 'dark');
+            if (d.getAttribute('data-paleta') === 'electrico') d.setAttribute('data-paleta', 'humo');
             document.querySelector('meta[name="theme-color"]').content = '#15110e';
           }
         } catch (e) {}

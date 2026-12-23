@@ -19,6 +19,26 @@
 .lienzo--medio {
   max-width: 940px;
 }
+/* El color está desde el primer cuadro: la misma malla, quieta. La viva aparece encima cuando llega. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -2px;
+  z-index: -1;
+  background: var(--a-malla-quieta, var(--a-papel));
+  pointer-events: none;
+}
+.a-fondo {
+  background: none;
+}
+.a-fondo-lienzo {
+  animation: fondo-llega 0.9s var(--ease-out) backwards;
+}
+@keyframes fondo-llega {
+  from {
+    opacity: 0;
+  }
+}
 .solo-lector {
   position: absolute;
   width: 1px;

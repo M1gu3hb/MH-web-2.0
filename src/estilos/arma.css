@@ -104,8 +104,10 @@
   box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.6), 0 8px 14px -8px rgb(var(--a-sombra) / 0.6);
   transition: transform var(--a-resorte-vivo-ms) var(--a-resorte-vivo), box-shadow 0.25s;
 }
-.arma__color:hover i {
-  transform: scale(1.07);
+@media (hover: hover) {
+  .arma__color:hover i {
+    transform: scale(1.07);
+  }
 }
 .arma__color:active i {
   transform: scale(0.92);
@@ -148,8 +150,10 @@
   opacity: 0;
   cursor: pointer;
 }
-.arma__estilo:hover {
-  color: var(--a-tinta);
+@media (hover: hover) {
+  .arma__estilo:hover {
+    color: var(--a-tinta);
+  }
 }
 .arma__estilo:active {
   transform: scale(0.94);

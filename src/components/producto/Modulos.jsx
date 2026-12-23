@@ -3,7 +3,7 @@
  * controles; inventario, compras y sucursales se arman con las mismas piezas. Todas se pueden tocar.
  */
 import { useEffect, useRef, useState } from 'react';
-import { CheckmarkCircle02Icon, ChefHatIcon, DeliveryBox01Icon, KitchenUtensilsIcon, Store01Icon, WarehouseIcon } from '@hugeicons/core-free-icons';
+import { CheckmarkCircle02Icon, ChefHatIcon, KitchenUtensilsIcon, Store01Icon, WarehouseIcon } from '@hugeicons/core-free-icons';
 
 import { Ico } from '~/ui/base';
 import { Cifra, Matriz } from '~/ui/cifra';
@@ -175,6 +175,20 @@ function Usuarios({ viva }) {
 }
 
 /* ── Compras: la caja llega al almacén y entonces sube la existencia ── */
+/** La caja que llega: cartón de tres caras con su cinta. */
+function Caja() {
+  return (
+    <svg viewBox="0 0 72 62" width="72" height="62">
+      <path d="M36 1 70 14 36 28 2 14Z" fill="#ecc899" />
+      <path d="M2 14 36 28V61L2 46Z" fill="#d6a670" />
+      <path d="M70 14 36 28V61L70 46Z" fill="#b98350" />
+      <path d="M17.5 7.9 24 5.4 58 18.9 51.5 21.6Z" fill="#fff3df" opacity=".78" />
+      <path d="M51.5 21.6 58 18.9V29l-6.5 2.7Z" fill="#fff3df" opacity=".5" />
+      <path d="m8 34 11 4.7v6.6L8 40.6Z" fill="#7d5228" opacity=".32" />
+    </svg>
+  );
+}
+
 function Compras({ viva }) {
   const [fase, setFase] = useState('viene');
   const [hay, setHay] = useState(4);
@@ -192,7 +206,7 @@ function Compras({ viva }) {
     <div className="m-compras" data-fase={fase}>
       <div className="m-compras__via">
         <span className="m-compras__de"><b>Compra #37</b>Lácteos del Valle · 12 kg</span>
-        <span className="m-compras__linea" aria-hidden="true"><i><Ico icon={DeliveryBox01Icon} size={30} stroke={1.3} /></i></span>
+        <span className="m-compras__linea" aria-hidden="true"><i><Caja /></i></span>
         <span className="m-compras__a"><Ico icon={WarehouseIcon} size={40} stroke={1.2} /><Cifra valor={hay} sufijo=" kg" ya /><em>Almacén</em></span>
       </div>
       <div className="m-compras__pie">

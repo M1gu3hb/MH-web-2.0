@@ -17,11 +17,18 @@
   margin-bottom: clamp(8px, 1.4vh, 26px);
 }
 .portada-pos__marca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 6px 18px;
   margin-bottom: clamp(12px, 1.8vh, 26px);
+}
+.portada-pos__marca .firma {
+  margin: 0 0 3px;
 }
 @media (min-width: 1000px) {
   .portada-pos .t1 {
-    font-size: min(var(--titulo-1), 12vh);
+    font-size: min(var(--titulo-1), 10.6vh);
   }
 }
 .portada-pos .t1 {
@@ -47,11 +54,14 @@
   .portada-pos__abajo {
     max-width: 440px;
   }
+  .portada-pos__abajo .acciones {
+    flex-wrap: nowrap;
+  }
   .portada-pos__maqueta {
     position: absolute;
     right: -5.5%;
-    bottom: -7%;
-    width: min(72%, 1080px, 118vh);
+    bottom: -8%;
+    width: min(66%, 105.5% - 490px, 1000px, 116vh);
   }
   .portada-pos {
     padding-bottom: 8vh;

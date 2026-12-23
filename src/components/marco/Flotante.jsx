@@ -57,7 +57,7 @@ export function Flotante() {
           exit={{ opacity: 0, y: 18, scale: 0.92, transition: { duration: 0.18 } }}
           transition={VIVO}
         >
-          <span>Hablemos</span>
+          <span><b>Hablemos</b></span>
           <Icono i={WhatsappIcon} t={22} />
         </Motion.a>
       )}

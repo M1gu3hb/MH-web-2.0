@@ -73,6 +73,7 @@ export default function Maqueta({ paleta = 'lima', nombre = null, objetos, alEle
   }, [traer]);
 
   /* Lo escrito: en el 3D va en sus telas; en la imagen, pintado encima con la misma inclinación. */
+  const armando = lista === 'armando';
   useEffect(() => {
     let sigue = true;
     rotulosDe(nombre).then((r) => {
@@ -92,7 +93,7 @@ export default function Maqueta({ paleta = 'lima', nombre = null, objetos, alEle
     return () => {
       sigue = false;
     };
-  }, [nombre, noche, tono, lista === 'armando']);
+  }, [nombre, noche, tono, armando]);
 
   const senala = useCallback((id) => {
     const sitio = id ? (viva.current?.levantar(id) ?? SITIOS[id]?.rotulo ?? null) : (viva.current?.levantar(null), null);

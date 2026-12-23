@@ -88,9 +88,11 @@
   color: var(--a-tinta-suave);
   opacity: 1;
 }
-.campo :is(input, textarea):hover,
-.elige > button:hover {
-  background: var(--a-cristal-fuerte);
+@media (hover: hover) {
+  .campo :is(input, textarea):hover,
+  .elige > button:hover {
+    background: var(--a-cristal-fuerte);
+  }
 }
 .campo :is(input, textarea):focus,
 .elige > button:focus-visible {
@@ -191,10 +193,12 @@
   color: inherit;
   border-bottom: 1px solid var(--a-raya);
   font-size: 1.0625rem;
-  transition: padding var(--a-resorte-vivo-ms) var(--a-resorte-vivo);
+  transition: transform var(--a-resorte-vivo-ms) var(--a-resorte-vivo);
 }
-.vias li a:hover {
-  padding-left: 8px;
+@media (hover: hover) {
+  .vias li a:hover {
+    transform: translateX(8px);
+  }
 }
 .vias .nota,
 .despues .nota {
