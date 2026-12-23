@@ -1,0 +1,446 @@
+/* ============================================================
+   ARMA TU POS: los pasos en un cristal; el local, el papel y el sistema en la misma escena.
+   ============================================================ */
+.arma {
+  position: relative;
+  display: grid;
+  gap: clamp(20px, 3vw, 44px);
+  margin-top: clamp(28px, 4vw, 64px);
+}
+.arma__pasos {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  align-content: start;
+  padding: clamp(18px, 1.9vw, 28px);
+  border-radius: var(--a-r-tarjeta);
+  background: var(--a-cristal-fuerte);
+  box-shadow: inset 0 1px 0 var(--a-brillo), var(--a-sombra-tarjeta);
+  -webkit-backdrop-filter: blur(var(--a-blur-tarjeta)) saturate(var(--a-sat-cristal));
+  backdrop-filter: blur(var(--a-blur-tarjeta)) saturate(var(--a-sat-cristal));
+}
+.arma__paso {
+  padding-block: 18px;
+  border-top: 1px solid var(--a-raya);
+}
+.arma__paso:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+.arma__paso:first-of-type + .arma__paso {
+  border-top: 0;
+}
+.arma__rotulo {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 0.9375rem;
+  font-weight: 450;
+}
+.arma__rotulo em {
+  font-style: normal;
+  color: var(--a-tinta-suave);
+  animation: arma-dato var(--a-resorte-suave-ms) var(--a-resorte-suave);
+}
+@keyframes arma-dato {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+
+/* 1 · El nombre se escribe grande, como en el letrero. */
+.arma__nombre {
+  width: 100%;
+  padding: 0 0 6px;
+  border: 0;
+  border-bottom: 1.5px solid var(--a-tinta-tenue);
+  border-radius: 0;
+  outline: 0;
+  background: none;
+  color: var(--a-tinta);
+  font: inherit;
+  font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+  font-weight: 290;
+  letter-spacing: -0.045em;
+  transition: border-color 0.2s;
+}
+.arma__nombre::placeholder {
+  color: var(--a-tinta-tenue);
+}
+.arma__nombre:focus {
+  border-color: var(--a-tinta);
+}
+
+/* 2 · El color: cada gota es la malla que va a poner. */
+.arma__colores {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+.arma__color {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  cursor: pointer;
+}
+.arma__color input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.arma__color i {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--malla, var(--a-cristal-hundido));
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.6), 0 8px 14px -8px rgb(var(--a-sombra) / 0.6);
+  transition: transform var(--a-resorte-vivo-ms) var(--a-resorte-vivo), box-shadow 0.25s;
+}
+.arma__color:hover i {
+  transform: scale(1.07);
+}
+.arma__color:active i {
+  transform: scale(0.92);
+}
+.arma__color:has(:checked) i,
+.arma__color[data-puesto] i {
+  transform: scale(0.8);
+  box-shadow: 0 0 0 4px var(--a-papel), 0 0 0 6px var(--a-tinta);
+}
+.arma__color:has(:focus-visible) i {
+  outline: 3px solid var(--a-tinta);
+  outline-offset: 7px;
+}
+.arma__color--libre[data-puesto] i {
+  color: transparent;
+}
+
+/* 3 · Los estilos: cada uno se enseña con su propia cifra. */
+.arma__estilos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.arma__estilo {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 12px 2px 9px;
+  border-radius: 18px;
+  font-size: 0.8125rem;
+  color: var(--a-tinta-suave);
+  cursor: pointer;
+  transition: background 0.25s, color 0.2s, transform var(--a-resorte-vivo-ms) var(--a-resorte-vivo);
+}
+.arma__estilo input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.arma__estilo:hover {
+  color: var(--a-tinta);
+}
+.arma__estilo:active {
+  transform: scale(0.94);
+}
+.arma__estilo:has(:checked) {
+  color: var(--a-tinta);
+  background: var(--a-solido, #fff);
+  box-shadow: 0 10px 18px -12px rgb(var(--a-sombra) / 0.7);
+}
+[data-theme='dark'] .arma__estilo:has(:checked) {
+  background: var(--a-cristal-hundido);
+  box-shadow: inset 0 1px 0 var(--a-brillo);
+}
+.arma__estilo:has(:focus-visible) {
+  outline: 2px solid var(--a-tinta);
+  outline-offset: 2px;
+}
+.arma__muestra {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  font-size: 1.9rem;
+  color: var(--a-tinta);
+}
+.arma__estilo:is([data-estilo='terminal'], [data-estilo='noche']) .arma__muestra {
+  font-size: 1.55rem;
+}
+.arma__paso .a-segmentado {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  width: 100%;
+}
+.arma__paso .a-segmentado [role='radio'] {
+  justify-content: center;
+}
+
+/* 5 · Véndele algo. */
+.arma__vende {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  padding-bottom: 0;
+  text-align: left;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--a-tinta);
+}
+button.arma__vende {
+  cursor: pointer;
+}
+
+/* ── La escena ─────────────────────────────────────────────── */
+.arma__obra {
+  position: relative;
+  aspect-ratio: 1 / 0.86;
+}
+.arma__local,
+.arma__sistema,
+.arma__papel {
+  position: absolute;
+  transition: transform calc(var(--a-resorte-suave-ms) * 1.15) var(--a-resorte-suave), opacity 0.3s;
+}
+.arma__local {
+  top: -4%;
+  left: 0;
+  width: 88%;
+  transform-origin: 40% 0;
+}
+.arma__sistema {
+  right: 0;
+  bottom: 0;
+  width: 84%;
+  transform-origin: 100% 100%;
+}
+.arma__papel .mpos {
+  background: none;
+}
+.arma__papel {
+  left: 2%;
+  bottom: -2%;
+  z-index: 2;
+  width: 340px;
+  transform-origin: 0 100%;
+  pointer-events: none;
+}
+.arma[data-mira='local'] .arma__sistema {
+  transform: scale(0.64);
+}
+.arma[data-mira='sistema'] .arma__local {
+  transform: translate(-3%, -1%) scale(0.56);
+}
+.arma[data-mira='local'] .arma__papel {
+  transform: scale(0.6) rotate(-5deg);
+}
+.arma[data-mira='sistema'] .arma__papel {
+  transform: translate(-60%, 12%) scale(0.42) rotate(-13deg);
+  opacity: 0;
+}
+.arma__sistema .escenario {
+  width: 100%;
+}
+.fachada {
+  position: relative;
+  aspect-ratio: 1400 / 930;
+}
+.fachada__plana,
+.fachada__plana > *,
+.fachada__viva {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fachada__plana > canvas {
+  inset: auto;
+}
+.fachada__plana img {
+  animation: arma-funde 0.4s ease-out;
+}
+@keyframes arma-funde {
+  from {
+    opacity: 0;
+  }
+}
+.fachada__viva {
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+.fachada[data-estado='viva'] .fachada__viva {
+  opacity: 1;
+}
+.fachada[data-estado='viva'] .fachada__plana {
+  opacity: 0;
+  transition: opacity 0.3s 0.4s;
+}
+
+@media (min-width: 1000px) {
+  .arma {
+    grid-template-columns: minmax(320px, 372px) minmax(0, 1fr);
+    align-items: center;
+  }
+  .arma__obra {
+    margin-right: calc(var(--margen) * -0.5);
+    max-height: 860px;
+  }
+}
+@media (min-width: 640px) and (max-width: 999px) {
+  .arma__obra {
+    order: -1;
+  }
+  .arma__pasos {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+  }
+  .arma__paso:nth-of-type(2) {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .arma__vende {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ── En el teléfono es otra cosa: una sola pantalla. Arriba lo que va quedando, abajo el paso y, al alcance del pulgar,
+      los cinco pasos, que nunca se mueven de su sitio. ── */
+@media (max-width: 639px) {
+  .arma {
+    grid-template-rows: minmax(300px, 1fr) auto;
+    gap: 12px;
+    min-height: min(calc(100svh - 96px), 800px);
+    scroll-margin-top: 84px;
+    overflow-anchor: none;
+  }
+  .arma__obra {
+    --s: min(94cqw, calc(100cqh * 0.655));
+    order: -1;
+    aspect-ratio: auto;
+    container-type: size;
+  }
+  .arma__local {
+    top: 0;
+    left: -14px;
+    width: calc(100% + 28px);
+    transform-origin: 50% 0;
+  }
+  .arma__sistema {
+    right: auto;
+    left: calc((100cqw - var(--s)) / 2);
+    width: var(--s);
+  }
+  .arma__papel {
+    bottom: 0;
+    left: 0;
+  }
+  .arma[data-mira='local'] .arma__sistema {
+    transform: translateX(calc((100cqw - var(--s)) / 2)) scale(0.44);
+  }
+  .arma[data-mira='local'] .arma__papel {
+    transform: scale(0.44) rotate(-5deg);
+  }
+  .arma[data-mira='sistema'] .arma__local {
+    transform: translateY(-14%) scale(0.7);
+    opacity: 0;
+  }
+  .arma[data-teclado] {
+    grid-template-rows: auto auto;
+    min-height: 0;
+  }
+  .arma[data-teclado] .arma__obra {
+    aspect-ratio: 1.5;
+  }
+  .arma[data-teclado] :is(.arma__sistema, .arma__papel, .arma__indice) {
+    display: none;
+  }
+  .arma__pasos {
+    padding: 18px 8px 8px;
+    border-radius: 34px;
+  }
+  .arma__paso {
+    padding: 0 12px 16px;
+    border: 0;
+    animation: arma-dato var(--a-resorte-suave-ms) var(--a-resorte-suave);
+  }
+  .arma__vende {
+    display: block;
+    font-size: 1rem;
+  }
+  .arma__indice {
+    order: 1;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 4px;
+    border-radius: 99px;
+    background: var(--a-cristal-hundido);
+  }
+  .arma__indice button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 48px;
+    color: var(--a-tinta-suave);
+    transition: color 0.2s;
+  }
+  .arma__indice button[aria-selected='true'] {
+    color: var(--a-papel);
+  }
+  .arma__marca {
+    position: absolute;
+    inset: 4px auto 4px 4px;
+    width: calc((100% - 8px) / 5);
+    border-radius: 99px;
+    background: var(--a-tinta);
+    transform: translateX(calc(var(--n) * 100%));
+    transition: transform var(--a-resorte-vivo-ms) var(--a-resorte-vivo);
+  }
+  .arma__estilo {
+    padding: 7px 2px 6px;
+    gap: 2px;
+  }
+  .arma__colores {
+    gap: 10px;
+  }
+}
+
+/* Lo que es suyo por dentro: cuatro renglones que se leen de corrido. */
+.capas-marca {
+  display: grid;
+  gap: clamp(22px, 3vw, 44px);
+  margin-top: clamp(48px, 7vw, 110px);
+}
+.capas-marca dt {
+  font-size: var(--titulo-3);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+.capas-marca dd {
+  margin-top: 8px;
+  max-width: 34ch;
+  color: var(--texto);
+}
+@media (min-width: 700px) {
+  .capas-marca {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .capas-marca {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

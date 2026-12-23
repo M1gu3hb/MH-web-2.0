@@ -1,3 +1,4 @@
+import { recuadroDe, acerca, rodar } from '~/rueda'
 import { Alert02Icon, ArrowRight01Icon, BankIcon, Cash01Icon, CreditCardIcon, Discount01Icon, Invoice01Icon, PrinterIcon, Refresh01Icon, SmartphoneNfcIcon, Tick02Icon, UserIcon, WhatsappIcon } from '@hugeicons/core-free-icons'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 
@@ -379,10 +380,10 @@ function Exito({ recibo }: { recibo: Recibo }) {
   const viene = Boolean(recibo.desde)
   // Llega de la escena del cobro: la palomita sigue donde estaba y sube a su lugar con un resorte (FLIP).
   useLayoutEffect(() => {
-    window.scrollTo(0, 0)
+    rodar(0, 0)
     const el = marca.current
     if (!el || !recibo.desde) return
-    const r = el.getBoundingClientRect()
+    const r = recuadroDe(el)
     const { curva, ms } = resorteCss(RESORTES.firme)
     const vuelo = el.animate([{ transform: `translate(${recibo.desde.x - (r.left + r.width / 2)}px, ${recibo.desde.y - (r.top + r.height / 2)}px)` }, { transform: 'none' }], { duration: ms, easing: curva })
     return () => vuelo.cancel()
@@ -617,7 +618,7 @@ function Cuenta({ alTerminar }: { alTerminar: (r: Recibo) => void }) {
     registrarPago({ folio, mesa: mesa.n, metodo, total: parteConsumo, propina: centavos(aPagar - parteConsumo), cliente: cliente?.nombre })
     const cambio = metodo === 'efectivo' ? centavos(recibido - aPagar) : 0
     // La palomita de la escena (si la hay) es de donde sale la del recibo.
-    const caja = enEscena.current ? discoRef.current?.getBoundingClientRect() : undefined
+    const caja = enEscena.current ? recuadroDe(discoRef.current) : undefined
     const desde = caja ? { x: caja.left + caja.width / 2, y: caja.top + caja.height / 2 } : undefined
     // Sin escena (calma, animación apagada) el cobro suena aquí; con escena ya sonó al plegarse.
     if (!enEscena.current) momento('cobro')
@@ -722,7 +723,7 @@ function Cuenta({ alTerminar }: { alTerminar: (r: Recibo) => void }) {
   // «Faltan $X» al tocarlo: el foco va a las teclas del monto recibido (ahí se resuelve) y no se cobra nada.
   const irAlMonto = () => zonaCobro.current?.querySelector<HTMLElement>('.a-teclado .a-tecla')?.focus()
   const cobrarAMano = () => {
-    zonaCobro.current?.closest('.a-cobro-pago')?.scrollIntoView({ block: 'end', behavior: seMueve() ? 'smooth' : 'auto' })
+    acerca(zonaCobro.current?.closest('.a-cobro-pago'), { block: 'end', behavior: seMueve() ? 'smooth' : 'auto' })
     if (metodo !== 'efectivo') return alCobrar()
     // El efectivo exacto: se escribe y se cobra en el siguiente cuadro, ya con lo recibido puesto.
     exacto.current = true

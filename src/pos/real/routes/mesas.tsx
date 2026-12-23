@@ -1,3 +1,4 @@
+import { recuadroDe, acerca } from '~/rueda'
 import { Alert02Icon, ArrowDataTransferHorizontalIcon, ArrowDown01Icon, ArrowRight01Icon, Calendar03Icon, Cancel01Icon, Clock01Icon, Invoice01Icon, Link01Icon, MoreHorizontalIcon, Notification03Icon, QrCodeIcon, Table01Icon, Tick02Icon, UserSwitchIcon } from '@hugeicons/core-free-icons'
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 
@@ -279,7 +280,7 @@ function LeyendaPlegable({ mesas, resalta, alResaltar }: PropsLeyenda) {
     const el = caja.current
     if (!el) return
     setAbierta(abrir)
-    const desde = el.getBoundingClientRect().height
+    const desde = recuadroDe(el).height
     const hasta = abrir ? el.scrollHeight : 0
     anim.current?.cancel()
     el.style.height = abrir ? 'auto' : '0px'
@@ -292,7 +293,7 @@ function LeyendaPlegable({ mesas, resalta, alResaltar }: PropsLeyenda) {
   const bajar = (e: PointerEvent<HTMLButtonElement>) => {
     const el = caja.current
     if (!el || (e.pointerType === 'mouse' && e.button !== 0) || gesto.current) return
-    const h0 = el.getBoundingClientRect().height
+    const h0 = recuadroDe(el).height
     anim.current?.cancel()
     el.style.height = `${h0}px`
     gesto.current = { y: e.clientY, h0, total: el.scrollHeight, mueve: false, huella: [{ y: e.clientY, t: e.timeStamp }] }
@@ -323,7 +324,7 @@ function LeyendaPlegable({ mesas, resalta, alResaltar }: PropsLeyenda) {
       return
     }
     sinClic.current = true
-    const h = el.getBoundingClientRect().height
+    const h = recuadroDe(el).height
     const [primera, ultima] = [g.huella[0], g.huella[g.huella.length - 1]]
     // Si el dedo se quedó quieto antes de soltar, no hay tirón: decide la mitad.
     const v = e.timeStamp - ultima.t > 120 ? 0 : (ultima.y - primera.y) / Math.max(16, ultima.t - primera.t)
@@ -1211,7 +1212,7 @@ export default function Mesas() {
     setResalta(null)
     // En hoja, la hoja se quita de enmedio para que se vea el plano.
     if (!ancha) setElegida(null)
-    requestAnimationFrame(() => plano.current?.scrollIntoView({ block: 'nearest', behavior: seMueve() ? 'smooth' : 'auto' }))
+    requestAnimationFrame(() => acerca(plano.current, { block: 'nearest', behavior: seMueve() ? 'smooth' : 'auto' }))
   }
   const cancelarMudanza = useCallback(() => setMudanza(null), [])
   const mudar = (m: Mesa) => {

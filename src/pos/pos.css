@@ -3570,60 +3570,10 @@
   interpolate-size: allow-keywords;
 }
 
-.a-fondo {
-  z-index: 0;
-  pointer-events: none;
-  background: var(--a-papel);
-  clip-path: inset(-60cqh 0);
-  position: fixed;
-  inset: 0;
-  overflow: visible;
-}
-
-.a-fondo-borde {
-  height: 60cqh;
-  transition: background-color var(--a-t-fundir) ease;
-  position: absolute;
-  inset-inline: 0;
-}
-
-.a-fondo-borde[data-lado="arriba"] {
-  background-color: var(--a-borde-arriba, var(--a-papel));
-  bottom: 100%;
-}
-
-.a-fondo-borde[data-lado="abajo"] {
-  background-color: var(--a-borde-abajo, var(--a-papel));
-  top: 100%;
-}
-
-.a-fondo-lienzo {
-  width: 100%;
-  height: 100%;
-  display: block;
-  position: absolute;
-  inset: 0;
-}
-
-.a-fondo-css {
-  animation: a-aparece var(--a-t-capa, var(--a-t-fundir)) ease both, a-deriva 52s ease-in-out infinite alternate;
-  position: absolute;
-  inset: -12%;
-}
-
 @property --a-frente-r {
   syntax: "<length-percentage>";
   inherits: false;
   initial-value: 0%;
-}
-
-.a-fondo-css[data-frente] {
-  --a-frente: radial-gradient(circle at var(--a-frente-x, 50%) var(--a-frente-y, 50%), #000 var(--a-frente-r), transparent calc(var(--a-frente-r) + 26%));
-  -webkit-mask-image: var(--a-frente);
-  -webkit-mask-image: var(--a-frente);
-  -webkit-mask-image: var(--a-frente);
-  mask-image: var(--a-frente);
-  animation: a-frente var(--a-t-capa, var(--a-t-fundir)) cubic-bezier(.23, 1, .32, 1) both, a-deriva 52s ease-in-out infinite alternate;
 }
 
 @keyframes a-frente {
@@ -3642,36 +3592,7 @@
   }
 }
 
-.a-fondo-grano {
-  opacity: var(--a-grano);
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
-  position: absolute;
-  inset: 0;
-}
-
-[data-fondo-estilo="grano"] .a-fondo-grano {
-  opacity: calc(var(--a-grano) * var(--a-grano-fuerte, 2.6));
-}
-
-.a-fondo-pulso {
-  transform-origin: var(--a-pulso-x, 50%) var(--a-pulso-y, 55%);
-  opacity: 0;
-  pointer-events: none;
-  background: radial-gradient(circle at var(--a-pulso-x, 50%) var(--a-pulso-y, 55%), var(--a-pulso-c, var(--a-pulso-luz, #fff)) 0%, var(--a-pulso-c, var(--a-pulso-luz, #fff)) calc(var(--a-pulso-r, 46%) * .22), var(--a-pulso-c, var(--a-pulso-luz, #fff)) calc(var(--a-pulso-r, 46%) * .5), transparent var(--a-pulso-r, 46%));
-  position: absolute;
-  inset: 0;
-}
-
 @supports (color: color-mix(in lab, red, red)) {
-  .a-fondo-pulso {
-    background: radial-gradient(circle at var(--a-pulso-x, 50%) var(--a-pulso-y, 55%), color-mix(in srgb, var(--a-pulso-c, var(--a-pulso-luz, #fff)) calc(var(--a-pulso-f, 1) * 30%), transparent) 0%, color-mix(in srgb, var(--a-pulso-c, var(--a-pulso-luz, #fff)) calc(var(--a-pulso-f, 1) * 75%), transparent) calc(var(--a-pulso-r, 46%) * .22), color-mix(in srgb, var(--a-pulso-c, var(--a-pulso-luz, #fff)) calc(var(--a-pulso-f, 1) * 30%), transparent) calc(var(--a-pulso-r, 46%) * .5), transparent var(--a-pulso-r, 46%));
-  }
-}
-
-.a-fondo-pulso[data-vivo] {
-  animation: a-fondo-pulso var(--a-pulso-t, var(--a-t-pulso-fondo, 1.6s)) cubic-bezier(.23, 1, .32, 1) both;
 }
 
 @keyframes a-fondo-pulso {
@@ -3722,62 +3643,7 @@
   margin-inline: auto;
 }
 
-.a-cristal {
-  isolation: isolate;
-  border-radius: var(--a-r-tarjeta);
-  background: rgb(var(--a-mat-cristal-rgb, 255 255 255) / max(.04, calc(1 - var(--a-transparencia, .4) * var(--a-mat-cristal-pend, 1))));
-  box-shadow: var(--a-sombra-tarjeta), inset 0 0 0 1px var(--a-filo), var(--a-m-brillo-linea, inset 0 1.5px 0 0 var(--a-brillo)), var(--a-m-borde-sombra, 0 0 #0000);
-  position: relative;
-}
-
-.a-cristal[data-talla="ficha"] {
-  border-radius: var(--a-r-ficha);
-}
-
-.a-cristal[data-material="solido"] {
-  background: var(--a-cristal-fuerte);
-}
-
-.a-flotante {
-  background: var(--a-cristal-fuerte);
-  -webkit-backdrop-filter: blur(var(--a-blur-flotante)) saturate(var(--a-sat-cristal));
-  backdrop-filter: blur(var(--a-blur-flotante)) saturate(var(--a-sat-cristal));
-  box-shadow: var(--a-sombra-flotante), inset 0 0 0 1px var(--a-filo), inset 0 1.5px 0 0 var(--a-brillo);
-}
-
-.a-flotante[data-vidrio] {
-  background: var(--a-cristal-fuerte);
-}
-
 @supports (color: color-mix(in lab, red, red)) {
-  .a-flotante[data-vidrio] {
-    background: color-mix(in srgb, var(--a-cristal-fuerte) 42%, transparent);
-  }
-}
-
-.a-flotante[data-vidrio] {
-  -webkit-backdrop-filter: blur(10px) saturate(var(--a-sat-cristal));
-  backdrop-filter: blur(10px) saturate(var(--a-sat-cristal));
-}
-
-.a-hundido {
-  background: var(--a-cristal-hundido);
-  box-shadow: inset 0 1px 2px rgb(var(--a-sombra) / .12), inset 0 -1px 0 var(--a-filo);
-}
-
-.a-cifra {
-  font-weight: var(--a-cifra-peso, 250);
-  letter-spacing: -.045em;
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "ss01", "cv11";
-  line-height: .95;
-}
-
-.a-etiqueta {
-  color: var(--a-tinta-suave);
-  font-size: .8125rem;
-  font-weight: 450;
-  line-height: 1.3;
 }
 
 :is(html, .mpos):is([data-ahorro="2"], [data-ahorro="3"], [data-ahorro="4"]) {
@@ -3820,47 +3686,6 @@
   --a-entra-base: var(--a-t-revelarTarjetas);
 }
 
-.a-hueco {
-  --a-llega: calc(var(--a-entra-base) + min(var(--i, 0), 14) * var(--a-mov-escalon));
-  grid-template-columns: minmax(0, 1fr);
-  min-width: 0;
-  display: grid;
-  position: relative;
-}
-
-.a-entra {
-  animation: a-entra var(--a-resorte-suave-ms) var(--a-resorte-suave) backwards;
-  animation-delay: var(--a-llega, calc(var(--a-entra-base) + min(var(--i, 0), 14) * var(--a-mov-escalon)));
-}
-
-[data-primera] .a-hueco[data-silueta]:before {
-  content: "";
-  border-radius: var(--a-r-tarjeta);
-  box-shadow: inset 0 0 0 1px var(--a-raya);
-  animation: .42s both a-se-va;
-  animation-delay: var(--a-llega);
-  pointer-events: none;
-  background: #ffffff80;
-  position: absolute;
-  inset: 0;
-}
-
-[data-theme="dark"][data-primera] .a-hueco[data-silueta]:before {
-  background: #fff0e10a;
-}
-
-[data-saliendo] .a-entra {
-  animation: a-sale var(--a-t-salida) var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 10ms);
-}
-
-[data-saliendo] .a-entra[data-se-abre] {
-  z-index: 1;
-  animation: a-se-abre var(--a-t-salida) var(--ease-out) both;
-  animation-delay: 0s;
-  position: relative;
-}
-
 @keyframes a-se-abre {
   to {
     opacity: 0;
@@ -3868,20 +3693,8 @@
   }
 }
 
-[data-movimiento="calma"] .a-entra {
-  animation: .22s backwards a-aparece;
-}
-
-[data-movimiento="calma"][data-saliendo] .a-entra {
-  animation: none;
-}
-
 [data-vidrio-espera] {
   opacity: 0;
-}
-
-:root .a-entra[data-vidrio-espera] {
-  animation-play-state: paused;
 }
 
 .a-rayado {
@@ -3892,25 +3705,11 @@
   transition: transform var(--a-resorte-flotar-ms) var(--a-resorte-flotar), opacity .32s var(--ease-out), filter .32s var(--ease-out);
 }
 
-.a-hueco[data-flota] {
-  z-index: 60;
-  transform: translate3d(var(--hx, 0), var(--hy, 0), 0) scale(var(--hs, 1)) rotate(calc(-3deg * var(--a-mov-flota)));
-}
-
 @keyframes a-flotar {
   to {
     translate: 0 calc(-9px * var(--a-mov-flota));
     rotate: calc(1.4deg * var(--a-mov-flota));
   }
-}
-
-.a-hueco[data-flota] {
-  animation: 5.6s ease-in-out 1.1s infinite alternate a-flotar;
-}
-
-.a-hueco[data-flota] > .a-cristal {
-  background: var(--a-cristal-fuerte);
-  box-shadow: var(--a-sombra-flotante), inset 0 0 0 1px var(--a-filo), inset 0 1.5px 0 0 var(--a-brillo);
 }
 
 [data-heroe] :is(.a-hueco, .a-suelta):not([data-flota]), [data-heroe] .a-barra-flotante {
@@ -3957,54 +3756,10 @@
   transition: opacity .14s linear;
 }
 
-.a-logo-par {
-  align-items: flex-start;
-  display: inline-flex;
-}
-
-.a-logo {
-  -webkit-user-select: none;
-  user-select: none;
-  max-width: none;
-  transition: opacity .22s var(--ease-out);
-  flex-shrink: 0;
-  display: block;
-}
-
-.a-logo[data-cargando] {
-  opacity: 0;
-}
-
-[data-theme="light"] .a-logo-pintura[data-pintura="oscura"], [data-theme="dark"] .a-logo-pintura[data-pintura="clara"] {
-  display: none;
-}
-
 @property --a-logo-nombre {
   syntax: "<number>";
   inherits: true;
   initial-value: 1;
-}
-
-[data-sin-nombre] .a-logo[data-composicion="full"] {
-  -webkit-mask-image: linear-gradient(90deg, #000 19.1%, rgb(0 0 0 / var(--a-logo-nombre)) 19.1%);
-  -webkit-mask-image: linear-gradient(90deg, #000 19.1%, rgb(0 0 0 / var(--a-logo-nombre)) 19.1%);
-  mask-image: linear-gradient(90deg, #000 19.1%, rgb(0 0 0 / var(--a-logo-nombre)) 19.1%);
-}
-
-.a-logo-texto {
-  height: var(--a-logo-alto);
-  font-size: calc(var(--a-logo-alto) * .6);
-  letter-spacing: -.025em;
-  white-space: nowrap;
-  color: var(--a-tinta);
-  align-items: center;
-  font-weight: 500;
-  line-height: 1;
-  display: inline-flex;
-}
-
-[data-movimiento="calma"] .a-logo {
-  transition: none;
 }
 
 .a-puerta {
@@ -4037,10 +3792,6 @@
   animation: 26s ease-in-out infinite alternate a-deriva;
 }
 
-[data-ligero="auto"] .a-fondo-css, [data-movimiento="calma"] .a-fondo-css {
-  animation: a-aparece var(--a-t-capa, var(--a-t-fundir)) ease both;
-}
-
 [data-movimiento="calma"] .a-muestra {
   animation: none;
 }
@@ -4068,19 +3819,7 @@
   }
 }
 
-.a-segmentado {
-  background: var(--a-cristal-hundido);
-  box-shadow: inset 0 1px 2px rgb(var(--a-sombra) / .1), inset 0 -1px 0 var(--a-filo);
-}
-
-.a-segmentado [role="radio"]:not([aria-checked="true"]) {
-  color: var(--a-tinta-suave);
-}
-
 @media (hover: hover) and (pointer: fine) {
-  .a-segmentado [role="radio"]:not([aria-checked="true"]):hover {
-    color: var(--a-tinta);
-  }
 }
 
 @keyframes a-late {
@@ -5126,494 +4865,103 @@ html:has(.a-dialogo[open]) {
   initial-value: 0;
 }
 
-.a-cristal {
-  --a-m-r: var(--a-r-tarjeta);
-  --a-m-f: var(--a-borde-fuerza, .6);
-  --a-m-g: var(--a-borde-grosor, 1.5px);
-  --a-m-c1: var(--a-mat-borde-1, #c7b4ff);
+@supports (color: color-mix(in lab, red, red)) {
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  .a-cristal {
-    --a-m-c1: color-mix(in srgb, var(--a-mat-borde-1, #c7b4ff) min(100%, calc(var(--a-m-f) * 165%)), transparent);
-  }
-}
-
-.a-cristal {
-  --a-m-c2: var(--a-mat-borde-2, #ffd3ee);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  .a-cristal {
-    --a-m-c2: color-mix(in srgb, var(--a-mat-borde-2, #ffd3ee) min(100%, calc(var(--a-m-f) * 165%)), transparent);
-  }
-}
-
-.a-cristal {
-  --a-m-c3: var(--a-mat-borde-3, #cdf24b);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  .a-cristal {
-    --a-m-c3: color-mix(in srgb, var(--a-mat-borde-3, #cdf24b) min(100%, calc(var(--a-m-f) * 165%)), transparent);
-  }
-}
-
-.a-cristal {
-  --a-m-h1: var(--a-mat-borde-1, #c7b4ff);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  .a-cristal {
-    --a-m-h1: color-mix(in srgb, var(--a-mat-borde-1, #c7b4ff) min(100%, calc(var(--a-m-f) * 230%)), transparent);
-  }
-}
-
-.a-cristal {
-  --a-m-h2: var(--a-mat-borde-2, #ffd3ee);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  .a-cristal {
-    --a-m-h2: color-mix(in srgb, var(--a-mat-borde-2, #ffd3ee) min(100%, calc(var(--a-m-f) * 210%)), transparent);
-  }
-}
-
-.a-cristal {
-  --a-m-pseudo: none;
-  --a-m-anillo: none;
-  --a-m-bloom: none;
-  --a-m-fill: none;
-  --a-m-vidrio: none;
-  --a-m-tec-sombra: 0 0 #0000;
-  --a-m-vidrio-canto: 0 0 #0000;
-  --a-m-fill-canto: 0 0 #0000;
-  --a-m-borde-sombra: var(--a-m-tec-sombra), var(--a-m-vidrio-canto), var(--a-m-fill-canto);
-  --a-m-brillo-linea: 0 0 #0000;
-  background-image: var(--a-m-vidrio), var(--a-m-fill), var(--a-m-bloom);
-}
-
-.a-cristal[data-talla="ficha"] {
-  --a-m-r: var(--a-r-ficha);
-}
-
-:where(.a-cristal) {
-  color: var(--a-tinta);
-}
-
-.a-cristal:not([data-material="solido"]) {
-  --a-m-comp: clamp(0, calc((var(--a-transparencia, .4) - .4) / .3), 1);
-  --a-tinta: var(--a-mat-tinta-max, #08090d);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  .a-cristal:not([data-material="solido"]) {
-    --a-tinta: color-mix(in srgb, var(--a-mat-tinta-max, #08090d) calc(var(--a-m-comp) * 100%), var(--a-mat-tinta-base, #15161c));
-  }
-}
-
-.a-cristal:not([data-material="solido"]) {
-  --a-tinta-suave: var(--a-mat-tinta-max, #08090d);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  .a-cristal:not([data-material="solido"]) {
-    --a-tinta-suave: color-mix(in srgb, var(--a-mat-tinta-max, #08090d) calc(var(--a-m-comp) * 100%), var(--a-mat-tinta-suave-base, #525666));
-  }
-}
-
-.a-cristal:not([data-material="solido"]) {
-  --a-tinta-tenue: var(--a-mat-tinta-max, #08090d);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  .a-cristal:not([data-material="solido"]) {
-    --a-tinta-tenue: color-mix(in srgb, var(--a-mat-tinta-max, #08090d) calc(var(--a-m-comp) * 100%), var(--a-mat-tinta-tenue-base, #6c7080));
-  }
-}
-
-:is(html, .mpos)[data-desenfoque="si"] .a-cristal:not([data-material="solido"], [data-desenfoque="no"]), .a-cristal[data-desenfoque="si"] {
-  -webkit-backdrop-filter: blur(var(--a-desenfoque, 18px)) saturate(var(--a-sat-cristal));
-  backdrop-filter: blur(var(--a-desenfoque, 18px)) saturate(var(--a-sat-cristal));
-}
-
-:is(html, .mpos):not([data-brillo="no"]) .a-cristal:not([data-brillo="no"]):before, .a-cristal[data-brillo="si"]:before {
-  content: "";
-  z-index: 2;
-  top: 0;
-  inset-inline: calc(var(--a-m-r) * .55);
-  pointer-events: none;
-  background: radial-gradient(48% 2.2px at 40% 0, var(--a-mat-brillo-pico, #fff) 0%, var(--a-mat-brillo-pico, #fff) 55%, transparent 100%), radial-gradient(56% 100% at 40% 0, var(--a-mat-brillo-pico, #fff) 0%, transparent 100%);
-  height: 7px;
-  position: absolute;
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos):not([data-brillo="no"]) .a-cristal:not([data-brillo="no"]):before, .a-cristal[data-brillo="si"]:before {
-    background: radial-gradient(48% 2.2px at 40% 0, var(--a-mat-brillo-pico, #fff) 0%, color-mix(in srgb, var(--a-mat-brillo-pico, #fff) 55%, transparent) 55%, transparent 100%), radial-gradient(56% 100% at 40% 0, color-mix(in srgb, var(--a-mat-brillo-pico, #fff) 34%, transparent) 0%, transparent 100%);
-  }
-}
-
-.a-cristal:after {
-  content: var(--a-m-pseudo);
-  z-index: 2;
-  padding: var(--a-m-gr, var(--a-m-g));
-  border-radius: inherit;
-  pointer-events: none;
-  --a-m-viaja: none;
-  background: var(--a-m-viaja), radial-gradient(circle 120px at var(--a-toque-x, 50%) var(--a-toque-y, 50%), var(--a-mat-toque, #fff) 0%, transparent 100%), var(--a-m-anillo);
-  position: absolute;
-  inset: 0;
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  .a-cristal:after {
-    background: var(--a-m-viaja), radial-gradient(circle 120px at var(--a-toque-x, 50%) var(--a-toque-y, 50%), color-mix(in srgb, var(--a-mat-toque, #fff) calc(var(--a-m-toque) * 100%), transparent) 0%, transparent 100%), var(--a-m-anillo);
-  }
-}
-
-.a-cristal:after {
-  -webkit-mask-composite: xor;
-  -webkit-mask-composite: xor, source-over;
-  transition: --a-m-toque .52s cubic-bezier(.23, 1, .32, 1);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor, source-over;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
-
-:is(html, .mpos)[data-borde-tecnica="mascara"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="mascara"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="mascara"] {
-  --a-m-pseudo: "";
-  --a-m-anillo: conic-gradient(from 0deg in oklab,
-    var(--a-m-c1) 0deg,
-    var(--a-m-c3) 72deg,
-    var(--a-m-c2) 130deg,
-    var(--a-m-c2) 180deg,
-    var(--a-m-c2) 230deg,
-    var(--a-m-c3) 288deg,
-    var(--a-m-c1) 360deg);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-borde-tecnica="mascara"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="mascara"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="mascara"] {
-    --a-m-anillo: conic-gradient(from 0deg in oklab,
-    var(--a-m-c1) 0deg,
-    var(--a-m-c3) 72deg,
-    color-mix(in srgb, var(--a-m-c2) 70%, transparent) 130deg,
-    var(--a-m-c2) 180deg,
-    color-mix(in srgb, var(--a-m-c2) 70%, transparent) 230deg,
-    var(--a-m-c3) 288deg,
-    var(--a-m-c1) 360deg);
-  }
-}
-
-:is(html, .mpos):is([data-borde-tecnica="esquina"], :not([data-borde-tecnica])):not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos):is([data-borde-tecnica="esquina"], :not([data-borde-tecnica]))[data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="esquina"] {
-  --a-m-pseudo: "";
-  --a-m-gr: calc(var(--a-m-g) * 1.4);
-  --a-m-anillo: radial-gradient(circle at 100% 0%, var(--a-m-h1) 0px, var(--a-m-h2) 70px, var(--a-m-c2) 150px, transparent 260px),
-    linear-gradient(to top, var(--a-m-c2), transparent 38%),
-    var(--a-m-c2);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos):is([data-borde-tecnica="esquina"], :not([data-borde-tecnica])):not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos):is([data-borde-tecnica="esquina"], :not([data-borde-tecnica]))[data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="esquina"] {
-    --a-m-anillo: radial-gradient(circle at 100% 0%, var(--a-m-h1) 0px, var(--a-m-h2) 70px, color-mix(in srgb, var(--a-m-c2) 40%, transparent) 150px, transparent 260px),
-    linear-gradient(to top, color-mix(in srgb, var(--a-m-c2) 55%, transparent), transparent 38%),
-    color-mix(in srgb, var(--a-m-c2) 16%, transparent);
-  }
-}
-
-:is(html, .mpos):is([data-borde-tecnica="esquina"], :not([data-borde-tecnica])):not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos):is([data-borde-tecnica="esquina"], :not([data-borde-tecnica]))[data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="esquina"] {
-  --a-m-bloom: radial-gradient(circle at 100% 0%, var(--a-mat-borde-1, #c7b4ff) 0px, transparent 230px);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos):is([data-borde-tecnica="esquina"], :not([data-borde-tecnica])):not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos):is([data-borde-tecnica="esquina"], :not([data-borde-tecnica]))[data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="esquina"] {
-    --a-m-bloom: radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--a-mat-borde-1, #c7b4ff) calc(var(--a-m-f) * 50%), transparent) 0px, transparent 230px);
-  }
-}
-
-:is(html, .mpos):is([data-borde-tecnica="esquina"], :not([data-borde-tecnica])):not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos):is([data-borde-tecnica="esquina"], :not([data-borde-tecnica]))[data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="esquina"] {
-  --a-m-tec-sombra: inset 0 0 calc(var(--a-m-g) * 12) calc(var(--a-m-g) * -3) var(--a-mat-borde-1, #c7b4ff);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos):is([data-borde-tecnica="esquina"], :not([data-borde-tecnica])):not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos):is([data-borde-tecnica="esquina"], :not([data-borde-tecnica]))[data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="esquina"] {
-    --a-m-tec-sombra: inset 0 0 calc(var(--a-m-g) * 12) calc(var(--a-m-g) * -3) color-mix(in srgb, var(--a-mat-borde-1, #c7b4ff) calc(var(--a-m-f) * 36%), transparent);
-  }
-}
-
-:is(html, .mpos)[data-borde-tecnica="bisel"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="bisel"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="bisel"] {
-  --a-m-luz: var(--a-mat-bisel-luz, #fff);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-borde-tecnica="bisel"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="bisel"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="bisel"] {
-    --a-m-luz: color-mix(in srgb, var(--a-mat-bisel-luz, #fff) min(100%, calc(var(--a-m-f) * 160%)), transparent);
-  }
-}
-
-:is(html, .mpos)[data-borde-tecnica="bisel"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="bisel"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="bisel"] {
-  --a-m-som: var(--a-mat-bisel-sombra, #0003);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-borde-tecnica="bisel"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="bisel"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="bisel"] {
-    --a-m-som: color-mix(in srgb, var(--a-mat-bisel-sombra, #0003) min(100%, calc(var(--a-m-f) * 160%)), transparent);
-  }
-}
-
-:is(html, .mpos)[data-borde-tecnica="bisel"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="bisel"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="bisel"] {
-  --a-m-tec-sombra: inset calc(var(--a-m-g) * .9) calc(var(--a-m-g) * .9) 0 0 var(--a-m-luz),
-    inset calc(var(--a-m-g) * -.9) calc(var(--a-m-g) * -.9) 0 0 var(--a-m-som),
-    inset calc(var(--a-m-g) * 2.2) calc(var(--a-m-g) * 2.6) calc(var(--a-m-g) * 6) calc(var(--a-m-g) * -3) var(--a-m-luz),
-    inset calc(var(--a-m-g) * -2.2) calc(var(--a-m-g) * -2.6) calc(var(--a-m-g) * 7) calc(var(--a-m-g) * -3) var(--a-m-som),
-    inset 0 0 0 1px var(--a-mat-bisel-filo, #fffb);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-borde-tecnica="bisel"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="bisel"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="bisel"] {
-    --a-m-tec-sombra: inset calc(var(--a-m-g) * .9) calc(var(--a-m-g) * .9) 0 0 var(--a-m-luz),
-    inset calc(var(--a-m-g) * -.9) calc(var(--a-m-g) * -.9) 0 0 var(--a-m-som),
-    inset calc(var(--a-m-g) * 2.2) calc(var(--a-m-g) * 2.6) calc(var(--a-m-g) * 6) calc(var(--a-m-g) * -3) color-mix(in srgb, var(--a-m-luz) 55%, transparent),
-    inset calc(var(--a-m-g) * -2.2) calc(var(--a-m-g) * -2.6) calc(var(--a-m-g) * 7) calc(var(--a-m-g) * -3) color-mix(in srgb, var(--a-m-som) 70%, transparent),
-    inset 0 0 0 1px var(--a-mat-bisel-filo, #fffb);
-  }
-}
-
-:is(html, .mpos)[data-borde-tecnica="lados"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="lados"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="lados"] {
-  --a-m-pseudo: "";
-  --a-m-gr: calc(var(--a-m-g) * 1.2);
-  --a-m-anillo: radial-gradient(50% 50% at 0% 0%, var(--a-m-h1) 0%, var(--a-m-c1) 42%, transparent 100%),
-    radial-gradient(50% 50% at 100% 0%, var(--a-m-h1) 0%, var(--a-m-c1) 42%, transparent 100%),
-    radial-gradient(50% 50% at 0% 100%, var(--a-m-h2) 0%, var(--a-m-c2) 42%, transparent 100%),
-    radial-gradient(50% 50% at 100% 100%, var(--a-m-h2) 0%, var(--a-m-c2) 42%, transparent 100%);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-borde-tecnica="lados"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="lados"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="lados"] {
-    --a-m-anillo: radial-gradient(50% 50% at 0% 0%, var(--a-m-h1) 0%, color-mix(in srgb, var(--a-m-c1) 55%, transparent) 42%, transparent 100%),
-    radial-gradient(50% 50% at 100% 0%, var(--a-m-h1) 0%, color-mix(in srgb, var(--a-m-c1) 55%, transparent) 42%, transparent 100%),
-    radial-gradient(50% 50% at 0% 100%, var(--a-m-h2) 0%, color-mix(in srgb, var(--a-m-c2) 55%, transparent) 42%, transparent 100%),
-    radial-gradient(50% 50% at 100% 100%, var(--a-m-h2) 0%, color-mix(in srgb, var(--a-m-c2) 55%, transparent) 42%, transparent 100%);
-  }
-}
-
-:is(html, .mpos)[data-borde-tecnica="esquinas"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="esquinas"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="esquinas"] {
-  --a-m-pseudo: "";
-  --a-m-gr: calc(var(--a-m-g) * 1.4);
-  --a-m-anillo: radial-gradient(circle at 0% 0%, var(--a-m-h1) 0px 26px, transparent 48px),
-    radial-gradient(circle at 100% 0%, var(--a-m-c3) 0px 26px, transparent 48px),
-    radial-gradient(circle at 0% 100%, var(--a-m-c3) 0px 26px, transparent 48px),
-    radial-gradient(circle at 100% 100%, var(--a-m-h2) 0px 26px, transparent 48px),
-    var(--a-m-c2);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-borde-tecnica="esquinas"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="esquinas"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="esquinas"] {
-    --a-m-anillo: radial-gradient(circle at 0% 0%, var(--a-m-h1) 0px 26px, transparent 48px),
-    radial-gradient(circle at 100% 0%, var(--a-m-c3) 0px 26px, transparent 48px),
-    radial-gradient(circle at 0% 100%, var(--a-m-c3) 0px 26px, transparent 48px),
-    radial-gradient(circle at 100% 100%, var(--a-m-h2) 0px 26px, transparent 48px),
-    color-mix(in srgb, var(--a-m-c2) 14%, transparent);
-  }
-}
-
-:is(html, .mpos)[data-borde-tecnica="fundido"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="fundido"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="fundido"] {
-  --a-m-pseudo: "";
-  --a-m-anillo: linear-gradient(to bottom in oklab, var(--a-m-h1), var(--a-m-c3) 50%, var(--a-m-h2));
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-borde-tecnica="fundido"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="fundido"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="fundido"] {
-    --a-m-anillo: linear-gradient(to bottom in oklab, var(--a-m-h1), color-mix(in srgb, var(--a-m-c3) 45%, transparent) 50%, var(--a-m-h2));
-  }
-}
-
-:is(html, .mpos)[data-borde-tecnica="fundido"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="fundido"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="fundido"] {
-  --a-m-bloom: linear-gradient(to bottom, var(--a-mat-borde-1, #c7b4ff) 0%, transparent 36%),
-    linear-gradient(to top, var(--a-mat-borde-2, #ffd3ee) 0%, transparent 30%);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-borde-tecnica="fundido"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="fundido"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="fundido"] {
-    --a-m-bloom: linear-gradient(to bottom, color-mix(in srgb, var(--a-mat-borde-1, #c7b4ff) calc(var(--a-m-f) * 30%), transparent) 0%, transparent 36%),
-    linear-gradient(to top, color-mix(in srgb, var(--a-mat-borde-2, #ffd3ee) calc(var(--a-m-f) * 26%), transparent) 0%, transparent 30%);
-  }
-}
-
-:is(html, .mpos)[data-borde-tecnica="fundido"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="fundido"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="fundido"] {
-  --a-m-tec-sombra: inset 0 0 calc(var(--a-m-g) * 9) calc(var(--a-m-g) * -2) var(--a-mat-borde-1, #c7b4ff);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-borde-tecnica="fundido"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="fundido"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="fundido"] {
-    --a-m-tec-sombra: inset 0 0 calc(var(--a-m-g) * 9) calc(var(--a-m-g) * -2) color-mix(in srgb, var(--a-mat-borde-1, #c7b4ff) calc(var(--a-m-f) * 40%), transparent);
-  }
-}
-
-:is(html, .mpos)[data-borde-tecnica="biselFino"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="biselFino"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="biselFino"] {
-  --a-m-luz: var(--a-mat-bisel-luz, #fff);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-borde-tecnica="biselFino"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="biselFino"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="biselFino"] {
-    --a-m-luz: color-mix(in oklab, var(--a-mat-bisel-luz, #fff) min(100%, calc(var(--a-m-f) * 170%)), transparent);
-  }
-}
-
-:is(html, .mpos)[data-borde-tecnica="biselFino"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="biselFino"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="biselFino"] {
-  --a-m-luz-t: var(--a-m-luz);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-borde-tecnica="biselFino"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="biselFino"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="biselFino"] {
-    --a-m-luz-t: color-mix(in oklab, var(--a-m-luz), var(--a-mat-borde-1, #c7b4ff) 22%);
-  }
-}
-
-:is(html, .mpos)[data-borde-tecnica="biselFino"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="biselFino"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="biselFino"] {
-  --a-m-som: var(--a-mat-bisel-sombra, #0003);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-borde-tecnica="biselFino"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="biselFino"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="biselFino"] {
-    --a-m-som: color-mix(in oklab, color-mix(in oklab, var(--a-mat-bisel-sombra, #0003), var(--a-mat-borde-2, #ffd3ee) 25%) min(100%, calc(var(--a-m-f) * 170%)), transparent);
-  }
-}
-
-:is(html, .mpos)[data-borde-tecnica="biselFino"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="biselFino"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="biselFino"] {
-  --a-m-tec-sombra: inset 0 1px 0 0 var(--a-m-luz-t),
-    inset 1px 0 0 0 var(--a-m-luz-t),
-    inset 0 -1px 0 0 var(--a-m-som),
-    inset -1px 0 0 0 var(--a-m-som),
-    inset 0 3px 3px -3px var(--a-m-luz),
-    inset 0 -4px 5px -4px var(--a-m-som),
-    0 1px 0 0 var(--a-m-luz);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-borde-tecnica="biselFino"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="biselFino"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="biselFino"] {
-    --a-m-tec-sombra: inset 0 1px 0 0 var(--a-m-luz-t),
-    inset 1px 0 0 0 color-mix(in srgb, var(--a-m-luz-t) 55%, transparent),
-    inset 0 -1px 0 0 var(--a-m-som),
-    inset -1px 0 0 0 color-mix(in srgb, var(--a-m-som) 55%, transparent),
-    inset 0 3px 3px -3px color-mix(in srgb, var(--a-m-luz) 70%, transparent),
-    inset 0 -4px 5px -4px color-mix(in srgb, var(--a-m-som) 60%, transparent),
-    0 1px 0 0 color-mix(in srgb, var(--a-m-luz) 45%, transparent);
-  }
-}
-
-:is(html, .mpos)[data-borde-tecnica="metal"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="metal"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="metal"] {
-  --a-m-pseudo: "";
-  --a-m-gr: calc(var(--a-m-g) * 1.35);
-  --a-m-ml: var(--a-mat-metal-luz, #fff);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-borde-tecnica="metal"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="metal"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="metal"] {
-    --a-m-ml: color-mix(in srgb, color-mix(in oklab, var(--a-mat-metal-luz, #fff), var(--a-mat-borde-1, #c7b4ff) 14%) min(100%, calc(var(--a-m-f) * 170%)), transparent);
-  }
-}
-
-:is(html, .mpos)[data-borde-tecnica="metal"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="metal"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="metal"] {
-  --a-m-mm: var(--a-mat-metal-medio, #b9bdca);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-borde-tecnica="metal"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="metal"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="metal"] {
-    --a-m-mm: color-mix(in srgb, color-mix(in oklab, var(--a-mat-metal-medio, #b9bdca), var(--a-mat-borde-2, #ffd3ee) 22%) min(100%, calc(var(--a-m-f) * 170%)), transparent);
-  }
-}
-
-:is(html, .mpos)[data-borde-tecnica="metal"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="metal"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="metal"] {
-  --a-m-ms: var(--a-mat-metal-sombra, #6a6f7e);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-borde-tecnica="metal"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="metal"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="metal"] {
-    --a-m-ms: color-mix(in srgb, color-mix(in oklab, var(--a-mat-metal-sombra, #6a6f7e), var(--a-mat-borde-1, #c7b4ff) 18%) min(100%, calc(var(--a-m-f) * 170%)), transparent);
-  }
-}
-
-:is(html, .mpos)[data-borde-tecnica="metal"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="metal"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="metal"] {
-  --a-m-tec-sombra: 0 0 0 .5px var(--a-m-ms);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-borde-tecnica="metal"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="metal"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="metal"] {
-    --a-m-tec-sombra: 0 0 0 .5px color-mix(in srgb, var(--a-m-ms) 35%, transparent);
-  }
-}
-
-:is(html, .mpos)[data-borde-tecnica="metal"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]):after, :is(html, .mpos)[data-borde-tecnica="metal"][data-bordes="todas"] .a-cristal:not([data-borde]):after, .a-cristal[data-borde="metal"]:after {
-  --a-m-anillo: conic-gradient(from calc(var(--a-m-ang) * .5 + 20deg) in oklab,
-    var(--a-m-ml) 0deg,
-    var(--a-m-mm) 24deg,
-    var(--a-m-ms) 52deg,
-    var(--a-m-ml) 92deg,
-    var(--a-m-mm) 128deg,
-    var(--a-m-ml) 168deg,
-    var(--a-m-ms) 212deg,
-    var(--a-m-mm) 250deg,
-    var(--a-m-ml) 288deg,
-    var(--a-m-ms) 326deg,
-    var(--a-m-ml) 360deg);
-}
-
-:is(html, .mpos)[data-borde-tecnica="opuestas"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="opuestas"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="opuestas"] {
-  --a-m-pseudo: "";
-  --a-m-gr: calc(var(--a-m-g) * 1.4);
-  --a-m-anillo: radial-gradient(circle at 0% 0%, var(--a-m-h1) 0px, var(--a-m-c1) 56px, transparent 190px),
-    radial-gradient(circle at 100% 100%, var(--a-m-h2) 0px, var(--a-m-c2) 56px, transparent 190px),
-    var(--a-m-c3);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-borde-tecnica="opuestas"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="opuestas"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="opuestas"] {
-    --a-m-anillo: radial-gradient(circle at 0% 0%, var(--a-m-h1) 0px, var(--a-m-c1) 56px, transparent 190px),
-    radial-gradient(circle at 100% 100%, var(--a-m-h2) 0px, var(--a-m-c2) 56px, transparent 190px),
-    color-mix(in srgb, var(--a-m-c3) 12%, transparent);
-  }
-}
-
-:is(html, .mpos)[data-borde-tecnica="opuestas"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="opuestas"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="opuestas"] {
-  --a-m-bloom: radial-gradient(circle at 0% 0%, var(--a-mat-borde-1, #c7b4ff) 0px, transparent 200px),
-    radial-gradient(circle at 100% 100%, var(--a-mat-borde-2, #ffd3ee) 0px, transparent 200px);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-borde-tecnica="opuestas"]:not([data-bordes="no"]) .a-cristal[data-destacada]:not([data-borde]), :is(html, .mpos)[data-borde-tecnica="opuestas"][data-bordes="todas"] .a-cristal:not([data-borde]), .a-cristal[data-borde="opuestas"] {
-    --a-m-bloom: radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--a-mat-borde-1, #c7b4ff) calc(var(--a-m-f) * 36%), transparent) 0px, transparent 200px),
-    radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--a-mat-borde-2, #ffd3ee) calc(var(--a-m-f) * 32%), transparent) 0px, transparent 200px);
-  }
-}
-
-:is(html, .mpos)[data-borde-luz="si"]:not([data-movimiento="calma"], [data-bordes="no"]) .a-cristal[data-destacada]:after, :is(html, .mpos):not([data-movimiento="calma"]) .a-cristal[data-borde-luz="si"]:after {
-  --a-m-viaja: conic-gradient(from var(--a-m-ang),
-    transparent 0deg,
-    transparent 290deg,
-    var(--a-mat-viaja, #fff) 324deg,
-    var(--a-mat-viaja, #fff) 348deg,
-    transparent 360deg);
-}
-
-@supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-borde-luz="si"]:not([data-movimiento="calma"], [data-bordes="no"]) .a-cristal[data-destacada]:after, :is(html, .mpos):not([data-movimiento="calma"]) .a-cristal[data-borde-luz="si"]:after {
-    --a-m-viaja: conic-gradient(from var(--a-m-ang),
-    transparent 0deg,
-    transparent 290deg,
-    color-mix(in srgb, var(--a-mat-viaja, #fff) 40%, transparent) 324deg,
-    var(--a-mat-viaja, #fff) 348deg,
-    transparent 360deg);
-  }
-}
-
-:is(html, .mpos)[data-borde-luz="si"]:not([data-movimiento="calma"], [data-bordes="no"]) .a-cristal[data-destacada]:after, :is(html, .mpos):not([data-movimiento="calma"]) .a-cristal[data-borde-luz="si"]:after {
-  animation: 18s linear infinite a-m-viaja;
-}
-
-:is(html, .mpos)[data-borde-luz="si"][data-borde-tecnica="metal"] .a-cristal[data-destacada]:not([data-borde]):after, :is(html, .mpos)[data-borde-luz="si"] .a-cristal[data-destacada][data-borde="metal"]:after, .a-cristal[data-borde-luz="si"][data-borde="metal"]:after {
-  --a-m-viaja: none;
 }
 
 @keyframes a-m-viaja {
@@ -5623,167 +4971,30 @@ html:has(.a-dialogo[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .a-cristal:after {
-    animation: none !important;
-  }
-}
-
-.a-cristal[data-toque] {
-  --a-m-pseudo: "";
-}
-
-.a-cristal[data-toque="si"]:after {
-  --a-m-toque: 1;
-  transition-duration: 90ms;
-}
-
-:is(html, .mpos)[data-relleno="destacadas"] .a-cristal[data-destacada]:not([data-relleno]), :is(html, .mpos)[data-relleno="todas"] .a-cristal:not([data-relleno]), .a-cristal[data-relleno="si"] {
-  --a-m-rf: var(--a-relleno-fuerza, .6);
-  --a-m-de: var(--a-mat-relleno-de, #eafaaf);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-relleno="destacadas"] .a-cristal[data-destacada]:not([data-relleno]), :is(html, .mpos)[data-relleno="todas"] .a-cristal:not([data-relleno]), .a-cristal[data-relleno="si"] {
-    --a-m-de: color-mix(in srgb, var(--a-mat-relleno-de, #eafaaf) calc(50% + var(--a-m-rf) * 46%), transparent);
-  }
-}
-
-:is(html, .mpos)[data-relleno="destacadas"] .a-cristal[data-destacada]:not([data-relleno]), :is(html, .mpos)[data-relleno="todas"] .a-cristal:not([data-relleno]), .a-cristal[data-relleno="si"] {
-  --a-m-a: var(--a-mat-relleno-a, #e3daff);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-relleno="destacadas"] .a-cristal[data-destacada]:not([data-relleno]), :is(html, .mpos)[data-relleno="todas"] .a-cristal:not([data-relleno]), .a-cristal[data-relleno="si"] {
-    --a-m-a: color-mix(in srgb, var(--a-mat-relleno-a, #e3daff) calc(44% + var(--a-m-rf) * 46%), transparent);
-  }
-}
-
-:is(html, .mpos)[data-relleno="destacadas"] .a-cristal[data-destacada]:not([data-relleno]), :is(html, .mpos)[data-relleno="todas"] .a-cristal:not([data-relleno]), .a-cristal[data-relleno="si"] {
-  --a-m-medio: var(--a-m-de);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-relleno="destacadas"] .a-cristal[data-destacada]:not([data-relleno]), :is(html, .mpos)[data-relleno="todas"] .a-cristal:not([data-relleno]), .a-cristal[data-relleno="si"] {
-    --a-m-medio: color-mix(in oklab, var(--a-m-de), var(--a-m-a));
-  }
-}
-
-:is(html, .mpos)[data-relleno="destacadas"] .a-cristal[data-destacada]:not([data-relleno]), :is(html, .mpos)[data-relleno="todas"] .a-cristal:not([data-relleno]), .a-cristal[data-relleno="si"] {
-  --a-m-hasta: calc(42% + var(--a-m-rf) * 52%);
-  --a-m-paradas: var(--a-m-de) 0%,
-    var(--a-m-medio) calc(var(--a-m-hasta) * .34),
-    var(--a-m-a) calc(var(--a-m-hasta) * .6),
-    var(--a-m-a) calc(var(--a-m-hasta) * .82),
-    var(--a-m-a) calc(var(--a-m-hasta) * .94),
-    transparent var(--a-m-hasta);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-relleno="destacadas"] .a-cristal[data-destacada]:not([data-relleno]), :is(html, .mpos)[data-relleno="todas"] .a-cristal:not([data-relleno]), .a-cristal[data-relleno="si"] {
-    --a-m-paradas: var(--a-m-de) 0%,
-    color-mix(in srgb, var(--a-m-medio) 92%, transparent) calc(var(--a-m-hasta) * .34),
-    color-mix(in srgb, var(--a-m-a) 62%, transparent) calc(var(--a-m-hasta) * .6),
-    color-mix(in srgb, var(--a-m-a) 26%, transparent) calc(var(--a-m-hasta) * .82),
-    color-mix(in srgb, var(--a-m-a) 7%, transparent) calc(var(--a-m-hasta) * .94),
-    transparent var(--a-m-hasta);
-  }
-}
-
-:is(html, .mpos)[data-relleno="destacadas"] .a-cristal[data-destacada]:not([data-relleno]), :is(html, .mpos)[data-relleno="todas"] .a-cristal:not([data-relleno]), .a-cristal[data-relleno="si"] {
-  --a-m-fill: var(--a-m-fill-dir);
-  --a-m-fill-canto: inset 0 0 calc(8px + var(--a-m-rf) * 10px) calc(-1px - var(--a-m-rf) * 2px) rgb(var(--a-mat-cristal-rgb, 255 255 255) / .6);
-  --a-tinta: var(--a-mat-tinta-max, #08090d);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-relleno="destacadas"] .a-cristal[data-destacada]:not([data-relleno]), :is(html, .mpos)[data-relleno="todas"] .a-cristal:not([data-relleno]), .a-cristal[data-relleno="si"] {
-    --a-tinta: color-mix(in srgb, var(--a-mat-tinta-max, #08090d) calc(var(--a-m-comp, 0) * 100%), var(--a-mat-relleno-tinta, #14151b));
-  }
-}
-
-:is(html, .mpos)[data-relleno="destacadas"] .a-cristal[data-destacada]:not([data-relleno]), :is(html, .mpos)[data-relleno="todas"] .a-cristal:not([data-relleno]), .a-cristal[data-relleno="si"] {
-  --a-tinta-suave: var(--a-mat-tinta-max, #08090d);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-relleno="destacadas"] .a-cristal[data-destacada]:not([data-relleno]), :is(html, .mpos)[data-relleno="todas"] .a-cristal:not([data-relleno]), .a-cristal[data-relleno="si"] {
-    --a-tinta-suave: color-mix(in srgb, var(--a-mat-tinta-max, #08090d) calc(var(--a-m-comp, 0) * 100%), var(--a-mat-relleno-suave, #2a2e3b));
-  }
-}
-
-:is(html, .mpos)[data-relleno="destacadas"] .a-cristal[data-destacada]:not([data-relleno]), :is(html, .mpos)[data-relleno="todas"] .a-cristal:not([data-relleno]), .a-cristal[data-relleno="si"] {
-  --a-tinta-tenue: var(--a-mat-tinta-max, #08090d);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-relleno="destacadas"] .a-cristal[data-destacada]:not([data-relleno]), :is(html, .mpos)[data-relleno="todas"] .a-cristal:not([data-relleno]), .a-cristal[data-relleno="si"] {
-    --a-tinta-tenue: color-mix(in srgb, var(--a-mat-tinta-max, #08090d) calc(var(--a-m-comp, 0) * 100%), var(--a-mat-relleno-tenue, #343949));
-  }
-}
-
-:is(html, .mpos)[data-relleno="destacadas"] .a-cristal[data-destacada]:not([data-relleno]), :is(html, .mpos)[data-relleno="todas"] .a-cristal:not([data-relleno]), .a-cristal[data-relleno="si"] {
-  color: var(--a-tinta);
-}
-
-.a-cristal {
-  --a-m-fill-dir: radial-gradient(150% 175% at 0% 0%, var(--a-m-paradas));
-}
-
-:is(html, .mpos)[data-relleno-dir="vertical"] .a-cristal:not([data-relleno-dir]), .a-cristal[data-relleno-dir="vertical"] {
-  --a-m-fill-dir: linear-gradient(to bottom in oklab, var(--a-m-paradas));
-}
-
-:is(html, .mpos)[data-relleno-dir="horizontal"] .a-cristal:not([data-relleno-dir]), .a-cristal[data-relleno-dir="horizontal"] {
-  --a-m-fill-dir: linear-gradient(to right in oklab, var(--a-m-paradas));
-}
-
-:is(html, .mpos)[data-relleno-dir="esquinas"] .a-cristal:not([data-relleno-dir]), .a-cristal[data-relleno-dir="esquinas"] {
-  --a-m-fill-dir: radial-gradient(95% 120% at 0% 0%,
-      var(--a-m-de) 0%,
-      var(--a-m-de) calc(var(--a-m-hasta) * .42),
-      var(--a-m-de) calc(var(--a-m-hasta) * .7),
-      transparent calc(var(--a-m-hasta) * .86)),
-    radial-gradient(95% 120% at 100% 100%,
-      var(--a-m-a) 0%,
-      var(--a-m-a) calc(var(--a-m-hasta) * .42),
-      var(--a-m-a) calc(var(--a-m-hasta) * .7),
-      transparent calc(var(--a-m-hasta) * .86));
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-relleno-dir="esquinas"] .a-cristal:not([data-relleno-dir]), .a-cristal[data-relleno-dir="esquinas"] {
-    --a-m-fill-dir: radial-gradient(95% 120% at 0% 0%,
-      var(--a-m-de) 0%,
-      color-mix(in srgb, var(--a-m-de) 55%, transparent) calc(var(--a-m-hasta) * .42),
-      color-mix(in srgb, var(--a-m-de) 14%, transparent) calc(var(--a-m-hasta) * .7),
-      transparent calc(var(--a-m-hasta) * .86)),
-    radial-gradient(95% 120% at 100% 100%,
-      var(--a-m-a) 0%,
-      color-mix(in srgb, var(--a-m-a) 55%, transparent) calc(var(--a-m-hasta) * .42),
-      color-mix(in srgb, var(--a-m-a) 14%, transparent) calc(var(--a-m-hasta) * .7),
-      transparent calc(var(--a-m-hasta) * .86));
-  }
-}
-
-:is(html, .mpos)[data-vidrioso="si"] .a-cristal:not([data-material="solido"], [data-vidrioso="no"]), .a-cristal[data-vidrioso="si"], :is(:is(html, .mpos)[data-relleno="destacadas"] .a-cristal[data-destacada]:not([data-relleno]), :is(html, .mpos)[data-relleno="todas"] .a-cristal:not([data-relleno]), .a-cristal[data-relleno="si"]):not([data-vidrioso="no"]) {
-  --a-m-vk: clamp(0, calc((var(--a-transparencia, .4) - .35) / .3), 1);
-  --a-m-vidrio: linear-gradient(to bottom, rgb(var(--a-mat-vidrio-brillo, 255 255 255) / calc(var(--a-m-vk) * .14)) 0%, rgb(var(--a-mat-vidrio-brillo, 255 255 255) / calc(var(--a-m-vk) * .04)) 22%, transparent 46%);
-  --a-m-vidrio-canto: inset 1px 1.5px 0 -.5px rgb(var(--a-mat-vidrio-luz, 255 255 255) / calc(var(--a-m-vk) * .7)),
-    inset 0 6px 10px -8px rgb(var(--a-mat-vidrio-luz, 255 255 255) / calc(var(--a-m-vk) * .5)),
-    inset -1px -1.5px 0 -.5px rgb(var(--a-mat-vidrio-sombra, 40 44 70) / calc(var(--a-m-vk) * .2)),
-    inset 0 -8px 12px -10px rgb(var(--a-mat-vidrio-sombra, 40 44 70) / calc(var(--a-m-vk) * .14)),
-    0 0 0 .5px rgb(var(--a-mat-vidrio-sombra, 40 44 70) / calc(var(--a-m-vk) * .12)),
-    inset 1px 0 0 0 rgb(255 92 170 / calc(var(--a-m-vk) * .08)),
-    inset -1px 0 0 0 rgb(64 200 255 / calc(var(--a-m-vk) * .08));
-}
-
-:is(:is(html, .mpos)[data-relleno="destacadas"] .a-cristal[data-destacada]:not([data-relleno]), :is(html, .mpos)[data-relleno="todas"] .a-cristal:not([data-relleno]), .a-cristal[data-relleno="si"]):not([data-vidrioso="no"]) {
-  --a-m-vk: max(.55, clamp(0, calc((var(--a-transparencia, .4) - .35) / .3), 1));
-}
-
-:is(html, .mpos)[data-vidrioso="si"][data-esmerilado] .a-cristal:not([data-material="solido"], [data-vidrioso="no"]), .a-cristal[data-vidrioso="si"][data-esmerilado] {
-  --a-m-vidrio: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(to bottom, rgb(var(--a-mat-vidrio-brillo, 255 255 255) / calc(var(--a-m-vk) * .14)) 0%, rgb(var(--a-mat-vidrio-brillo, 255 255 255) / calc(var(--a-m-vk) * .04)) 22%, transparent 46%);
 }
 
 :is(html, .mpos)[data-color-categoria="si"] .a-cristal.a-platillo[data-categoria] {
@@ -5835,90 +5046,19 @@ html:has(.a-dialogo[open]) {
   }
 }
 
-.a-cristal[data-ficha="solida"] {
-  --a-ficha-tinta: oklch(from var(--a-acento) clamp(.1, (.58 - l) * 1000, .99) 0 0);
-  --a-tinta: var(--a-ficha-tinta);
-  --a-tinta-suave: var(--a-ficha-tinta);
+@supports (color: color-mix(in lab, red, red)) {
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  .a-cristal[data-ficha="solida"] {
-    --a-tinta-suave: color-mix(in srgb, var(--a-ficha-tinta) 94%, var(--a-acento));
-  }
-}
-
-.a-cristal[data-ficha="solida"] {
-  --a-tinta-tenue: var(--a-ficha-tinta);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  .a-cristal[data-ficha="solida"] {
-    --a-tinta-tenue: color-mix(in srgb, var(--a-ficha-tinta) 92%, var(--a-acento));
-  }
-}
-
-.a-cristal[data-ficha="solida"] {
-  background: linear-gradient(160deg, var(--a-acento), var(--a-acento) 70%);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  .a-cristal[data-ficha="solida"] {
-    background: linear-gradient(160deg, color-mix(in oklab, var(--a-acento) 86%, white), var(--a-acento) 70%);
-  }
-}
-
-.a-cristal[data-ficha="solida"] {
-  color: var(--a-ficha-tinta);
-  box-shadow: var(--a-sombra-tarjeta), inset 0 1.5px 0 0 #ffffff59;
-}
-
-.a-cristal[data-ficha="solida"] :is(.text-tinta, .text-suave, .text-tenue) {
-  color: inherit;
-}
-
-.a-cristal[data-ficha="solida"] .text-tinta {
-  color: var(--a-tinta);
-}
-
-.a-cristal[data-ficha="solida"] .text-suave {
-  color: var(--a-tinta-suave);
-}
-
-.a-cristal[data-ficha="solida"] .text-tenue {
-  color: var(--a-tinta-tenue);
-}
-
-.a-cristal[data-ficha="liquida"] > :not(canvas) {
-  z-index: 1;
-  position: relative;
-}
-
-.a-cristal[data-ficha="liquida"]:not([data-glass-ready]) {
-  background: rgb(var(--a-mat-cristal-rgb, 255 255 255) / .34);
-}
-
-.a-cristal[data-ficha="liquida"][data-glass-ready] {
-  box-shadow: 0 14px 30px -12px rgb(var(--a-sombra) / .22) !important;
-}
-
-.a-cristal[data-ficha="liquida"] {
-  --a-tinta-suave: var(--a-tinta);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  .a-cristal[data-ficha="liquida"] {
-    --a-tinta-suave: color-mix(in srgb, var(--a-tinta) 70%, var(--a-tinta-suave));
-  }
-}
-
-.a-cristal[data-ficha="liquida"] {
-  --a-tinta-tenue: var(--a-tinta);
-}
-
-@supports (color: color-mix(in lab, red, red)) {
-  .a-cristal[data-ficha="liquida"] {
-    --a-tinta-tenue: color-mix(in srgb, var(--a-tinta) 58%, var(--a-tinta-tenue));
-  }
 }
 
 .a-platillo :is(h3, .a-etiqueta, [data-precio]) {
@@ -5947,34 +5087,6 @@ html:has(.a-dialogo[open]) {
   transition-duration: .12s;
 }
 
-.a-cifra-chico {
-  font-weight: min(620, calc(var(--a-cifra-peso, 250) + 150));
-}
-
-.a-cifra[data-estilo="contorno"] .a-cifra-entero {
-  font-weight: min(720, calc(var(--a-cifra-peso, 250) + 190));
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: max(1px, .013em) currentColor;
-  paint-order: stroke fill;
-}
-
-.a-cifra[data-estilo="apilada"] .a-centavos {
-  margin-top: .2em;
-  border-bottom: max(1px, .075em) solid;
-  align-self: flex-start;
-  margin-inline-start: .12em;
-  padding-bottom: .08em;
-  line-height: 1;
-}
-
-.a-cifra .t-reel {
-  --reel-cell: 1em;
-}
-
-.a-cifra-funde {
-  animation: a-cifra-funde .34s var(--ease-out) both;
-}
-
 @keyframes a-cifra-funde {
   from {
     opacity: .15;
@@ -5983,25 +5095,7 @@ html:has(.a-dialogo[open]) {
   }
 }
 
-:is(html, .mpos)[data-movimiento="calma"] .a-cifra-funde {
-  animation: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .a-cifra-funde {
-    animation: none;
-  }
-}
-
-.a-cifra[data-estilo="cursiva"] {
-  font-synthesis: style;
-  --number-flow-mask-height: .08em;
-  padding-inline-end: .06em;
-  font-style: italic;
-}
-
-.a-cifra[data-estilo="cursiva"] .a-centavos {
-  margin-inline-start: .14em;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -6041,14 +5135,6 @@ html:has(.a-dialogo[open]) {
 
 .a-gota {
   box-shadow: inset 0 0 0 1px #ffffff80, 0 6px 16px -6px rgb(var(--a-sombra) / .3);
-}
-
-.a-cristal[data-liquida]:not([data-glass-ready]) {
-  background: rgb(var(--a-mat-cristal-rgb, 255 255 255) / .42);
-}
-
-.a-cristal[data-liquida][data-glass-ready] {
-  box-shadow: 0 18px 40px -18px rgb(var(--a-sombra) / .24) !important;
 }
 
 .a-onda-cupo, .a-onda {
@@ -7547,16 +6633,6 @@ html:has(.a-dialogo[open]) {
   --a-c-ya: calc(var(--a-c-llega) + var(--a-c-adentro));
 }
 
-:root:not([data-saliendo]) .a-hueco[data-construye] > .a-cristal {
-  animation: a-c-casco var(--a-c-casco) var(--ease-out) backwards;
-  animation-delay: var(--a-c-llega);
-}
-
-[data-primera] .a-hueco[data-construye][data-silueta]:before {
-  animation-duration: var(--a-c-casco);
-  animation-delay: var(--a-c-llega);
-}
-
 :root:not([data-saliendo]) .a-hueco[data-construye] > .a-cristal > :not(.a-despega, canvas, style), :root:not([data-saliendo]) .a-suelta[data-construye] > :not(canvas, style) {
   animation: a-c-adentro var(--a-c-dura) var(--ease-out) backwards;
   animation-delay: calc(var(--a-c-ya) + var(--k, 0) * 45ms);
@@ -7576,15 +6652,6 @@ html:has(.a-dialogo[open]) {
 
 .a-cristal > :nth-child(n+4), .a-suelta > :nth-child(n+4) {
   --k: 3;
-}
-
-:root:not([data-saliendo]) .a-hueco[data-construye] > .a-cristal > .a-etiqueta, :root:not([data-saliendo]) .a-suelta[data-construye] > .a-etiqueta {
-  --k: 0;
-}
-
-:root:not([data-saliendo]) :is(.a-hueco, .a-suelta)[data-construye] .a-cifra {
-  animation: a-c-cifra .36s var(--ease-out) backwards;
-  animation-delay: calc(var(--a-c-ya) + 90ms);
 }
 
 .a-plano {
@@ -8862,262 +7929,19 @@ html:has(.a-dialogo[open]) {
   rotate: 45deg;
 }
 
-.a-boton {
-  --h: 0;
-  isolation: isolate;
-  letter-spacing: -.005em;
-  white-space: nowrap;
-  cursor: pointer;
-  -webkit-user-select: none;
-  user-select: none;
-  min-width: 48px;
-  height: 48px;
-  transition: transform .16s var(--ease-out), box-shadow .2s var(--ease-out), background-color .2s var(--ease-out), color .2s var(--ease-out);
-  border-radius: 999px;
-  flex-shrink: 0;
-  justify-content: center;
-  align-items: center;
-  gap: .5rem;
-  padding-inline: 1.375rem;
-  font-size: .9375rem;
-  font-weight: 500;
-  display: inline-flex;
-  position: relative;
-}
-
-.a-boton[data-talla="chico"] {
-  min-width: 40px;
-  height: 40px;
-  padding-inline: 1rem;
-  font-size: .875rem;
-}
-
-.a-boton[data-talla="chico"]:before {
-  content: "";
-  position: absolute;
-  inset: -2px;
-}
-
-.a-boton-contenido {
-  transition: opacity .16s var(--ease-out);
-  align-items: center;
-  gap: .5rem;
-  display: inline-flex;
-}
-
-.a-boton:after {
-  content: "";
-  z-index: -1;
-  border-radius: inherit;
-  opacity: calc(.1 + var(--h) * .14);
-  pointer-events: none;
-  transition: opacity .2s var(--ease-out);
-  background: linear-gradient(#ffffffe6, #fff0 58%);
-  position: absolute;
-  inset: 0;
-}
-
-.a-boton[data-tono="secundario"]:after {
-  opacity: calc(.5 + var(--h) * .4);
-}
-
-.a-boton[data-tono="fantasma"]:after {
-  display: none;
-}
-
-.a-boton[data-tono="primario"] {
-  color: var(--a-papel);
-  background: linear-gradient(180deg, var(--a-tinta), var(--a-tinta) 62%);
+@supports (color: color-mix(in lab, red, red)) {
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  .a-boton[data-tono="primario"] {
-    background: linear-gradient(180deg, color-mix(in oklab, var(--a-tinta) 84%, white), var(--a-tinta) 62%);
-  }
-}
-
-.a-boton[data-tono="primario"] {
-  box-shadow: inset 0 1px 0 #ffffff42, inset 0 -1px 0 #0000004d, 0 0 0 1px rgb(var(--a-sombra) / .5), 0 1px 2px rgb(var(--a-sombra) / .3), 0 calc(8px + var(--h) * 4px) calc(16px + var(--h) * 6px) -8px rgb(var(--a-sombra) / .55);
-}
-
-[data-theme="dark"] .a-boton[data-tono="primario"] {
-  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #7850284d, 0 1px 2px #0006, 0 calc(8px + var(--h) * 4px) calc(18px + var(--h) * 6px) -8px #0009;
-  background: linear-gradient(#fffaf5, #eadccf);
-}
-
-.a-boton[data-tono="acento"] {
-  color: var(--a-acento-tinta);
-  background: linear-gradient(180deg, var(--a-acento), var(--a-acento) 70%);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  .a-boton[data-tono="acento"] {
-    background: linear-gradient(180deg, color-mix(in oklab, var(--a-acento) 86%, white), var(--a-acento) 70%);
-  }
-}
-
-.a-boton[data-tono="acento"] {
-  box-shadow: inset 0 1px 0 #ffffff73, inset 0 -1px 0 #00000029, 0 1px 1px rgb(var(--a-sombra) / .1), 0 calc(10px + var(--h) * 4px) calc(22px + var(--h) * 6px) -8px var(--a-acento);
-}
-
-@supports (color: color-mix(in lab, red, red)) {
-  .a-boton[data-tono="acento"] {
-    box-shadow: inset 0 1px 0 #ffffff73, inset 0 -1px 0 #00000029, 0 1px 1px rgb(var(--a-sombra) / .1), 0 calc(10px + var(--h) * 4px) calc(22px + var(--h) * 6px) -8px color-mix(in srgb, var(--a-acento) 72%, transparent);
-  }
-}
-
-.a-boton[data-tono="secundario"] {
-  color: var(--a-tinta);
-  background: var(--a-cristal-fuerte);
-  box-shadow: inset 0 0 0 1px var(--a-filo), inset 0 1.5px 0 var(--a-brillo), 0 0 0 1px rgb(var(--a-sombra) / .06), 0 1px 2px rgb(var(--a-sombra) / .1), 0 calc(6px + var(--h) * 3px) calc(12px + var(--h) * 4px) -6px rgb(var(--a-sombra) / .3);
-}
-
-.a-boton[data-tono="fantasma"] {
-  color: var(--a-tinta);
-  background: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .a-boton:not(:disabled, [aria-disabled="true"]):not([data-cargando]):hover {
-    --h: 1;
-  }
-
-  .a-boton:is([data-tono="primario"], [data-tono="acento"], [data-tono="secundario"]):not(:disabled, [aria-disabled="true"]):not([data-cargando]):hover:not(:active) {
-    transform: translateY(-1px);
-  }
-
-  .a-boton[data-tono="fantasma"]:not(:disabled, [aria-disabled="true"]):not([data-cargando]):hover {
-    background: var(--a-cristal-hundido);
-  }
-
-  .a-boton:not(:disabled, [aria-disabled="true"]):hover .a-boton-icono {
-    transform: translate(2px, -1px);
-  }
-}
-
-.a-boton[data-forzar="encima"] {
-  --h: 1;
-}
-
-.a-boton[data-forzar="encima"]:is([data-tono="primario"], [data-tono="acento"], [data-tono="secundario"]) {
-  transform: translateY(-1px);
-}
-
-.a-boton[data-forzar="encima"][data-tono="fantasma"] {
-  background: var(--a-cristal-hundido);
-}
-
-.a-boton[data-forzar="encima"] .a-boton-icono {
-  transform: translate(2px, -1px);
-}
-
-.a-boton:not(:disabled, [aria-disabled="true"]):not([data-cargando]):active, .a-boton[data-forzar="presionado"] {
-  --h: 0;
-  transform: translateY(1px) scale(.975);
-}
-
-.a-boton:not(:disabled, [aria-disabled="true"]):not([data-cargando]):active:is([data-tono="primario"], [data-tono="acento"], [data-tono="secundario"]), .a-boton[data-forzar="presionado"]:is([data-tono="primario"], [data-tono="acento"], [data-tono="secundario"]) {
-  box-shadow: inset 0 2px 5px #00000052, inset 0 0 0 1px #00000014, 0 0 0 1px rgb(var(--a-sombra) / .2);
-}
-
-.a-boton[data-tono="fantasma"]:not(:disabled, [aria-disabled="true"]):active, .a-boton[data-tono="fantasma"][data-forzar="presionado"] {
-  background: var(--a-tinta);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  .a-boton[data-tono="fantasma"]:not(:disabled, [aria-disabled="true"]):active, .a-boton[data-tono="fantasma"][data-forzar="presionado"] {
-    background: color-mix(in srgb, var(--a-tinta) 11%, transparent);
-  }
-}
-
-.a-boton:active .a-boton-icono, .a-boton[data-forzar="presionado"] .a-boton-icono {
-  transform: none;
-}
-
-.a-boton-icono {
-  transition: transform .3s var(--ease-out);
-  border-radius: 999px;
-  place-items: center;
-  display: grid;
-}
-
-.a-boton-icono[data-de="primario"] {
-  background: #fff3;
-  box-shadow: inset 0 1px #ffffff2e;
-}
-
-[data-theme="dark"] .a-boton-icono[data-de="primario"] {
-  box-shadow: none;
-  background: #0000001a;
-}
-
-.a-boton-icono[data-de="acento"] {
-  background: #0000001a;
-}
-
-.a-boton-icono:is([data-de="secundario"], [data-de="fantasma"]) {
-  background: var(--a-cristal-hundido);
-}
-
-.a-boton[data-tono]:is(:disabled, [aria-disabled="true"]), [data-theme="dark"] .a-boton[data-tono]:is(:disabled, [aria-disabled="true"]) {
-  --h: 0;
-  cursor: not-allowed;
-  color: var(--a-tinta-suave);
-  background: var(--a-cristal-hundido);
-  box-shadow: inset 0 0 0 1px var(--a-raya);
-  opacity: 1;
-}
-
-.a-boton:is(:disabled, [aria-disabled="true"]):after {
-  display: none;
-}
-
-.a-boton:is(:disabled, [aria-disabled="true"]) .a-boton-icono {
-  box-shadow: none;
-  background: none;
-}
-
-.a-boton[aria-disabled="true"] {
-  cursor: pointer;
-}
-
-.a-boton[data-cargando] {
-  cursor: progress;
-}
-
-.a-boton[data-cargando] .a-boton-contenido {
-  opacity: 0;
-}
-
-[data-movimiento="calma"] :is(.a-boton, .a-boton-icono, .a-redondo, .a-contador-tecla, .a-tecla) {
-  transform: none !important;
-}
-
-.a-redondo {
-  --h: 0;
-  width: 40px;
-  height: 40px;
-  color: var(--a-tinta);
-  background: var(--a-cristal-fuerte);
-  cursor: pointer;
-  box-shadow: inset 0 0 0 1px var(--a-filo), inset 0 1.5px 0 var(--a-brillo), 0 0 0 1px rgb(var(--a-sombra) / .06), 0 1px 2px rgb(var(--a-sombra) / .1), 0 calc(5px + var(--h) * 3px) calc(10px + var(--h) * 3px) -5px rgb(var(--a-sombra) / .34);
-  transition: transform .16s var(--ease-out), box-shadow .2s var(--ease-out);
-  border-radius: 999px;
-  flex-shrink: 0;
-  place-items: center;
-  display: grid;
-  position: relative;
-}
-
-.a-redondo:after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-}
-
-.a-redondo[data-tono="tinta"] {
-  color: var(--a-papel);
-  background: var(--a-tinta);
 }
 
 .a-despega {
@@ -9127,23 +7951,6 @@ html:has(.a-dialogo[open]) {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .a-redondo:not(:disabled, [aria-disabled="true"]):hover {
-    --h: 1;
-    transform: translateY(-1px);
-  }
-}
-
-.a-redondo:not(:disabled, [aria-disabled="true"]):active {
-  --h: 0;
-  box-shadow: inset 0 2px 4px rgb(var(--a-sombra) / .26);
-  transform: scale(.94);
-}
-
-.a-redondo:is(:disabled, [aria-disabled="true"]) {
-  cursor: not-allowed;
-  color: var(--a-tinta-suave);
-  background: var(--a-cristal-hundido);
-  box-shadow: inset 0 0 0 1px var(--a-raya);
 }
 
 .a-liquido {
@@ -10919,12 +9726,6 @@ html:has(.a-dialogo[open]) {
   transform: none !important;
 }
 
-.a-segmentado button:before {
-  content: "";
-  position: absolute;
-  inset: -6px 0;
-}
-
 .s-tarjeta, .s-barra, .s-burbuja, .s-ficha, .s-avatar, .s-recibo-sombra {
   --s-baja: 0 1px 1px rgb(var(--a-sombra) / .1), 0 3px 8px -4px rgb(var(--a-sombra) / .22);
   --s-media: 0 1px 2px rgb(var(--a-sombra) / .08), 0 6px 14px -6px rgb(var(--a-sombra) / .2), 0 16px 30px -18px rgb(var(--a-sombra) / .26);
@@ -11328,14 +10129,7 @@ html .s-toca[data-forzar="encima"] {
   background: linear-gradient(150deg, var(--a-cat-de), var(--a-cat-a));
 }
 
-:is(html, .mpos)[data-color-categoria="si"] .s-diapo[data-categoria] .a-etiqueta {
-  color: var(--a-cat-tinta);
-}
-
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-color-categoria="si"] .s-diapo[data-categoria] .a-etiqueta {
-    color: color-mix(in srgb, var(--a-cat-tinta) 90%, var(--a-cat-a));
-  }
 }
 
 .s-carril:focus-visible {
@@ -11542,10 +10336,6 @@ li.s-avatar {
   margin-top: 2px;
   font-size: .9375rem;
   font-weight: 450;
-}
-
-.s-datos dd .a-etiqueta {
-  font-weight: 400;
 }
 
 .s-recibo-caja {
@@ -12514,26 +11304,7 @@ li.s-avatar {
   stroke-width: 1.9px;
 }
 
-:is(html, .mpos)[data-estados="canto"] .a-cristal:not(:has(.a-cristal)):has(.a-estado:not([data-estilo])[data-tono="bien"]), .a-cristal:not(:has(.a-cristal)):has(.a-estado[data-estilo="canto"][data-tono="bien"]) {
-  --a-canto: var(--a-bien);
-}
-
-:is(html, .mpos)[data-estados="canto"] .a-cristal:not(:has(.a-cristal)):has(.a-estado:not([data-estilo])[data-tono="alerta"]), .a-cristal:not(:has(.a-cristal)):has(.a-estado[data-estilo="canto"][data-tono="alerta"]) {
-  --a-canto: var(--a-alerta);
-}
-
-:is(html, .mpos)[data-estados="canto"] .a-cristal:not(:has(.a-cristal)):has(.a-estado:not([data-estilo])[data-tono="mal"]), .a-cristal:not(:has(.a-cristal)):has(.a-estado[data-estilo="canto"][data-tono="mal"]) {
-  --a-canto: var(--a-mal);
-}
-
-:is(html, .mpos)[data-estados="canto"] .a-cristal:not(:has(.a-cristal)):has(.a-estado:not([data-estilo]):not([data-tono="neutro"])), .a-cristal:not(:has(.a-cristal)):has(.a-estado[data-estilo="canto"]:not([data-tono="neutro"])) {
-  box-shadow: var(--a-sombra-tarjeta), inset 0 0 0 1px var(--a-filo), var(--a-m-brillo-linea, inset 0 1.5px 0 0 var(--a-brillo)), var(--a-m-borde-sombra, 0 0 #0000), inset 0 -1.5px 0 0 var(--a-canto), inset 0 -26px 30px -28px var(--a-canto);
-}
-
 @supports (color: color-mix(in lab, red, red)) {
-  :is(html, .mpos)[data-estados="canto"] .a-cristal:not(:has(.a-cristal)):has(.a-estado:not([data-estilo]):not([data-tono="neutro"])), .a-cristal:not(:has(.a-cristal)):has(.a-estado[data-estilo="canto"]:not([data-tono="neutro"])) {
-    box-shadow: var(--a-sombra-tarjeta), inset 0 0 0 1px var(--a-filo), var(--a-m-brillo-linea, inset 0 1.5px 0 0 var(--a-brillo)), var(--a-m-borde-sombra, 0 0 #0000), inset 0 -1.5px 0 0 color-mix(in srgb, var(--a-canto) 78%, transparent), inset 0 -26px 30px -28px color-mix(in srgb, var(--a-canto) 60%, transparent);
-  }
 }
 
 :is([data-movimiento="calma"], [data-ahorro="2"], [data-ahorro="3"], [data-ahorro="4"]) .a-estado:before, :is([data-movimiento="calma"], [data-ahorro="2"], [data-ahorro="3"], [data-ahorro="4"]) .a-estado:after, :is([data-movimiento="calma"], [data-ahorro="2"], [data-ahorro="3"], [data-ahorro="4"]) .a-estado-texto:after, :is([data-movimiento="calma"], [data-ahorro="2"], [data-ahorro="3"], [data-ahorro="4"]) .a-estado-dial-aguja {

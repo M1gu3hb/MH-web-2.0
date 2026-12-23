@@ -1,3 +1,4 @@
+import { recuadroDe, acerca, rodar, leeRueda } from '~/rueda'
 import { AlertCircleIcon, PrinterCheckIcon, PrinterIcon, PrinterOffIcon, WifiDisconnected01Icon } from '@hugeicons/core-free-icons'
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 
@@ -93,7 +94,7 @@ export function Impresion({
   const congelar = () => {
     const b = boca.current!
     const h = hoja.current!
-    const alto = b.getBoundingClientRect().height
+    const alto = recuadroDe(b).height
     const cs = getComputedStyle(h)
     const y = cs.transform === 'none' ? 0 : new DOMMatrixReadOnly(cs.transform).m42
     const op = cs.opacity
@@ -143,17 +144,17 @@ export function Impresion({
   const asomar = (crece: number) => {
     const c = caja.current
     if (!c) return
-    if (crece > 0) c.style.minHeight = `${c.getBoundingClientRect().height + crece}px`
+    if (crece > 0) c.style.minHeight = `${recuadroDe(c).height + crece}px`
     const behavior = seMueve() ? 'smooth' : 'auto'
     const t = tope?.current
-    if (!t) return c.scrollIntoView({ block: 'nearest', behavior })
+    if (!t) return acerca(c, { block: 'nearest', behavior })
     // Con `tope`, la página baja lo que bajaría sola, pero sin pasar de donde `tope` toca el borde de arriba.
-    const y0 = window.scrollY
-    c.scrollIntoView({ block: 'nearest', behavior: 'instant' })
-    const y1 = window.scrollY
-    window.scrollTo({ top: y0, behavior: 'instant' })
-    const limite = y0 + t.getBoundingClientRect().top - AIRE_TOPE
-    window.scrollTo({ top: y1 > y0 ? Math.max(y0, Math.min(y1, limite)) : y1, behavior })
+    const y0 = leeRueda()
+    acerca(c, { block: 'nearest', behavior: 'instant' })
+    const y1 = leeRueda()
+    rodar({ top: y0, behavior: 'instant' })
+    const limite = y0 + recuadroDe(t).top - AIRE_TOPE
+    rodar({ top: y1 > y0 ? Math.max(y0, Math.min(y1, limite)) : y1, behavior })
   }
 
   /** La impresora mueve papel: se abre la ventana (y se va el ticket anterior) y el papel sale a paso constante. */

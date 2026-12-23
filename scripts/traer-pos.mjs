@@ -72,7 +72,10 @@ const PARCHES = [
   ['site/sesion.ts', 'let estado: Sesion = conCocina({', 'const deFabrica = (): Sesion => conCocina({'],
   ['site/sesion.ts', '})\nconst oyentes = new Set<() => void>()', '})\nlet estado: Sesion = deFabrica()\nconst oyentes = new Set<() => void>()'],
   ['site/sesion.ts', 'export const sesion = () => estado', 'export const reiniciarSesion = () => poner(deFabrica())\nexport const sesion = () => estado'],
-  // La puerta con PIN no existe aquí: su velo no se pinta.
+  // Una tarjeta que se abre en grande lo hace en su pantalla; si la página se mueve, se cierra en vez de detenerla.
+  ['ui/tarjeta.tsx', "document.documentElement.removeAttribute('data-heroe')", "document.querySelectorAll('.mpos[data-heroe]').forEach((p) => p.removeAttribute('data-heroe'))"],
+  ['ui/tarjeta.tsx', "document.documentElement.setAttribute('data-heroe', '')", "el.closest('.mpos')?.setAttribute('data-heroe', '')"],
+  ['ui/tarjeta.tsx', 'const quieto = (e: Event) => e.preventDefault()', 'const quieto = () => cerrar()'],
   // Las imágenes viven en otra carpeta.
   ['tokens.ts', '/morphiqpos/assets/maqueta/blanco/', '/mpos/maqueta/'],
   ['tokens.ts', '/morphiqpos/assets/maqueta/', '/mpos/maqueta/'],
@@ -93,6 +96,37 @@ for (const [f, de, a] of PARCHES) {
   if (!s.includes(de)) { console.warn(`! El parche de ${f} ya no aplica: ${de}`); continue; }
   s = s.replaceAll(de, a);
   if (a.includes('mideEscena')) s = `import { mideEscena } from '~/ui/base'\n${s}`;
+  await writeFile(ruta, s);
+}
+
+// Una pantalla dentro de la página se mide y se desplaza a sí misma, nunca a la página (src/pos/web/rueda.ts).
+const SE_MIDEN = ['routes/orden.tsx', 'routes/cobrar.tsx', 'routes/corte.tsx', 'routes/mesas.tsx', 'ui/tarjeta.tsx', 'ui/estirar.ts', 'ui/barra-accion.tsx', 'ui/impresion.tsx', 'ui/vuelta-cocina.tsx', 'ui/aviso.tsx'];
+/** Cambia `x.metodo(` por `fn(x` buscando hacia atrás dónde empieza `x`. */
+function envuelve(s, metodo, fn, coma) {
+  for (let i = s.indexOf(metodo); i >= 0; i = s.indexOf(metodo, i + fn.length)) {
+    let j = i;
+    if (s[j - 1] === '?') j--;
+    const fin = j;
+    let hondo = 0;
+    while (j > 0) {
+      const c = s[j - 1];
+      if (c === ')' || c === ']' || (c === '>' && s[j] === '(')) hondo++;
+      else if (hondo && (c === '(' || c === '[' || c === '<')) hondo--;
+      else if (!hondo && !/[\w.$?!]/.test(c)) break;
+      j--;
+    }
+    s = `${s.slice(0, j)}${fn}(${s.slice(j, fin)}${coma}${s.slice(i + metodo.length)}`;
+  }
+  return s;
+}
+for (const f of SE_MIDEN) {
+  const ruta = path.join(real, f);
+  let s = await readFile(ruta, 'utf8');
+  s = envuelve(s, '.getBoundingClientRect()', 'recuadroDe', ')');
+  s = envuelve(s, '.scrollIntoView(', 'acerca', ', ');
+  s = s.replaceAll('window.scrollTo(', 'rodar(').replaceAll('window.scrollY', 'leeRueda()').replaceAll('window.innerHeight', 'altoVentana()').replaceAll('window.innerWidth', 'anchoVentana()');
+  const usa = ['recuadroDe', 'acerca', 'rodar', 'leeRueda', 'altoVentana', 'anchoVentana'].filter((n) => new RegExp(`(^|[^\\w$.])${n}\\(`).test(s) && !new RegExp(`(const|function) ${n}\\b`).test(s));
+  if (usa.length) s = `import { ${usa.join(', ')} } from '~/rueda'\n${s}`;
   await writeFile(ruta, s);
 }
 

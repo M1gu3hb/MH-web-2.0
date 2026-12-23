@@ -192,3 +192,21 @@
   opacity: 1;
   visibility: visible;
 }
+/* Una tarjeta en grande vive en su pantalla. */
+.mpos[data-heroe] .mpos-rueda {
+  overflow: hidden;
+}
+/* Una pantalla de noche dentro de una página de día. */
+.mpos[data-theme='dark'] .a-logo-pintura[data-pintura='oscura'] {
+  display: block;
+}
+.mpos[data-theme='dark'] .a-logo-pintura[data-pintura='clara'] {
+  display: none;
+}
+/* Una pieza suelta del punto de venta, fuera de un escenario: a su tamaño y en el flujo de la página. */
+.mpos.mpos--suelto {
+  position: relative;
+  transform: none;
+  container: escena / inline-size;
+  overflow: visible;
+}

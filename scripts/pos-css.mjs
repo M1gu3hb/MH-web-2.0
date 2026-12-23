@@ -82,7 +82,6 @@ arbol.walkRules((r) => {
 arbol.walkRules((r) => {
   if (/view-transition|a-arranque|a-salto|a-fondo-velo/.test(r.selector)) r.remove();
 });
-await writeFile(path.join(pos, 'pos.css'), `/* Generado por scripts/pos-css.mjs. No se edita a mano. */\n${arbol.toString()}`);
 /* ── 3. Las piezas que usa todo el sitio ──────────────────── */
 // El mismo cristal, los mismos botones y las mismas cifras, sin traer las hojas completas: se copian sus reglas.
 const PIEZAS = /\.a-(cristal|boton|redondo|cifra|etiqueta|hundido|flotante|fondo|logo|hueco|segmentado|entra)\b/;
@@ -101,7 +100,13 @@ arbol.walkRules((r) => {
     nodo = caja;
   }
   piezas.append(nodo);
+  // Ya van con el sitio: repetirlas aquí, que llega después, pisaría lo que el sitio ajusta. Las que preguntan por el
+  // ancho sí se quedan: dentro de un escenario preguntan por el suyo.
+  let q = r.parent;
+  while (q && q.name !== 'container') q = q.parent;
+  if (!q) r.remove();
 });
+await writeFile(path.join(pos, 'pos.css'), `/* Generado por scripts/pos-css.mjs. No se edita a mano. */\n${arbol.toString()}`);
 const texto = piezas.toString();
 const usados = [...cuadros].filter(([k]) => new RegExp(`\\b${k}\\b`).test(texto)).map(([, v]) => v);
 const props = [];

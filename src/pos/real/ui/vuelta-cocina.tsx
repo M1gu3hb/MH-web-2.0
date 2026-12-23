@@ -1,3 +1,4 @@
+import { recuadroDe, altoVentana } from '~/rueda'
 import { Alert02Icon, ChefHatIcon, Dish01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
 
 import { faseDeComanda, hechasDe, type Comanda } from '~/data/cocina'
@@ -132,10 +133,10 @@ const cabeceraDe = (id: string) => [...document.querySelectorAll<HTMLElement>(`.
 export function rondaALaVista(id: string): HTMLElement | null {
   const cab = cabeceraDe(id)
   if (!cab) return null
-  const r = cab.getBoundingClientRect()
-  const lista = cab.closest<HTMLElement>('[data-lista-comanda]')?.getBoundingClientRect()
+  const r = recuadroDe(cab)
+  const lista = recuadroDe(cab.closest<HTMLElement>('[data-lista-comanda]'))
   const arriba = Math.max(0, lista?.top ?? 0)
-  const abajo = Math.min(window.innerHeight, lista?.bottom ?? window.innerHeight)
+  const abajo = Math.min(altoVentana(), lista?.bottom ?? altoVentana())
   return r.top + 12 < abajo && r.bottom - 12 > arriba ? cab : null
 }
 
@@ -150,8 +151,8 @@ export function mostrarRonda(id: string) {
   const cab = cabeceraDe(id)
   const lista = cab?.closest<HTMLElement>('[data-lista-comanda]')
   if (!cab || !lista) return false
-  const r = cab.getBoundingClientRect()
-  const o = lista.getBoundingClientRect()
+  const r = recuadroDe(cab)
+  const o = recuadroDe(lista)
   const top = r.top < o.top + 8 ? r.top - o.top - 8 : r.bottom > o.bottom - 8 ? Math.min(r.top - o.top - 8, r.bottom - o.bottom + 16) : 0
   if (Math.abs(top) > 1) lista.scrollBy({ top, behavior: seMueve() ? 'smooth' : 'auto' })
   return true

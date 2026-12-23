@@ -13,6 +13,7 @@ import { Letrero } from '~/site/negocio-vivo';
 import { PALETAS } from '~/tokens';
 
 import { Capas, Escena, ponerMedida } from '../web/escena';
+import { ponerPantalla } from '../web/rueda';
 import { crearMano } from './guion';
 import '../pos.css';
 import './escenario.css';
@@ -21,8 +22,9 @@ export const TABLETA = { ancho: 1194, alto: 834 };
 export const COMPUTADORA = { ancho: 1366, alto: 860 };
 export const TELEFONO = { ancho: 390, alto: 780 };
 
-export function Escenario({ medida = TABLETA, paleta = 'lima', ajustes = null, negocio = null, marco = 'tableta', nav = null, children, className = '', refCaja, inerte = false, etiqueta, guion = null, enMarcha = true, clave }) {
+export function Escenario({ medida = TABLETA, paleta = 'lima', ajustes = null, negocio = null, marco = 'tableta', nav = null, children, className = '', refCaja, inerte = false, etiqueta, guion = null, enMarcha = true, clave, forma }) {
   const hueco = useRef(null);
+  const mia = useRef(null);
   const [escala, setEscala] = useState(0);
   const tema = usePrefs().tema === 'dark' || ajustes?.tema === 'dark' ? 'dark' : 'light';
   const { ancho, alto } = medida;
@@ -37,13 +39,17 @@ export function Escenario({ medida = TABLETA, paleta = 'lima', ajustes = null, n
     return () => ro.disconnect();
   }, [ancho]);
 
-  useEffect(() => ponerMedida(medida), [medida]);
+  /* La que está en marcha contesta por todas a quien pregunta cuánto mide «la ventana». */
+  useLayoutEffect(() => {
+    if (!enMarcha) return;
+    ponerMedida(medida);
+    ponerPantalla(mia.current);
+  }, [medida, enMarcha]);
 
   /* La demostración: mientras corre, la pantalla no recibe foco (no le quita el lugar a quien lee). Al primer toque de la
      persona la mano se va y la pantalla es suya. */
   const cursor = useRef(null);
   const [capas, setCapas] = useState(null);
-  const mia = useRef(null);
   const [tomada, setTomada] = useState(false);
   const demuestra = !!guion && !tomada;
   useEffect(() => setTomada(false), [clave]);
@@ -70,7 +76,7 @@ export function Escenario({ medida = TABLETA, paleta = 'lima', ajustes = null, n
   const { attrs, vars } = useMemo(() => atributosDe({ ...prefs(), ...(ajustes ?? {}) }), [ajustes]);
   const colores = PALETAS[paleta][tema];
   const estilo = ajustes?.fondoEstilo ?? 'fluida';
-  const lateral = ancho >= 1024;
+  const lateral = (forma ?? (ancho >= 1024 ? 'lateral' : 'abajo')) === 'lateral';
   /* Al cambiar de pantalla el color nuevo se funde sobre el anterior. */
   const malla = mallaCss(colores, estilo);
   const mallas = useRef([]);
@@ -104,7 +110,7 @@ export function Escenario({ medida = TABLETA, paleta = 'lima', ajustes = null, n
                 {...attrs}
                 style={{ ...vars, width: ancho, height: alto, visibility: escala ? undefined : 'hidden' }}
               >
-                {mallas.current.map((m) => <div key={m} className="mpos-malla" style={{ background: m }} aria-hidden="true" />)}
+                {mallas.current.map((m) => <div key={m} className="mpos-malla" style={{ background: m, opacity: ajustes?.fondoIntensidad, filter: ajustes?.fondoSaturacion ? `saturate(${ajustes.fondoSaturacion})` : undefined }} aria-hidden="true" />)}
                 {nav}
                 <Capas.Provider value={capas}>
                   <div className="mpos-rueda" data-rueda="">

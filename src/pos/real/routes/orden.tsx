@@ -1,3 +1,4 @@
+import { recuadroDe, acerca, leeRueda, altoVentana, anchoVentana } from '~/rueda'
 import { mideEscena } from '~/ui/base'
 import { Add01Icon, Alert02Icon, ArrowRight01Icon, Cancel01Icon, ChefHatIcon, Invoice01Icon, Refresh01Icon, Search01Icon, SlidersHorizontalIcon, Table01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject } from 'react'
@@ -94,27 +95,27 @@ function destinoDe(lineas: readonly Linea[], platillo: string): Destino | null {
     const pildora = document.querySelector<HTMLElement>('.a-carrito:not([data-oculto]) .a-carrito-pildora:not([aria-expanded="true"])')
     const cuenta = pildora?.querySelector<HTMLElement>('.a-carrito-cuenta')
     if (!pildora || !cuenta) return null
-    const r = cuenta.getBoundingClientRect()
+    const r = recuadroDe(cuenta)
     return { modo: 'centro', x: r.left + r.width / 2, y: r.top + r.height / 2, cuerpo: pildora, absorbe: [{ el: cuenta, escala: 1.14 }] }
   }
   const lista = document.querySelector<HTMLElement>('[data-lista-comanda]')
   const cuerpo = lista?.closest<HTMLElement>('.a-cristal') ?? null
   if (!lista || !cuerpo) return null
-  const c = cuerpo.getBoundingClientRect()
-  const v = lista.getBoundingClientRect()
+  const c = recuadroDe(cuerpo)
+  const v = recuadroDe(lista)
   const nueva = [...lineas].reverse().find((l) => l.platillo === platillo && !l.enviada)
   const linea = nueva ? document.querySelector<HTMLElement>(`[data-linea="${nueva.id}"]`) : null
   if (!linea) return { modo: 'borde', x: c.left, y: v.top + 40, cuerpo }
-  const r = linea.getBoundingClientRect()
+  const r = recuadroDe(linea)
   // Si la línea queda fuera de lo que se ve de la lista, al llegar la gota (o sin gota, al aparecer) la lista se
   // desliza hasta ella. Si el contenedor todavía crece con su resorte (ui/estirar.ts), espera a que termine: antes
   // la lista no tiene a dónde deslizarse y se quedaba corta.
   const muestra = () => {
     const desliza = () => {
       if (!linea.isConnected) return
-      const a = linea.getBoundingClientRect()
-      const d = a.bottom + 12 - lista.getBoundingClientRect().bottom
-      const u = a.top - 12 - lista.getBoundingClientRect().top
+      const a = recuadroDe(linea)
+      const d = a.bottom + 12 - recuadroDe(lista).bottom
+      const u = a.top - 12 - recuadroDe(lista).top
       if (d > 0 || u < 0) lista.scrollBy({ top: d > 0 ? d : u, behavior: seMueve() ? 'smooth' : 'auto' })
     }
     const crece = lista.firstElementChild?.getAnimations() ?? []
@@ -469,12 +470,12 @@ function useEspacioComanda(rejilla: RefObject<HTMLElement | null>) {
     const el = rejilla.current
     if (!el) return
     const mide = () => {
-      const barra = document.querySelector('nav.a-barra-flotante')?.getBoundingClientRect()
+      const barra = recuadroDe(document.querySelector('nav.a-barra-flotante'))
       // La comanda empieza donde empieza la retícula, más su margen de arriba (la retícula no es sticky; la comanda sí).
       const arriba = parseFloat(getComputedStyle(el).paddingTop) || 0
-      el.style.setProperty('--comanda-y', `${Math.round(el.getBoundingClientRect().top + window.scrollY + arriba)}px`)
+      el.style.setProperty('--comanda-y', `${Math.round(recuadroDe(el).top + leeRueda() + arriba)}px`)
       // Con la barra de lado no hay nada abajo: la comanda baja hasta el margen de la pantalla.
-      el.style.setProperty('--comanda-barra', barra ? `${Math.round(window.innerHeight - barra.top + 16)}px` : '20px')
+      el.style.setProperty('--comanda-barra', barra ? `${Math.round(altoVentana() - barra.top + 16)}px` : '20px')
     }
     mide()
     const ro = new ResizeObserver(mide)
@@ -533,7 +534,7 @@ function Comanda({ mesa, cifras, enMenu, espera, alEnviar }: { mesa: Mesa; cifra
   const plegar = () => document.querySelector<HTMLElement>('.a-carrito-pildora[aria-expanded="true"]')?.click()
   const aLaVista = (el: HTMLElement | null | undefined) => {
     el?.focus({ preventScroll: true })
-    el?.scrollIntoView({ block: 'center', behavior: seMueve() ? 'smooth' : 'auto' })
+    acerca(el, { block: 'center', behavior: seMueve() ? 'smooth' : 'auto' })
   }
   // «Quita lo agotado»: el foco va al quitar de la primera línea agotada.
   const irAlAgotado = () => {
@@ -837,7 +838,7 @@ function origenDeRonda(id: string): Destino | null {
   const visible = (sel: string) => [...document.querySelectorAll<HTMLElement>(sel)].find((el) => el.getClientRects().length > 0)
   const el = visible(`[data-ronda="${id}"] [data-rec-origen]`) ?? visible(`[data-bloque="${id}"] [data-porenviar]`)
   if (!el) return null
-  const r = el.getBoundingClientRect()
+  const r = recuadroDe(el)
   return { x: r.left + 5, y: r.top + r.height / 2, modo: 'centro' }
 }
 
@@ -919,7 +920,7 @@ export default function Orden() {
       // Suena y se enciende donde la gota toca la comanda (el canto del vidrio, no el texto de la lista).
       alTocar: () => {
         const d = destinoDe(vigentes.current, p.id)
-        momento('agregar', d ? { x: d.x / window.innerWidth, y: d.y / window.innerHeight } : { desde: origen })
+        momento('agregar', d ? { x: d.x / anchoVentana(), y: d.y / altoVentana() } : { desde: origen })
       },
     })
   }

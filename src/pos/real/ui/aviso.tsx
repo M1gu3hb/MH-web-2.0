@@ -1,3 +1,4 @@
+import { recuadroDe, altoVentana } from '~/rueda'
 import { Cancel01Icon } from '@hugeicons/core-free-icons'
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 
@@ -373,10 +374,10 @@ function useSuelo() {
       // La píldora (`.a-carrito`) se monta y se oculta según la ruta: se busca en cada medida. `offsetTop` ignora
       // sus transformaciones (entra y sale con escala y desplazamiento), así que no depende del momento.
       const carrito = document.querySelector<HTMLElement>('.a-carrito:not([data-oculto])')
-      if (carrito && carrito.offsetHeight > 0 && !carrito.matches('[data-heroe] .a-carrito')) return setSuelo(Math.max(0, Math.round(window.innerHeight - carrito.offsetTop)))
+      if (carrito && carrito.offsetHeight > 0 && !carrito.matches('[data-heroe] .a-carrito')) return setSuelo(Math.max(0, Math.round(altoVentana() - carrito.offsetTop)))
       // Desde el borde de abajo, que no se mueve cuando la barra se estira (se estira desde abajo).
-      const r = nav?.getBoundingClientRect()
-      setSuelo(nav && r?.height ? Math.round(window.innerHeight - r.bottom + nav.offsetHeight) : 16)
+      const r = recuadroDe(nav)
+      setSuelo(nav && r?.height ? Math.round(altoVentana() - r.bottom + nav.offsetHeight) : 16)
     }
     mide()
     const ro = nav ? new ResizeObserver(mide) : null

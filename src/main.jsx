@@ -2,9 +2,9 @@ import React, { Suspense, lazy } from 'react';
 import ReactDOM from 'react-dom/client';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 
-import { Layout } from './components/layout/Layout';
+import { Layout } from './components/marco/Layout';
 import { RUTAS } from './config/rutas';
-import './styles/index.css';
+import './estilos/index.css';
 
 /**
  * Cada ruta viaja en su propio trozo.

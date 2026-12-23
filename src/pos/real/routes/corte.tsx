@@ -1,3 +1,4 @@
+import { recuadroDe, acerca, rodar } from '~/rueda'
 import { ArrowDown01Icon, ArrowRight01Icon, Invoice01Icon, MoneySend01Icon, PrinterIcon, Refresh01Icon, SquareLock02Icon, Undo02Icon } from '@hugeicons/core-free-icons'
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 
@@ -125,10 +126,10 @@ function Cerrado({ cierre, alReabrir }: { cierre: Cierre; alReabrir: () => void 
   const viene = Boolean(cierre.desde)
   // Llega de la escena: la palomita sigue donde estaba y sube a su lugar con un resorte (FLIP), como en Cobrar.
   useLayoutEffect(() => {
-    window.scrollTo(0, 0)
+    rodar(0, 0)
     const el = marca.current
     if (!el || !cierre.desde) return
-    const r = el.getBoundingClientRect()
+    const r = recuadroDe(el)
     const { curva, ms } = resorteCss(RESORTES.firme)
     const vuelo = el.animate([{ transform: `translate(${cierre.desde.x - (r.left + r.width / 2)}px, ${cierre.desde.y - (r.top + r.height / 2)}px)` }, { transform: 'none' }], { duration: ms, easing: curva })
     return () => vuelo.cancel()
@@ -439,7 +440,7 @@ function CorteDe({ turno }: { turno: Turno | null }) {
   const primero = useRef(true)
   useEffect(() => {
     if (primero.current) return void (primero.current = false)
-    window.scrollTo(0, 0)
+    rodar(0, 0)
     document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true })
   }, [cierre !== null])
 
@@ -517,7 +518,7 @@ function CorteDe({ turno }: { turno: Turno | null }) {
       [
         fin + 990,
         () => {
-          const r = discoRef.current?.getBoundingClientRect()
+          const r = recuadroDe(discoRef.current)
           cerrarCon({ ...datos, desde: r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : undefined })
         },
       ],
@@ -529,7 +530,7 @@ function CorteDe({ turno }: { turno: Turno | null }) {
   const faltaContar = () => {
     const tecla = document.querySelector<HTMLElement>('.g-conteo .a-teclado-chico button:not(:disabled)')
     tecla?.focus({ preventScroll: true })
-    tecla?.scrollIntoView({ block: 'center' })
+    acerca(tecla, { block: 'center' })
   }
   const fondoRapido = FONDOS.some((f) => Number(f.value) === fondo) ? String(fondo) : 'otro'
 

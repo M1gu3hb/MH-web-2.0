@@ -511,3 +511,13 @@
 .cargando-ruta {
   min-height: 100vh;
 }
+@media (max-width: 619px) {
+  .flotante {
+    width: 56px;
+    padding: 0;
+    justify-content: center;
+  }
+  .flotante span {
+    display: none;
+  }
+}

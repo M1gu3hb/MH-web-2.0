@@ -1,0 +1,133 @@
+/* ============================================================
+   LOS APARATOS: la computadora al centro; la tableta y el teléfono delante, a los lados.
+   ============================================================ */
+.aparatos {
+  margin-top: clamp(36px, 5vw, 84px);
+}
+.aparatos__mesa {
+  position: relative;
+  aspect-ratio: 1.62;
+}
+.aparato {
+  position: absolute;
+}
+.aparato--computadora {
+  top: 0;
+  left: 12%;
+  width: 76%;
+}
+.aparato--tableta {
+  left: -1%;
+  bottom: 2%;
+  width: 35%;
+}
+.aparato--telefono {
+  right: 2.5%;
+  bottom: 0;
+  width: 18.5%;
+}
+.escenario--computadora {
+  --esc-canto: clamp(5px, 0.8vw, 12px);
+  --esc-r: clamp(16px, 2.2vw, 34px);
+}
+.aparato--computadora::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 98%;
+  left: 38%;
+  width: 24%;
+  height: 11%;
+  background: linear-gradient(180deg, rgb(var(--a-sombra) / 0.34), var(--a-cristal-fuerte) 42%, var(--a-cristal));
+  clip-path: polygon(14% 0, 86% 0, 94% 88%, 100% 100%, 0 100%, 6% 88%);
+}
+/* Los de enfrente dan sombra sobre la computadora. */
+.aparato:not(.aparato--computadora) > .escenario {
+  background: var(--a-cristal-fuerte);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.aparatos__lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 20px;
+  margin-top: clamp(48px, 6vw, 96px);
+}
+.aparatos__lista dt {
+  display: grid;
+  gap: 14px;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.4rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.aparatos__lista dd {
+  margin-top: 5px;
+  font-size: 0.9375rem;
+  color: var(--texto);
+}
+.hospedaje {
+  display: grid;
+  gap: 14px;
+  margin-top: clamp(32px, 4vw, 60px);
+}
+.hospedaje__opcion {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 3vw, 44px);
+  padding-top: clamp(88px, 11vw, 168px);
+  border-radius: var(--a-r-hoja, 36px);
+  background: var(--a-cristal);
+  box-shadow: inset 0 1px 0 var(--a-brillo), var(--a-sombra-tarjeta);
+  -webkit-backdrop-filter: blur(var(--a-blur-tarjeta)) saturate(var(--a-sat-cristal));
+  backdrop-filter: blur(var(--a-blur-tarjeta)) saturate(var(--a-sat-cristal));
+}
+.hospedaje__opcion p {
+  margin-top: 8px;
+  max-width: 38ch;
+  color: var(--texto);
+}
+.hospedaje__dibujo {
+  position: absolute;
+  top: clamp(18px, 2.4vw, 34px);
+  right: clamp(18px, 2.4vw, 34px);
+  color: var(--a-tinta);
+}
+@media (min-width: 800px) {
+  .aparatos__lista {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .hospedaje {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+@media (max-width: 639px) {
+  .hospedaje__dibujo {
+    width: 92px;
+    height: 92px;
+  }
+  .hospedaje__opcion {
+    padding-top: 118px;
+  }
+  .aparatos__mesa {
+    margin-inline: calc(var(--margen) * -0.55);
+    aspect-ratio: 0.86;
+  }
+  .aparato--computadora {
+    left: 0;
+    width: 100%;
+  }
+  .aparato--tableta {
+    left: 0;
+    bottom: 6%;
+    width: 60%;
+  }
+  .aparato--telefono {
+    right: 1%;
+    width: 34%;
+  }
+  .aparato--telefono .escenario {
+    --esc-canto: 4px;
+    --esc-r: 24px;
+  }
+}

@@ -9,11 +9,13 @@ import { ORDEN_RUTAS, RUTAS } from '~/site/routes';
 import { Escena } from '../web/escena';
 
 const DEL_TELEFONO = ['mesas', 'orden', 'cocina', 'cobrar', 'dashboard'];
+const DEL_POS = ORDEN_RUTAS.map((id) => ({ id, nombre: RUTAS[id].corto, icono: RUTAS[id].icono }));
 
-export function BarraPos({ aqui, forma, conLogo = true }) {
+/** `paradas`: las de otro giro (sólo se ven; no cambian de pantalla). */
+export function BarraPos({ aqui, forma, conLogo = true, paradas: suyas }) {
   const { ancho } = useContext(Escena) ?? { ancho: 1194 };
   const lateral = (forma ?? (ancho >= 1024 ? 'lateral' : 'abajo')) === 'lateral';
-  const paradas = lateral || ancho >= 640 ? ORDEN_RUTAS : DEL_TELEFONO;
+  const paradas = suyas ?? (lateral || ancho >= 640 ? DEL_POS : DEL_POS.filter((p) => DEL_TELEFONO.includes(p.id)));
   const nodos = useRef(new Map());
   const [marca, setMarca] = useState(null);
   useLayoutEffect(() => {
@@ -39,14 +41,16 @@ export function BarraPos({ aqui, forma, conLogo = true }) {
       <div className={`a-nav-desliza ${lateral ? 'a-desliza' : ''}`}>
         <div className="a-nav-pista">
           <span aria-hidden="true" className="a-barra-marca" style={marca ? { transform: `translate(${marca.x}px, ${marca.y}px)`, width: marca.w, height: marca.h, transition: marca.viaja ? undefined : 'none' } : { opacity: 0 }} />
-          {paradas.map((id) => (
-            <Enlace key={id} a={id} ref={(el) => (el ? nodos.current.set(id, el) : nodos.current.delete(id))} className="a-nav-parada" data-aqui={id === aqui ? '' : undefined} aria-label={RUTAS[id].corto}>
+          {paradas.map(({ id, nombre, icono }) => {
+            const props = { ref: (el) => (el ? nodos.current.set(id, el) : nodos.current.delete(id)), className: 'a-nav-parada', 'data-aqui': id === aqui ? '' : undefined };
+            const cuerpo = (
               <span className="a-nav-cuerpo">
-                <Ico icon={RUTAS[id].icono} size={19} />
-                <span className="a-nav-nombre">{RUTAS[id].corto}</span>
+                <Ico icon={icono} size={19} />
+                <span className="a-nav-nombre">{nombre}</span>
               </span>
-            </Enlace>
-          ))}
+            );
+            return suyas ? <span key={id} {...props}>{cuerpo}</span> : <Enlace key={id} a={id} {...props} aria-label={nombre}>{cuerpo}</Enlace>;
+          })}
         </div>
       </div>
     </nav>

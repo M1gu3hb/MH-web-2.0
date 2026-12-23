@@ -1,77 +1,25 @@
 /**
- * ============================================================
- * MORPHIQPOS — la página del producto
- * ============================================================
+ * MORPHIQPOS, la página del producto. Todo lo que se ve del punto de venta es el punto de venta: sus pantallas, su maqueta
+ * y sus piezas, vivas (src/pos). Los textos viven en content/morphiqpos.js y config/pricing.js.
  *
- * Las páginas de servicio venden un trabajo; esta vende un producto con
- * nombre propio. Por eso no usa la plantilla de `ServicioDetalle`: tiene su
- * marca, su portada y su propio recorrido.
- *
- * EL RECORRIDO, EN EL ORDEN EN QUE ALGUIEN SE LO PREGUNTA
- *   qué es → ¿qué hace en un día normal? → ¿sirve para MI negocio? →
- *   ¿qué controla? → ¿se conecta con mi página? → ¿de verdad es a mi
- *   medida? → ¿en qué aparatos? → ¿cómo se contrata y cuánto cuesta? →
- *   dudas → quiero verlo.
- *
- * EL ARTE ASCII
- * Está en toda la página y en ningún sitio grita: la terminal de la portada
- * hecha de caracteres, las reglas entre secciones, el ticket, la bitácora de
- * la demostración, los dibujos de cada giro y el núcleo del diagrama. Es la
- * textura de la marca del producto, igual que el cromo lo es de Morphiq.
+ * El orden es el de las preguntas: qué es → cómo se usa un día → ¿sirve para mi giro? → qué controla → ¿se conecta con mi
+ * página? → ¿de verdad es a mi medida? → ¿en qué aparatos? → cómo se contrata y cuánto cuesta → dudas → quiero verlo.
  */
+import { Suspense, lazy, useEffect, useRef } from 'react';
+import { ArrowDown02Icon } from '@hugeicons/core-free-icons';
 
-import { Suspense, lazy } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUpRight, Cloud, MonitorSmartphone, Server } from 'lucide-react';
-import { motion as Motion } from 'motion/react';
-
-import { Acordeon, BotonPrincipal, BotonSecundario, Contenedor, Migas, Seccion, Statement, TarjetaPlan, TituloSeccion } from '../components/ui';
-import { Cascada, Escala, Secuencia, Titular } from '../components/motion';
-import { Magnet, Marquee, Reveal } from '../components/reactbits';
-import { MarcaPos, ReglaAscii } from '../components/pos/MarcaPos';
-import { DiaEnPantalla } from '../components/pos/DiaEnPantalla';
-import { Giros } from '../components/pos/Giros';
-import { Modulos } from '../components/pos/Modulos';
-import { Conexion } from '../components/pos/Conexion';
-import { Personaliza } from '../components/pos/Personaliza';
+import { Boton, Cabeza, Cierre, Icono, Llega, MarcaPos, Migas, Seccion, Titulo, contactoCon } from '../components/piezas';
+import { Dia } from '../components/producto/Dia';
+import Maqueta from '../components/producto/Maqueta';
 import { Seo, nodoMigas, nodoPagina, nodoPreguntas } from '../lib/seo';
-import { useMediaQuery } from '../hooks/useMediaQuery';
-import { useReducedMotion } from '../hooks/useReducedMotion';
 import { PLANES } from '../config/pricing';
-import { DOMINIO, RUTAS, contactoCon } from '../config/rutas';
-import {
-  POS_APARATOS,
-  POS_CIERRE,
-  POS_CINTA,
-  POS_CONEXION,
-  POS_HERO,
-  POS_MIGAS,
-  POS_PERSONALIZA,
-  POS_PREGUNTAS,
-  POS_PROCESO,
-  POS_ROTULO,
-  POS_SEO,
-} from '../content/morphiqpos';
-import '../styles/pos.css';
+import { DOMINIO, RUTAS } from '../config/rutas';
+import { POS_CIERRE, POS_CINTA, POS_HERO, POS_MIGAS, POS_PREGUNTAS, POS_SEO } from '../content/morphiqpos';
+import '../estilos/producto.css';
 
-/* three.js viaja en su propio trozo: la portada pinta el texto primero y la
-   terminal llega después. */
-const TerminalAscii = lazy(() => import('../components/pos/TerminalAscii'));
+const Resto = lazy(() => import('../components/producto/Resto'));
 
-function conResalte(linea, resalte) {
-  const i = linea.indexOf(resalte);
-  if (i === -1) return linea;
-  return (
-    <>
-      {linea.slice(0, i)}
-      <em className="pos-portada__acento">{resalte}</em>
-      {linea.slice(i + resalte.length)}
-    </>
-  );
-}
-
-/* El producto, descrito para un buscador. `SoftwareApplication` es el tipo
-   que le corresponde; el precio va como «desde», igual que en /precios. */
+/* El producto, descrito para un buscador. El precio va como «desde», igual que en /precios. */
 function nodoProducto() {
   return {
     '@type': 'SoftwareApplication',
@@ -93,295 +41,126 @@ function nodoProducto() {
   };
 }
 
-export default function MorphiqPos() {
-  const sinMovimiento = useReducedMotion();
-  const compacto = useMediaQuery('(max-width: 860px)');
+/** Qué es cada objeto de la maqueta, con palabras que ya están en la página, y a qué parte lleva. */
+const OBJETOS = {
+  negocio: { nombre: 'Tu marca', a: 'a-tu-marca' },
+  cocina: { nombre: 'Pantalla de cocina', a: 'dia-cocina' },
+  insumos: { nombre: 'Control de inventario', a: 'control' },
+  avisos: { nombre: 'Avisa cuando está listo', a: 'dia-cocina' },
+  cobro: { nombre: 'Pagos mixtos y propina', a: 'dia-cobro' },
+  aparatos: { nombre: 'Computadora de caja', a: 'aparatos' },
+  ticket: { nombre: 'El ticket con tu logo', a: 'dia-cobro' },
+  cajas: { nombre: 'Arqueo por caja', a: 'dia-corte' },
+  personas: { nombre: 'Usuarios y permisos', a: 'control' },
+  salon: { nombre: 'Mapa de mesas', a: 'dia-mesas' },
+  portal: { nombre: 'Menú con QR', a: 'conectado' },
+  datos: { nombre: 'Compras y proveedores', a: 'control' },
+  apariencia: { nombre: '100 % a tu marca', a: 'a-tu-marca' },
+};
+const irA = (id) => document.getElementById(id)?.scrollIntoView({ behavior: document.documentElement.dataset.movimiento === 'calma' ? 'auto' : 'smooth', block: id.startsWith('dia-') ? 'center' : 'start' });
 
+/** Los giros pasan al ritmo de la página: se mueven lo que se baja. Es adorno; en texto están más abajo. */
+function Cinta() {
+  const caja = useRef(null);
+  const pista = useRef(null);
+  useEffect(() => {
+    if (document.documentElement.dataset.movimiento === 'calma') return undefined;
+    let raf = 0;
+    const mueve = () => {
+      raf = 0;
+      const r = caja.current.getBoundingClientRect();
+      const k = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+      if (k > -0.2 && k < 1.2) pista.current.style.transform = `translate3d(${(-k * (pista.current.scrollWidth - r.width) * 0.82).toFixed(1)}px,0,0)`;
+    };
+    const pide = () => (raf ||= requestAnimationFrame(mueve));
+    mueve();
+    window.addEventListener('scroll', pide, { passive: true });
+    window.addEventListener('resize', pide);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', pide);
+      window.removeEventListener('resize', pide);
+    };
+  }, []);
+  return (
+    <div className="cinta" ref={caja} aria-hidden="true">
+      <div className="cinta__pista" ref={pista}>{POS_CINTA.map((g) => <span key={g}>{g}</span>)}</div>
+    </div>
+  );
+}
+
+export default function MorphiqPos() {
   const grafo = [
     nodoPagina({ path: RUTAS.morphiqpos, title: POS_SEO.title, description: POS_SEO.description }),
     nodoMigas(POS_MIGAS),
     nodoProducto(),
     nodoPreguntas({ path: RUTAS.morphiqpos, preguntas: POS_PREGUNTAS }),
   ];
-
   return (
     <>
       <Seo title={POS_SEO.title} description={POS_SEO.description} path={RUTAS.morphiqpos} grafo={grafo} />
 
-      {/* ============ PORTADA ============ */}
-      <header className="pos-portada">
-        <div className="pos-portada__escena">
-          <Suspense fallback={null}>
-            <TerminalAscii sinMovimiento={sinMovimiento} compacto={compacto} />
-          </Suspense>
-        </div>
-        <span className="pos-portada__velo" aria-hidden="true" />
-
-        <div className="contenedor contenedor--amplio pos-portada__reparto">
+      <Seccion paleta="lima" className="portada-pos">
+        <div className="lienzo portada-pos__lienzo">
           <Migas ruta={POS_MIGAS} />
-
-          <Motion.div
-            className="pos-portada__texto"
-            initial={sinMovimiento ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <MarcaPos etiqueta="p" className="marca-pos--grande" />
-            <p className="pos-portada__eyebrow">
-              <span>[</span> {POS_HERO.eyebrow} <span>]</span>
-            </p>
-            <Titular
-              as="h1"
-              className="pos-portada__titular"
-              delay={0.15}
-              lineas={POS_HERO.lineas.map((l) => conResalte(l, POS_HERO.resalte))}
-            />
-            <p className="pos-portada__entrada">{POS_HERO.entrada}</p>
-
-            <div className="pos-portada__acciones">
-              <Magnet strength={0.3} radius={120}>
-                <Link className="tactile-button tactile-button--glow tactile-button--large" to={contactoCon('sistema')}>
-                  Pedir una demostración
-                  <ArrowUpRight size={17} aria-hidden="true" />
-                </Link>
-              </Magnet>
-              <a className="tactile-button tactile-button--paper tactile-button--large" href="#un-dia">
+          <Llega className="portada-pos__marca"><MarcaPos forma="full" alto={48} /></Llega>
+          <p className="solo-lector">MorphiqPOS, por Astral Morphiq Systems</p>
+          <Titulo nivel="h1" talla="t1" lineas={POS_HERO.lineas} resalte={POS_HERO.resalte} />
+          <div className="portada-pos__maqueta">
+            <Maqueta paleta="lima" objetos={OBJETOS} alElegir={(id) => irA(OBJETOS[id].a)} />
+          </div>
+          <div className="portada-pos__abajo">
+            <Llega i={2}>
+              <p className="rotulo" style={{ marginBottom: 10 }}>{POS_HERO.eyebrow}</p>
+              <p className="guia">{POS_HERO.entrada}</p>
+            </Llega>
+            <Llega i={3} className="acciones">
+              <Boton to={contactoCon('sistema')} grande>Pedir una demostración</Boton>
+              <a className="a-boton" data-tono="secundario" data-talla="grande" href="#un-dia" onClick={(e) => (e.preventDefault(), irA('un-dia'))}>
                 Ver cómo funciona
-                <ArrowDown size={17} aria-hidden="true" />
+                <Icono i={ArrowDown02Icon} t={19} />
               </a>
-            </div>
-
-            <dl className="pos-portada__datos">
-              {POS_HERO.datos.map((d) => (
-                <div key={d.etiqueta}>
-                  <dt>
-                    <b>{d.valor}</b> {d.etiqueta}
-                  </dt>
-                  <dd>{d.nota}</dd>
-                </div>
-              ))}
-            </dl>
-          </Motion.div>
-        </div>
-
-        <p className="pos-portada__pista" aria-hidden="true">
-          pasa el cursor sobre la terminal
-        </p>
-      </header>
-
-      {/* Para quién: los giros, en cinta. Es decoración —los giros de verdad
-          están más abajo, en texto— así que va fuera del árbol accesible. */}
-      <div className="pos-cinta">
-        <Marquee items={POS_CINTA} speed={46} separator="+" />
-      </div>
-
-      {/* ============ UN DÍA ============ */}
-      <Seccion id="un-dia" className="pos-seccion pos-seccion--dia">
-        <div className="contenedor contenedor--amplio">
-          <ReglaAscii etiqueta="01 · un dia de operacion" />
-          <TituloSeccion
-            eyebrow="Así se usa"
-            titulo="Un día completo, sin soltar el sistema."
-            resalte="sin soltar el sistema"
-            entrada="Baja y míralo trabajar: de la primera mesa al cierre, con las pantallas que usa cada persona de tu equipo."
-          />
-          <DiaEnPantalla negocio="Tepalcate" />
-        </div>
-      </Seccion>
-
-      {/* ============ GIROS ============ */}
-      <Seccion tono="elevado" id="giros" className="pos-seccion">
-        <div className="contenedor contenedor--amplio">
-          <ReglaAscii etiqueta="02 · tipos de negocio" />
-          <TituloSeccion
-            eyebrow="Para tu giro"
-            titulo="Un sistema. La cara de tu negocio."
-            resalte="tu negocio"
-            entrada="La caja, el inventario y los clientes son los mismos en todos lados. Lo que cambia es cómo se vende, y eso es lo que se arma para cada giro."
-          />
-          <Giros />
-          <Reveal>
-            <p className="pos-seccion__nota">
-              ¿Tu giro no está aquí? <Link to={contactoCon('sistema')}>Cuéntanos cómo vendes</Link> y te decimos con qué piezas se
-              arma.
-            </p>
-          </Reveal>
-        </div>
-      </Seccion>
-
-      {/* ============ MÓDULOS ============ */}
-      <Seccion id="control" className="pos-seccion">
-        <div className="contenedor contenedor--amplio">
-          <ReglaAscii etiqueta="03 · control" />
-          <TituloSeccion
-            eyebrow="Lo que controla"
-            titulo="Que nada dependa de tu memoria."
-            resalte="tu memoria"
-            entrada="Cada módulo se enciende si tu negocio lo necesita. Empiezas con lo que te urge y sumas el resto sin rehacer nada."
-          />
-          <Modulos />
-        </div>
-      </Seccion>
-
-      {/* ============ CONEXIÓN ============ */}
-      <Seccion tono="elevado" id="conectado" className="pos-seccion">
-        <div className="contenedor contenedor--amplio">
-          <ReglaAscii etiqueta="04 · conectado" />
-          <TituloSeccion
-            eyebrow={POS_CONEXION.eyebrow}
-            titulo={POS_CONEXION.titulo}
-            resalte={POS_CONEXION.resalte}
-            entrada={POS_CONEXION.entrada}
-          />
-          <Escala desde={0.96}>
-            <Conexion />
-          </Escala>
-          <Reveal>
-            <p className="pos-seccion__nota">
-              {POS_CONEXION.nota} <Link to={RUTAS.paginasWeb}>Ver páginas web</Link>
-            </p>
-          </Reveal>
-        </div>
-      </Seccion>
-
-      {/* ============ A TU MARCA ============ */}
-      <Seccion id="a-tu-marca" className="pos-seccion">
-        <div className="contenedor contenedor--amplio">
-          <ReglaAscii etiqueta="05 · a tu marca" />
-          <TituloSeccion
-            eyebrow={POS_PERSONALIZA.eyebrow}
-            titulo={POS_PERSONALIZA.titulo}
-            resalte={POS_PERSONALIZA.resalte}
-            entrada={POS_PERSONALIZA.entrada}
-          />
-          <Personaliza />
-          <Cascada className="pos-capas" paso={0.07}>
-            {POS_PERSONALIZA.capas.map((capa, i) => (
-              <div key={capa.titulo} className="pos-capa">
-                <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{capa.titulo}</h3>
-                <p>{capa.cuerpo}</p>
-              </div>
-            ))}
-          </Cascada>
-        </div>
-      </Seccion>
-
-      {/* ============ APARATOS ============ */}
-      <Seccion tono="elevado" id="aparatos" className="pos-seccion">
-        <div className="contenedor contenedor--amplio">
-          <ReglaAscii etiqueta="06 · donde corre" />
-          <TituloSeccion
-            eyebrow={POS_APARATOS.eyebrow}
-            titulo={POS_APARATOS.titulo}
-            resalte={POS_APARATOS.resalte}
-            entrada={POS_APARATOS.entrada}
-          />
-          <div className="pos-aparatos">
-            <Cascada className="pos-aparatos__lista" paso={0.06}>
-              {POS_APARATOS.lista.map((a) => (
-                <div key={a.nombre} className="pos-aparato">
-                  <MonitorSmartphone size={20} aria-hidden="true" />
-                  <h3>{a.nombre}</h3>
-                  <p>{a.nota}</p>
-                </div>
-              ))}
-            </Cascada>
-            <div className="pos-hospedaje">
-              {POS_APARATOS.hospedaje.map((h, i) => (
-                <Escala key={h.titulo} delay={i * 0.08} desde={0.96}>
-                  <div className="pos-hospedaje__opcion">
-                    {i === 0 ? <Cloud size={22} aria-hidden="true" /> : <Server size={22} aria-hidden="true" />}
-                    <h3>{h.titulo}</h3>
-                    <p>{h.cuerpo}</p>
-                  </div>
-                </Escala>
-              ))}
-            </div>
+            </Llega>
           </div>
         </div>
       </Seccion>
 
-      {/* ============ CÓMO SE CONTRATA ============ */}
-      <Seccion id="como" className="pos-seccion">
-        <div className="contenedor contenedor--amplio">
-          <ReglaAscii etiqueta="07 · como se contrata" />
-          <Statement
-            lineas={['Primero lo ves.', 'Luego decides.']}
-            eyebrow="Cómo se contrata"
-            kicker="Cuatro pasos"
-            resalte="Luego decides"
-            className="proceso-statement"
-          >
-            <p className="proceso-statement__entrada">
-              Nadie compra un sistema por una descripción. Te lo enseñamos funcionando y, si te sirve, se arma para tu negocio.
-            </p>
-          </Statement>
-          <Secuencia as="ol" className="proceso-corto" paso={0.06}>
-            {POS_PROCESO.map((paso, i) => (
-              <li key={paso.titulo}>
-                <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{paso.titulo}</h3>
-                <p>{paso.cuerpo}</p>
-              </li>
-            ))}
-          </Secuencia>
+      <Seccion paleta="lima" intensidad={0.7} style={{ paddingBlock: 0 }}>
+        <dl className="lienzo datos-pos">
+          {POS_HERO.datos.map((d, i) => (
+            <Llega key={d.etiqueta} i={i}>
+              <dt><b className="a-cifra">{d.valor}</b> <span>{d.etiqueta}</span></dt>
+              <dd>{d.nota}</dd>
+            </Llega>
+          ))}
+        </dl>
+        <Cinta />
+      </Seccion>
+
+      <Seccion paleta="electrico" id="un-dia" style={{ paddingBottom: 0 }}>
+        <div className="lienzo">
+          <Cabeza reparto rotulo="Así se usa" titulo="Un día completo, sin soltar el sistema." resalte="sin soltar el sistema" entrada="Baja y míralo trabajar: de la primera mesa al cierre, con las pantallas que usa cada persona de tu equipo." />
         </div>
+        <Dia />
       </Seccion>
 
-      {/* ============ PRECIO ============ */}
-      <Seccion tono="elevado" id="precio" className="pos-seccion">
-        <Contenedor>
-          <TituloSeccion
-            eyebrow="Cuánto cuesta"
-            titulo="Con el precio por delante."
-            resalte="por delante"
-            entrada="Es un servicio mensual porque incluye que el sistema siga funcionando, actualizado y con soporte. La implementación inicial se cotiza aparte, una sola vez."
-          />
-          <div className="planes planes--2">
-            {[PLANES.pos, PLANES.ecosistema].map((plan, i) => (
-              <Escala key={plan.id} delay={i * 0.07} desde={0.96}>
-                <TarjetaPlan plan={plan} detallada servicio="sistema" />
-              </Escala>
-            ))}
-          </div>
-          <Reveal>
-            <p className="planes__pie">
-              Todos los precios son un punto de partida y se cierran antes de empezar. <Link to={RUTAS.precios}>Ver todos los precios</Link>
-            </p>
-          </Reveal>
-        </Contenedor>
-      </Seccion>
+      <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
+        <Resto />
+      </Suspense>
 
-      {/* ============ PREGUNTAS ============ */}
-      <Seccion id="preguntas" className="pos-seccion">
-        <Contenedor ancho="medio">
-          <TituloSeccion titulo="Lo que nos preguntan antes de contratar." resalte="antes de contratar" variante="simple" />
-          <Acordeon items={POS_PREGUNTAS} />
-        </Contenedor>
-      </Seccion>
-
-      {/* ============ CIERRE ============ */}
-      <Seccion tono="elevado" className="cierre pos-cierre">
-        <pre className="pos-cierre__arte" aria-hidden="true">
-          {POS_ROTULO.join('\n')}
-        </pre>
-        <div className="contenedor contenedor--amplio">
-          <Statement lineas={POS_CIERRE.lineas} eyebrow="Demostración" kicker="Sin compromiso" resalte={POS_CIERRE.resalte} className="cierre__statement">
-            <Reveal className="cierre__reparto" delay={0.42}>
-              <p className="cierre__cuerpo">{POS_CIERRE.cuerpo}</p>
-              <div className="cierre__acciones">
-                <BotonPrincipal to={contactoCon('sistema')} grande>
-                  Pedir una demostración
-                </BotonPrincipal>
-                <BotonSecundario to={RUTAS.precios} grande>
-                  Ver precios primero
-                </BotonSecundario>
-              </div>
-            </Reveal>
-          </Statement>
-        </div>
-      </Seccion>
+      <Cierre
+        paleta="brasa"
+        rotulo="Demostración"
+        kicker="Sin compromiso"
+        lineas={POS_CIERRE.lineas}
+        resalte={POS_CIERRE.resalte}
+        cuerpo={POS_CIERRE.cuerpo}
+        servicio="sistema"
+        etiqueta="Pedir una demostración"
+        segunda={<Boton to={RUTAS.precios} tono="secundario" grande>Ver precios primero</Boton>}
+        conNota={false}
+        fondo={<div className="cierre__marca cierre__marca--pos" aria-hidden="true"><MarcaPos forma="icon" alto={420} /></div>}
+      />
     </>
   );
 }

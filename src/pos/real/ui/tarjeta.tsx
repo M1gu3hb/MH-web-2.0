@@ -1,3 +1,4 @@
+import { recuadroDe, altoVentana, anchoVentana } from '~/rueda'
 import { ArrowExpand01Icon, ArrowShrink01Icon } from '@hugeicons/core-free-icons'
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 
@@ -27,7 +28,7 @@ export function Heroes({ children }: { children: ReactNode }) {
     apagados.current = []
     hueco.current?.removeAttribute('data-flota')
     hueco.current = null
-    document.documentElement.removeAttribute('data-heroe')
+    document.querySelectorAll('.mpos[data-heroe]').forEach((p) => p.removeAttribute('data-heroe'))
     setActivo(null)
   }, [])
 
@@ -36,15 +37,15 @@ export function Heroes({ children }: { children: ReactNode }) {
       if (hueco.current) return cerrar()
       if (!el) return
       // A dónde vuela: al centro de la ventana, tan grande como quepa sin pasar de 1.16.
-      const r = el.getBoundingClientRect()
-      const vw = window.innerWidth
-      const vh = window.innerHeight
+      const r = recuadroDe(el)
+      const vw = anchoVentana()
+      const vh = altoVentana()
       const s = Math.max(0.7, Math.min(1.16, (vw - 40) / r.width, (vh - 170) / r.height))
       el.style.setProperty('--hx', `${Math.round(vw / 2 - (r.left + r.width / 2))}px`)
       el.style.setProperty('--hy', `${Math.round((vh - 40) / 2 - (r.top + r.height / 2))}px`)
       el.style.setProperty('--hs', s.toFixed(3))
       el.setAttribute('data-flota', '')
-      document.documentElement.setAttribute('data-heroe', '')
+      el.closest('.mpos')?.setAttribute('data-heroe', '')
       apagados.current = [...document.querySelectorAll<HTMLElement>('.a-hueco, .a-suelta, .a-nav')].filter((x) => x !== el && !x.contains(el) && !el.contains(x) && !x.inert)
       apagados.current.forEach((x) => (x.inert = true))
       hueco.current = el
@@ -57,7 +58,7 @@ export function Heroes({ children }: { children: ReactNode }) {
     if (!activo) return
     const tecla = (e: KeyboardEvent) => e.key === 'Escape' && cerrar()
     // La tarjeta vuela respecto a su sitio: si la página se moviera, se iría con ella.
-    const quieto = (e: Event) => e.preventDefault()
+    const quieto = () => cerrar()
     window.addEventListener('keydown', tecla)
     window.addEventListener('wheel', quieto, { passive: false })
     window.addEventListener('touchmove', quieto, { passive: false })

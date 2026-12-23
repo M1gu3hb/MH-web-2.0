@@ -2,6 +2,8 @@
    LO COMÚN: medidas, títulos, secciones y cómo llega cada cosa.
    ============================================================ */
 :root {
+  /* El texto corrido fuera de un cristal: más oscuro que el de las etiquetas, porque atrás hay color. */
+  --texto: color-mix(in srgb, var(--a-tinta) 84%, transparent);
   --margen: clamp(18px, 4.4vw, 64px);
   --aire: clamp(96px, 13vw, 208px);
   --titulo-1: clamp(2.9rem, 1.1rem + 7.6vw, 7.6rem);
@@ -70,7 +72,7 @@
 .guia {
   font-size: var(--letra-guia);
   line-height: 1.5;
-  color: var(--a-tinta-suave);
+  color: var(--texto);
   max-width: 46ch;
 }
 .nota {
@@ -314,6 +316,12 @@ html[data-tema-cambia]::view-transition-new(root) {
 /* ── Preguntas ─────────────────────────────────────────────── */
 .preguntas {
   display: grid;
+  margin-inline: calc(clamp(16px, 2vw, 28px) * -1);
+}
+@media (max-width: 639px) {
+  .preguntas {
+    margin-inline: -16px;
+  }
 }
 .pregunta {
   position: relative;
@@ -496,4 +504,12 @@ html[data-tema-cambia]::view-transition-new(root) {
   .acciones .a-boton[data-talla='grande'] {
     width: 100%;
   }
+}
+main {
+  position: relative;
+  z-index: 1;
+}
+.pie {
+  position: relative;
+  z-index: 1;
 }

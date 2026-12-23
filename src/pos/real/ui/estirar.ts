@@ -1,3 +1,4 @@
+import { recuadroDe } from '~/rueda'
 import { useLayoutEffect, useRef, useState, type RefObject } from 'react'
 
 import { animacionActiva, useAnimacion } from '~/site/prefs'
@@ -72,10 +73,10 @@ const reales = (el: HTMLElement) => Array.from(el.children).filter((c): c is HTM
 
 /** Dónde está cada hijo ahora mismo (con sus animaciones en curso: así una interrupción parte de lo que se ve). */
 function tomar(el: HTMLElement): Toma {
-  const o = el.getBoundingClientRect()
+  const o = recuadroDe(el)
   const hijos = new Map<string, Foto>()
   for (const c of reales(el)) {
-    const r = c.getBoundingClientRect()
+    const r = recuadroDe(c)
     hijos.set(c.dataset.e!, { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height, op: Number.parseFloat(getComputedStyle(c).opacity) || 1, el: c })
   }
   return { alto: o.height, hijos }
@@ -129,7 +130,7 @@ export function useEstirar(ref: RefObject<HTMLElement | null>, clave: string, { 
     if (!toma || cambioBase || !animacionActiva('estirar')) return
 
     if (getComputedStyle(el).position === 'static') el.style.position = 'relative'
-    const o = el.getBoundingClientRect()
+    const o = recuadroDe(el)
     const retraso = retrasoAhora()
     const ahora = new Set<string>()
     for (const c of reales(el)) {
@@ -137,7 +138,7 @@ export function useEstirar(ref: RefObject<HTMLElement | null>, clave: string, { 
       ahora.add(id)
       const antes = toma.hijos.get(id)
       if (antes) {
-        const r = c.getBoundingClientRect()
+        const r = recuadroDe(c)
         const dx = antes.x - (r.left - o.left)
         const dy = antes.y - (r.top - o.top)
         if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) s.movs.set(c, c.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0px 0px' }], { duration: FIRME.ms, easing: FIRME.curva }))

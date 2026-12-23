@@ -14,7 +14,7 @@ function decidir() {
   let gana = null;
   for (const s of activas.values()) if (!gana || s.n > gana.n) gana = s;
   if (!gana) return;
-  const { paleta, intensidad = 1, estilo = 'fluida' } = gana;
+  const { paleta, intensidad = 0.74, estilo = 'fluida' } = gana;
   const p = prefs();
   if (p.fondoIntensidad !== intensidad || p.fondoEstilo !== estilo) setPrefs({ fondoIntensidad: intensidad, fondoEstilo: estilo });
   ponerPaleta(paleta);

@@ -1,3 +1,4 @@
+import { recuadroDe } from '~/rueda'
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 
 import { momento } from '~/momentos'
@@ -98,7 +99,7 @@ export function BarraAccion({ etiqueta, icono, acciones, nombre, aviso, detalle,
     // La barra se centra en la píldora y, si se saldría de la ventana, se desvía lo que haga falta sin soltarla.
     let dx = 0
     if (!completo) {
-      const natural = h.getBoundingClientRect().left + (wp - wb) / 2
+      const natural = recuadroDe(h).left + (wp - wb) / 2
       const vw = document.documentElement.clientWidth
       const lim = Math.max(0, (wb - wp) / 2)
       dx = limita(limita(natural, 8, vw - 8 - wb) - natural, -lim, lim)
