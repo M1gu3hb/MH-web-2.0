@@ -169,7 +169,7 @@ export default function CajaPropia({ nombre, venta, nota = 'Caja 1 · 13:41' }) 
                   ))}
                 </ul>
               ) : (
-                <p className="cp-vacia">Toca un producto para agregarlo a la cuenta.</p>
+                <p className="cp-vacia">Aún no hay nada en la cuenta</p>
               )}
               {pago === 'tarjeta' ? <EscenaTarjeta fase={fase} discoRef={disco} /> : <EscenaEfectivo fase={fase} discoRef={disco} recibido={recibido} cambio={recibido - total} contar={contar} />}
             </div>

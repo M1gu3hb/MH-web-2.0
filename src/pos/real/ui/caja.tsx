@@ -53,9 +53,9 @@ export function CajaCerrada({ donde }: { donde: 'cobrar' | 'corte' }) {
         <p className="a-etiqueta">
           {donde === 'cobrar' ? 'Cobrar' : 'Corte de caja'} · {TURNO.caja}
         </p>
-        <h1 tabIndex={-1} className="mt-1.5 rounded-control text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.02] font-light tracking-[-0.035em] text-balance outline-offset-4">
+        <h2 tabIndex={-1} className="mt-1.5 rounded-control text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.02] font-light tracking-[-0.035em] text-balance outline-offset-4">
           La caja está cerrada
-        </h1>
+        </h2>
         <p className="mt-3 max-w-[46ch] text-[0.9375rem] text-pretty text-suave">
           Para cobrar se abre el turno. Cuenta el efectivo con el que empiezas: ese es el <span className="font-medium text-tinta">fondo</span>, y contra él se compara el cajón al hacer el corte.
         </p>

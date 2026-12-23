@@ -38,7 +38,7 @@ export function montarFachada({ lienzo, alPerder, frente = false }: Opciones): F
   // Preguntarle a la tarjeta por cada programa detiene la pantalla hasta que contesta.
   dibujo.debug.checkShaderErrors = false
   const pmrem = new T.PMREMGenerator(dibujo)
-  const estudio = pmrem.fromScene(new RoomEnvironment(), 0.06)
+  const estudio = pmrem.fromScene(new RoomEnvironment(), 0.04)
   pmrem.dispose()
   const camara = frente ? new T.OrthographicCamera(-1, 1, 1, -1, 1, 120) : new T.PerspectiveCamera(17, 1, 1, 120)
   let taller: Taller | null = null

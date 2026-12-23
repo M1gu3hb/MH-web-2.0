@@ -633,7 +633,7 @@
   .a-orden-cab {
     padding-bottom: 0.875rem;
   }
-  .a-orden-cab h1 {
+  .a-orden-cab h2 {
     font-size: 2.25rem;
   }
   .a-comanda {
@@ -694,7 +694,7 @@
   .a-cobro-cab {
     padding-top: 0 !important;
   }
-  .a-cobro-cab h1 {
+  .a-cobro-cab h2 {
     font-size: 2.5rem;
   }
   .a-cobro-ajustes > * {

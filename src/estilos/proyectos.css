@@ -20,6 +20,11 @@
   border-radius: calc(clamp(24px, 2.5vw, 38px) - clamp(6px, 0.75vw, 11px));
   background: var(--a-cristal-hundido);
 }
+@media (max-width: 639px) {
+  .muestra[data-vivo] .muestra__hueco {
+    aspect-ratio: 4 / 5;
+  }
+}
 .muestra__hueco > img {
   position: absolute;
   inset: 0;

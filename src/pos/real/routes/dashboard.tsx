@@ -423,7 +423,7 @@ function Titular({ dia }: { dia: Dia }) {
   const igual = Math.abs(cambio) < 0.0005
   const contra = hoy ? 'ayer' : dia.referencia.texto
   return (
-    <h1 className="mt-1.5 max-w-[18ch] text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.04] font-light tracking-[-0.035em] text-balance">
+    <h2 className="mt-1.5 max-w-[18ch] text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.04] font-light tracking-[-0.035em] text-balance">
       <span key={dia.id} className="a-cambia">
         {hoy ? 'Vas ' : 'Ayer cerró '}
         {igual ? (
@@ -435,7 +435,7 @@ function Titular({ dia }: { dia: Dia }) {
           </>
         )}
       </span>
-    </h1>
+    </h2>
   )
 }
 

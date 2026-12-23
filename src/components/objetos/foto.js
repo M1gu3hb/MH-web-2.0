@@ -14,7 +14,7 @@ window.foto = async (id, noche, lado = 1000) => {
   dibujo.shadowMap.type = T.VSMShadowMap;
   const pmrem = new T.PMREMGenerator(dibujo);
   const { taller, camara } = armarObjeto(id, noche);
-  taller.escena.environment = pmrem.fromScene(new RoomEnvironment(), 0.05).texture;
+  taller.escena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   taller.escena.environmentIntensity = noche ? 0.2 : 0.75;
   dibujo.render(taller.escena, camara);
   const url = dibujo.domElement.toDataURL('image/png');

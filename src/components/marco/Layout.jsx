@@ -49,7 +49,8 @@ export function Layout() {
       <Pie />
       <Flotante />
       <AvisoContacto />
-      <ScrollRestoration />
+      {/* Al entrar desde fuera todas las páginas comparten la clave «default»: sin esto, una abre a la altura de la anterior. */}
+      <ScrollRestoration getKey={(l) => (l.key === 'default' ? l.pathname : l.key)} />
       <Analytics />
       <SpeedInsights />
     </>

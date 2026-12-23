@@ -103,8 +103,7 @@ export default function MorphiqPos() {
       <Seccion paleta="lima" className="portada-pos">
         <div className="lienzo portada-pos__lienzo">
           <Migas ruta={POS_MIGAS} />
-          <Llega className="portada-pos__marca"><MarcaPos forma="full" alto={48} /></Llega>
-          <p className="solo-lector">MorphiqPOS, por Astral Morphiq Systems</p>
+          <Llega className="portada-pos__marca"><MarcaPos forma="full" alto={48} /><p className="firma">por Astral Morphiq Systems</p></Llega>
           <Titulo nivel="h1" talla="t1" lineas={POS_HERO.lineas} resalte={POS_HERO.resalte} />
           <div className="portada-pos__maqueta">
             <Maqueta paleta="lima" objetos={OBJETOS} alElegir={(id) => irA(OBJETOS[id].a)} />
@@ -144,7 +143,7 @@ export default function MorphiqPos() {
         <Dia />
       </Seccion>
 
-      <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
+      <Suspense fallback={<div style={{ minHeight: '300vh' }} />}>
         <Resto />
       </Suspense>
 

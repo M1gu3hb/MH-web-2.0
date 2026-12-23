@@ -9,7 +9,7 @@ export function Cabezal({ rotulo, children, lado }) {
     <Suelta i={0} className="g-cabezal">
       <div>
         <p className="a-etiqueta">{rotulo}</p>
-        <h1>{children}</h1>
+        <h2>{children}</h2>
       </div>
       {lado}
     </Suelta>

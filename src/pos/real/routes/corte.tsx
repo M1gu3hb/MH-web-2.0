@@ -199,9 +199,9 @@ function Cerrado({ cierre, alReabrir }: { cierre: Cierre; alReabrir: () => void 
         <p className="a-etiqueta mt-7" role="status">
           Turno cerrado · {TURNO.caja} · {cierre.hasta}
         </p>
-        <h1 tabIndex={-1} className="sr-only">
+        <h2 tabIndex={-1} className="sr-only">
           Corte de caja terminado
-        </h1>
+        </h2>
         <Cifra valor={cierre.venta} decimales={2} prefijo="$" lectura={`Venta del turno ${mxn(cierre.venta)}`} className="mt-2 text-[clamp(3.5rem,11vw,7.5rem)]" />
         {/* Lo que dice el resumen, en regiones siempre montadas: la de estado y, si no llegó, la de alerta. */}
         <p className="sr-only" role="status">
@@ -539,9 +539,9 @@ function CorteDe({ turno }: { turno: Turno | null }) {
       <div data-sale={fase === 'sale' ? '' : undefined} className="a-corte-raiz grid grid-cols-1 items-start gap-4 pt-4 lg:grid-cols-12">
         <Suelta i={0} className="a-corte-bloque min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:pt-4">
           <p className="a-etiqueta">Corte de caja</p>
-          <h1 tabIndex={-1} className="mt-1.5 text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.02] font-light tracking-[-0.035em] rounded-control outline-offset-4">
+          <h2 tabIndex={-1} className="mt-1.5 text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.02] font-light tracking-[-0.035em] rounded-control outline-offset-4">
             {TURNO.caja}
-          </h1>
+          </h2>
           <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.9375rem] text-suave">
             <span>
               <span className="font-medium text-tinta">{turno.quien}</span> · abrió <span className="font-medium text-tinta tabular-nums">{turno.abrio}</span> con{' '}

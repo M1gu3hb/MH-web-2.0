@@ -17,14 +17,14 @@
   gap: 14px;
   padding: 20px 0 6px;
 }
-.g-cabezal h1 {
+.g-cabezal h2 {
   margin-top: 6px;
   font-size: clamp(2.1rem, 4.6cqw, 3.4rem);
   font-weight: 280;
   letter-spacing: -0.045em;
   line-height: 1.02;
 }
-.g-cabezal h1 b {
+.g-cabezal h2 b {
   font-weight: 480;
 }
 .g-enlinea {

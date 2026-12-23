@@ -952,7 +952,7 @@ export default function Orden() {
       <>
         <Suelta i={0} className="pt-4 pb-6 sm:pt-8 sm:pb-8">
           <p className="a-etiqueta">Tomar orden</p>
-          <h1 className="mt-1.5 text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.02] font-light tracking-[-0.035em]">Mesa {mesa.n}</h1>
+          <h2 className="mt-1.5 text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.02] font-light tracking-[-0.035em]">Mesa {mesa.n}</h2>
         </Suelta>
         <Tarjeta i={1} className="grid place-items-center px-6 py-16 text-center">
           <span aria-hidden className="grid size-14 place-items-center rounded-full bg-hundido text-suave">
@@ -979,7 +979,7 @@ export default function Orden() {
             <div>
               <p className="a-etiqueta">Tomar orden</p>
               <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-2">
-                <h1 className="text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.02] font-light tracking-[-0.035em]">Mesa {mesa.n}</h1>
+                <h2 className="text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.02] font-light tracking-[-0.035em]">Mesa {mesa.n}</h2>
                 <CambiarMesa talla="chico">Cambiar mesa</CambiarMesa>
               </div>
               {/* El contexto de la mesa en una sola línea de texto, no en fichas que parecen filtros. */}

@@ -15,6 +15,8 @@ const con = (ruta) => {
 };
 
 export const LOGOS_POS = readdirSync(path.resolve(import.meta.dirname, 'public/mpos/marca')).filter((f) => f.endsWith('.svg'));
+// Sin la lista, el logo saldría escrito con letras: mejor que no compile.
+if (!LOGOS_POS.length) throw new Error('Faltan los logos del punto de venta en public/mpos/marca');
 
 export function puntoDeVenta() {
   return {

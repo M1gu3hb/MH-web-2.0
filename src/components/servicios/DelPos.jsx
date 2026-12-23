@@ -1,5 +1,5 @@
 /** Las dos demostraciones que son el punto de venta: cobrar en un mostrador, y pedir del menú con QR hasta la cocina. */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { Add01Icon, KitchenUtensilsIcon } from '@hugeicons/core-free-icons';
 
 import { CARTA_INICIAL, opcionesDe } from '~/data/menu';
@@ -106,14 +106,14 @@ function Menu({ alPedir }) {
 
 export function Restaurante() {
   const [caja, vista] = useALaVista(0.4);
-  const listo = useRef(false);
+  const [lista, setLista] = useState(false);
   const { Pantalla } = PANTALLAS.cocina;
   /* La cocina abre con dos comandas, para que la que llega se vea. */
-  useMemo(() => {
+  useLayoutEffect(() => {
     reiniciarSesion();
     ponerRuta('cocina');
     sesion().cocina.slice(2).forEach((c) => (sacarComanda(c.id), servirComanda(c.id)));
-    listo.current = true;
+    setLista(true);
   }, []);
   useEffect(() => (vista ? arrancarCocinaSimulada() : undefined), [vista]);
   const pedir = (pedido) => {
@@ -124,7 +124,7 @@ export function Restaurante() {
     <div ref={caja} className="demo-qr">
       <div className="demo-qr__cocina">
         <Escenario medida={TABLETA} paleta="brasa" enMarcha={false} etiqueta="La pantalla de cocina" nav={<BarraPos aqui="cocina" />}>
-          <Pantalla />
+          {lista && <Pantalla />}
         </Escenario>
       </div>
       <div className="demo-qr__menu">

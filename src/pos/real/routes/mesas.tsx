@@ -1323,7 +1323,7 @@ export default function Mesas() {
           <p className="a-etiqueta tabular-nums">
             {AHORA.texto} · {libres === 1 ? '1 mesa libre' : `${libres} mesas libres`}
           </p>
-          <h1 className="mt-1.5 text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.02] font-light tracking-[-0.035em]">Mapa de mesas</h1>
+          <h2 className="mt-1.5 text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.02] font-light tracking-[-0.035em]">Mapa de mesas</h2>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {conLector && (

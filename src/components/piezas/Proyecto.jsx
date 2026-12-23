@@ -10,10 +10,13 @@ import '../../estilos/proyectos.css';
 
 /** La pantalla del proyecto. La imagen se ve primero y se queda si se pidió menos movimiento; la demostración llega encima. */
 export function Muestra({ proyecto, pronto = false, alt }) {
+  const texto = alt ?? `Maqueta del proyecto ${proyecto.nombre}`;
+  const vivo = proyecto.slug === 'morphiqpos';
   return (
-    <span className="muestra">
+    <span className="muestra" data-vivo={vivo || undefined}>
       <span className="muestra__hueco">
-        {proyecto.imagen && proyecto.slug !== 'morphiqpos' && <img src={proyecto.imagen} alt={alt ?? `Maqueta del proyecto ${proyecto.nombre}`} loading={pronto ? 'eager' : 'lazy'} width="760" height="480" />}
+        {vivo && <span className="solo-lector" role="img" aria-label={texto} />}
+        {proyecto.imagen && !vivo && <img src={proyecto.imagen} alt={texto} loading={pronto ? 'eager' : 'lazy'} width="760" height="480" />}
         <DemoProyecto slug={proyecto.slug} pronto={pronto} />
       </span>
     </span>

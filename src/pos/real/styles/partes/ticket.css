@@ -16,7 +16,7 @@
   padding-top: 32px;
   z-index: 2;
 }
-.tk-cabeza h1 {
+.tk-cabeza h2 {
   margin-top: 6px;
   font-size: clamp(2rem, 4.2vw, 3.6rem);
   font-weight: 300;

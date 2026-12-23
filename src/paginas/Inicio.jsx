@@ -84,7 +84,7 @@ function ElPos() {
       <div className="lienzo">
         <div className="pos-inicio__cabeza">
           <div>
-            <Llega className="pos-inicio__marca"><MarcaPos forma="full" alto={54} /></Llega>
+            <Llega className="pos-inicio__marca"><MarcaPos forma="full" alto={54} /><p className="firma">por Astral Morphiq Systems</p></Llega>
             <Titulo id="pos-inicio-titulo" lineas={POS_INICIO.lineas} resalte={POS_INICIO.resalte} />
           </div>
           <Llega i={1} className="pos-inicio__texto">

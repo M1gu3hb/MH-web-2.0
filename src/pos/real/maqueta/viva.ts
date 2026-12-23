@@ -104,7 +104,7 @@ export function montar({ lienzo, alPerder }: Opciones): Viva {
   let estudio: T.WebGLRenderTarget | null = null
   const prendeEstudio = () => {
     const pmrem = new T.PMREMGenerator(dibujo)
-    const luz = pmrem.fromScene(new RoomEnvironment(), 0.06)
+    const luz = pmrem.fromScene(new RoomEnvironment(), 0.04)
     pmrem.dispose()
     return luz
   }

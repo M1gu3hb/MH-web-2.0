@@ -5644,7 +5644,7 @@ html:has(.a-dialogo[open]) {
     padding-bottom: .875rem;
   }
 
-  .a-orden-cab h1 {
+  .a-orden-cab h2 {
     font-size: 2.25rem;
   }
 
@@ -5710,7 +5710,7 @@ html:has(.a-dialogo[open]) {
     padding-top: 0 !important;
   }
 
-  .a-cobro-cab h1 {
+  .a-cobro-cab h2 {
     font-size: 2.5rem;
   }
 
@@ -9755,7 +9755,7 @@ html:has(.a-dialogo[open]) {
   padding-top: 32px;
 }
 
-.tk-cabeza h1 {
+.tk-cabeza h2 {
   letter-spacing: -.04em;
   white-space: nowrap;
   margin-top: 6px;

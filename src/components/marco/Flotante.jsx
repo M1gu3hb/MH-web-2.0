@@ -1,4 +1,7 @@
-/** El atajo a WhatsApp: llega cuando ya se bajó de la portada y se quita donde estorba (el cierre, el pie, «arma tu POS»). */
+/**
+ * El atajo a WhatsApp: llega cuando ya se bajó de la portada y se quita donde estorba (el cierre, el pie, «arma tu POS»).
+ * En teléfono y tableta no tapa lo que se está leyendo: se guarda al bajar y vuelve al subir.
+ */
 import { useEffect, useState } from 'react';
 import { WhatsappIcon } from '@hugeicons/core-free-icons';
 import { AnimatePresence, motion as Motion } from 'motion/react';
@@ -11,14 +14,22 @@ export function Flotante() {
   const [aLaVista, setALaVista] = useState(false);
   useEffect(() => {
     let raf = 0;
+    let y = window.scrollY;
+    let sube = false;
     const medir = () => {
       raf = 0;
       const h = window.innerHeight;
+      const va = window.scrollY - y;
+      if (Math.abs(va) > 6) {
+        sube = va < 0;
+        y = window.scrollY;
+      }
+      const lee = window.innerWidth < 1100 && !sube;
       const estorba = [...document.querySelectorAll('[data-sin-flotante], .pie')].some((n) => {
         const r = n.getBoundingClientRect();
         return r.top < h * 0.96 && r.bottom > h * 0.55;
       });
-      setALaVista(window.scrollY > h * 0.75 && !estorba);
+      setALaVista(window.scrollY > h * 0.75 && !estorba && !lee);
     };
     const pedir = () => (raf ||= requestAnimationFrame(medir));
     pedir();

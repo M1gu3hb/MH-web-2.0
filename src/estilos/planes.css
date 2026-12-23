@@ -102,6 +102,22 @@
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   }
 }
+/* En tableta van de dos en dos; el que se queda solo ocupa el renglón entero. */
+@media (min-width: 640px) and (max-width: 999px) {
+  .plan__cuerpo {
+    grid-template-columns: 1fr 1fr;
+  }
+  .plan__grupo:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .plan__grupo:last-child:nth-child(odd) ul {
+    columns: 2;
+    column-gap: clamp(20px, 3vw, 34px);
+  }
+  .plan__grupo:last-child:nth-child(odd) li {
+    break-inside: avoid;
+  }
+}
 @media (min-width: 1000px) {
   .planes--dos {
     grid-template-columns: 7fr 5fr;

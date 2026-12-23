@@ -236,7 +236,7 @@ export default function Cocina() {
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-2 pt-4 pb-4 sm:gap-y-5 sm:pt-8 sm:pb-6">
         <Suelta i={0} className="min-w-0">
           <p className="a-etiqueta">Cocina</p>
-          <h1 className="sr-only">Comandas en curso</h1>
+          <h2 className="sr-only">Comandas en curso</h2>
           <div className="mt-1 flex items-end gap-3 sm:gap-4">
             <Cifra valor={enCurso.length} lectura={`${enCurso.length} comandas en curso`} ya className="-my-[0.07em] text-[3rem] sm:text-[clamp(4rem,8vw,6.5rem)]" />
             <p className="pb-[0.5em] text-[0.9375rem] leading-tight text-suave sm:pb-[0.7em] sm:text-[1.0625rem]">

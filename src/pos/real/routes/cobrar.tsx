@@ -427,9 +427,9 @@ function Exito({ recibo }: { recibo: Recibo }) {
           Mesa {recibo.mesa} cobrada · folio {recibo.folio}
           {recibo.cliente && <> · {recibo.cliente.nombre}</>}
         </p>
-        <h1 ref={titulo} tabIndex={-1} className="sr-only">
+        <h2 ref={titulo} tabIndex={-1} className="sr-only">
           Cobro completado
-        </h1>
+        </h2>
         <Cifra valor={recibo.total} decimales={2} prefijo="$" lectura={mxn(recibo.total)} className="mt-2 text-[clamp(3.5rem,11vw,7.5rem)]" />
       </Suelta>
       <Tarjeta i={1} hueco="mt-9" className="p-6 text-left sm:p-7">
@@ -505,7 +505,7 @@ export default function Cobrar() {
     <>
       <Suelta i={0} className="pt-4 pb-6 sm:pt-8 sm:pb-8">
         <p className="a-etiqueta">Cobrar</p>
-        <h1 className="mt-1.5 text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.02] font-light tracking-[-0.035em]">Mesa {mesa.n}</h1>
+        <h2 className="mt-1.5 text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.02] font-light tracking-[-0.035em]">Mesa {mesa.n}</h2>
       </Suelta>
       <Tarjeta i={1} className="grid place-items-center px-6 py-14 text-center">
         <span aria-hidden className="grid size-14 place-items-center rounded-full bg-hundido text-suave">
@@ -750,7 +750,7 @@ function Cuenta({ alTerminar }: { alTerminar: (r: Recibo) => void }) {
         <Suelta i={0} className="a-cobro-cab min-w-0 lg:col-span-7 lg:col-start-1 lg:pt-4">
           <p className="a-etiqueta">Cobrar</p>
           <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <h1 className="text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.02] font-light tracking-[-0.035em]">Mesa {mesa.n}</h1>
+            <h2 className="text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.02] font-light tracking-[-0.035em]">Mesa {mesa.n}</h2>
             <CambiarMesa talla="chico" disabled={empezada || ocupado}>
               Cambiar mesa
             </CambiarMesa>

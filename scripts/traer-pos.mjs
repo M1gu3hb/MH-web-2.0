@@ -76,6 +76,9 @@ const PARCHES = [
   ['ui/tarjeta.tsx', "document.documentElement.removeAttribute('data-heroe')", "document.querySelectorAll('.mpos[data-heroe]').forEach((p) => p.removeAttribute('data-heroe'))"],
   ['ui/tarjeta.tsx', "document.documentElement.setAttribute('data-heroe', '')", "el.closest('.mpos')?.setAttribute('data-heroe', '')"],
   ['ui/tarjeta.tsx', 'const quieto = (e: Event) => e.preventDefault()', 'const quieto = () => cerrar()'],
+  // three avisa en la consola cuando el desenfoque pide más muestras de las que da; éste es el máximo sin aviso.
+  ['maqueta/fachada-viva.ts', 'new RoomEnvironment(), 0.06', 'new RoomEnvironment(), 0.04'],
+  ['maqueta/viva.ts', 'new RoomEnvironment(), 0.06', 'new RoomEnvironment(), 0.04'],
   // Las imágenes viven en otra carpeta.
   ['tokens.ts', '/morphiqpos/assets/maqueta/blanco/', '/mpos/maqueta/'],
   ['tokens.ts', '/morphiqpos/assets/maqueta/', '/mpos/maqueta/'],
@@ -97,6 +100,12 @@ for (const [f, de, a] of PARCHES) {
   s = s.replaceAll(de, a);
   if (a.includes('mideEscena')) s = `import { mideEscena } from '~/ui/base'\n${s}`;
   await writeFile(ruta, s);
+}
+
+// El título principal es el de la página: dentro de una pantalla de ejemplo, el suyo es de segundo nivel.
+for (const f of ['ui/caja.tsx', 'routes/cobrar.tsx', 'routes/dashboard.tsx', 'routes/cocina.tsx', 'routes/orden.tsx', 'routes/corte.tsx', 'routes/mesas.tsx', 'styles/partes/cobro.css', 'styles/partes/ticket.css']) {
+  const ruta = path.join(real, f);
+  await writeFile(ruta, (await readFile(ruta, 'utf8')).replace(/<(\/?)h1\b/g, '<$1h2').replace(/^(\s*\.[\w-]+) h1 \{/gm, '$1 h2 {'));
 }
 
 // Una pantalla dentro de la página se mide y se desplaza a sí misma, nunca a la página (src/pos/web/rueda.ts).
