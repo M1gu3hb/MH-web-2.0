@@ -104,10 +104,31 @@ Licencias que se conservan: Geist (OFL), Hugeicons gratis (MIT), liquid-glass (M
 
 ## 6. Lo que se comprobó
 
-@@PRUEBAS@@
+Velocidad en teléfono, con Lighthouse 12, misma máquina, mediana de tres pasadas. Es una computadora sin tarjeta de video: sirve para comparar, no como cifra absoluta.
+
+| Página | Contenido principal a la vista (LCP), antes → ahora | Peso, antes → ahora |
+| --- | --- | --- |
+| Inicio | 7.6 s → 3.3 s | 957 KB → 442 KB |
+| `/morphiqpos` | 7.9 s → 5.1 s | 1,213 KB → 639 KB |
+| `/precios` | 3.5 s → 3.2 s | 435 KB → 301 KB |
+
+- **Texto.** Las 32 páginas se compararon renglón por renglón con las de antes. Faltan sólo los adornos (ASCII, números de sección, bitácora falsa) y lo que decían las pantallas viejas.
+- **Google.** Títulos, descripciones, direcciones canónicas, sitemap y `robots.txt` son idénticos. En los datos estructurados sólo cambió la dirección de las imágenes.
+- **Contacto.** Se probó el formulario por WhatsApp y por correo, con el servicio elegido desde la dirección y con campos vacíos.
+- **Arma tu POS.** De principio a fin con teclado y con el dedo (simulado): nombre largo, seis colores y uno libre, ocho estilos, efectivo y tarjeta. Los tickets suman.
+- **Cuatro anchos** (390, 820, 1440 y 1920), de día y de noche.
 
 ## 7. Textos que ya no coinciden con el punto de venta
 
 No se tocaron. Hay que decidir qué hacer con cada uno.
 
-@@TEXTOS@@
+| Dónde | Qué dice | Qué hay hoy |
+| --- | --- | --- |
+| `/proyectos/morphiqpos` | Hecho con Next.js, PostgreSQL, Supabase, Docker y Playwright | El que se enseña es React 19, Tailwind 4 y three.js |
+| `/morphiqpos`, «La orden se toma una vez» | «Platillos con foto» y «Venta por peso o porción» | La carta no lleva fotos y todo se vende por pieza |
+| `/morphiqpos`, «Cocina la ve al instante» | Estaciones de «cocina o bebidas» | Las estaciones son Brasa, Línea y Barra |
+| `/morphiqpos`, «El dueño lo ve desde su teléfono» | «Cuánto dejó», «Venta y utilidad» y «Alertas de inventario» | El día enseña venta, tickets, mesas y tiempos; no utilidad ni inventario |
+| `/morphiqpos`, módulos | Inventario, citas, compras, portal del cliente y varias sucursales | No tienen pantalla todavía: se dibujaron con las mismas piezas |
+| `/morphiqpos`, portada y giros | Cinco modelos de negocio | En el repo sólo está el de restaurante |
+| `/morphiqpos`, portada | Ocho estilos visuales | No existen con nombre: cada uno es una combinación de ajustes |
+| `/servicios` | «Cinco frentes» | La misma página enseña seis («Los seis frentes») |
