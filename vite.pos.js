@@ -25,7 +25,7 @@ export function puntoDeVenta() {
       if (id.startsWith('@/')) return con(path.join(VIDRIO, id.slice(2)));
       if (id.startsWith('.') && quien) {
         const dir = path.dirname(quien.split('?')[0]);
-        for (const [de, a] of [[REAL, WEB], [WEB, REAL]]) {
+        for (const de of [REAL, WEB]) {
           if (!dir.startsWith(de)) continue;
           const rel = path.relative(de, path.resolve(dir, id));
           return con(path.join(WEB, rel)) ?? con(path.join(REAL, rel));

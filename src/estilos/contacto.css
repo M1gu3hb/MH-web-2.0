@@ -1,0 +1,230 @@
+/* ============================================================
+   CONTACTO
+   ============================================================ */
+.directo a {
+  display: block;
+  color: inherit;
+}
+.directo .rotulo {
+  margin-bottom: 6px;
+}
+.directo strong {
+  display: block;
+  font-size: clamp(2.7rem, 1.8rem + 2.4vw, 4rem);
+  font-weight: 260;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.directo a span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-weight: 500;
+  border-bottom: 1px solid currentColor;
+}
+.directo .nota {
+  margin-top: 14px;
+}
+.contacto {
+  display: grid;
+  gap: clamp(40px, 5vw, 96px);
+}
+.ficha {
+  position: relative;
+  display: grid;
+  gap: 22px;
+  padding: clamp(20px, 3vw, 48px);
+  border-radius: clamp(32px, 3.2vw, 50px);
+  background: var(--a-cristal);
+  box-shadow: inset 0 1px 0 var(--a-brillo), var(--a-sombra-tarjeta);
+}
+/* El desenfoque va en una capa aparte: así las listas que se abren no quedan atrapadas adentro. */
+.ficha::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  -webkit-backdrop-filter: blur(var(--a-blur-tarjeta)) saturate(var(--a-sat-cristal));
+  backdrop-filter: blur(var(--a-blur-tarjeta)) saturate(var(--a-sat-cristal));
+}
+.ficha__ayuda {
+  max-width: 56ch;
+  color: var(--texto);
+}
+.ficha__dos {
+  display: grid;
+  gap: 22px;
+}
+.campo > label {
+  display: block;
+  margin: 0 0 8px 4px;
+  font-weight: 480;
+}
+.campo :is(input:not([type='hidden']), textarea),
+.elige > button {
+  width: 100%;
+  min-height: 58px;
+  padding: 15px 20px;
+  border: 0;
+  border-radius: 22px;
+  outline: 0;
+  color: var(--a-tinta);
+  background: var(--a-cristal-hundido);
+  box-shadow: inset 0 0 0 1.5px transparent;
+  font: inherit;
+  font-size: 1.0625rem;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.campo textarea {
+  display: block;
+  min-height: 150px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.campo ::placeholder {
+  color: var(--a-tinta-suave);
+  opacity: 1;
+}
+.campo :is(input, textarea):hover,
+.elige > button:hover {
+  background: var(--a-cristal-fuerte);
+}
+.campo :is(input, textarea):focus,
+.elige > button:focus-visible {
+  background: var(--a-cristal-fuerte);
+  box-shadow: inset 0 0 0 1.5px var(--a-tinta);
+}
+.campo[data-mal] :is(input, textarea) {
+  box-shadow: inset 0 0 0 1.5px var(--a-error-tinta, #b3261e);
+}
+.campo__error {
+  margin: 8px 4px 0;
+  font-size: 0.9375rem;
+  font-weight: 480;
+  color: var(--a-error-tinta, #a3211a);
+}
+[data-theme='dark'] .campo__error {
+  color: #ffb4a8;
+}
+.campo__pista {
+  margin: 8px 4px 0;
+  font-size: 0.9375rem;
+  color: var(--texto);
+}
+.elige {
+  position: relative;
+}
+.elige > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+}
+.elige [data-vacio] {
+  color: var(--a-tinta-suave);
+}
+.elige__flecha {
+  transition: transform var(--a-resorte-vivo-ms) var(--a-resorte-vivo);
+}
+.elige[data-abierta] {
+  z-index: 20;
+}
+.elige[data-abierta] .elige__flecha {
+  transform: rotate(180deg);
+}
+.elige__hoja {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  inset-inline: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--a-solido, #fff);
+  box-shadow: var(--a-sombra-flotante), inset 0 0 0 1px var(--a-filo);
+}
+[data-theme='dark'] .elige__hoja {
+  background: #33261f;
+}
+.elige__hoja ul {
+  max-height: 364px;
+  padding: 6px;
+  overflow-y: auto;
+}
+.elige__hoja li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 15px;
+  border-radius: 18px;
+  cursor: pointer;
+}
+.elige__hoja li[data-va] {
+  background: var(--a-cristal-hundido);
+}
+.elige__hoja li[aria-selected='true'] {
+  font-weight: 520;
+}
+.ficha__acuse {
+  padding: 16px 20px;
+  border-radius: 22px;
+  background: var(--a-cristal-fuerte);
+}
+.contacto__lado {
+  display: grid;
+  gap: clamp(40px, 4.6vw, 72px);
+  align-content: start;
+}
+.vias ul {
+  margin-top: 14px;
+}
+.vias li a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  color: inherit;
+  border-bottom: 1px solid var(--a-raya);
+  font-size: 1.0625rem;
+  transition: padding var(--a-resorte-vivo-ms) var(--a-resorte-vivo);
+}
+.vias li a:hover {
+  padding-left: 8px;
+}
+.vias .nota,
+.despues .nota {
+  margin-top: 16px;
+}
+.despues ol {
+  counter-reset: paso;
+  margin-top: 16px;
+}
+.despues li {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  align-items: center;
+  padding-block: 11px;
+  counter-increment: paso;
+}
+.despues li::before {
+  content: counter(paso);
+  font-size: 2.5rem;
+  font-weight: 230;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+}
+@media (min-width: 560px) {
+  .ficha__dos {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1000px) {
+  .contacto {
+    grid-template-columns: minmax(0, 8fr) minmax(300px, 4fr);
+  }
+}

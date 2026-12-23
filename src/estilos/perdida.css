@@ -1,0 +1,87 @@
+/* ============================================================
+   404
+   ============================================================ */
+/* La cifra llega como las del punto de venta: cada número rueda hasta su lugar. */
+.perdida {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  font-size: clamp(9rem, 25vw, 27rem);
+  font-weight: 200;
+  letter-spacing: -0.08em;
+  line-height: 0.92;
+}
+.perdida span {
+  animation: perdida-rueda calc(var(--a-resorte-suave-ms) * 1.3) var(--a-resorte-suave) backwards;
+}
+.perdida span:nth-child(2) {
+  animation-delay: 90ms;
+}
+.perdida span:nth-child(3) {
+  animation-delay: 180ms;
+}
+@keyframes perdida-rueda {
+  from {
+    transform: translateY(100%);
+    filter: blur(14px);
+  }
+}
+.salidas {
+  display: grid;
+  gap: 44px clamp(20px, 3vw, 52px);
+}
+.salidas > li > a {
+  display: block;
+  color: inherit;
+}
+.salidas .objeto {
+  width: 170px;
+  margin-left: -10px;
+  transform-origin: 50% 95%;
+  transition: transform var(--a-resorte-vivo-ms) var(--a-resorte-vivo);
+}
+.salidas a:hover .objeto {
+  transform: scale(1.12) translateY(-3%);
+}
+.salidas h2 {
+  margin-top: 12px;
+  font-size: clamp(1.7rem, 1.3rem + 1.3vw, 2.5rem);
+  font-weight: 285;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+.salidas p {
+  margin-top: 8px;
+  color: var(--texto);
+}
+.salidas .salidas__promesa {
+  color: var(--a-tinta);
+  font-weight: 460;
+}
+.salidas ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 0.9375rem;
+}
+.salidas ul li:not(:last-child)::after {
+  content: '·';
+  margin-inline: 0.55em;
+}
+.salidas__ver {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  font-weight: 500;
+}
+@media (min-width: 640px) {
+  .salidas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1000px) {
+  .salidas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

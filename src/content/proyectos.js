@@ -785,7 +785,7 @@ export const PROYECTOS = [
     resultado: 'Un punto de venta que se adapta al negocio, no al revés',
     etiquetas: ['Punto de venta', 'Multi-negocio', 'Corre en local', 'Next.js'],
     acento: '#3ddc97',
-    imagen: '/casos/morphiqpos.webp',
+    imagen: '/casos/morphiqpos-v2.webp',
     estado: 'en-desarrollo',
     destacado: false,
 

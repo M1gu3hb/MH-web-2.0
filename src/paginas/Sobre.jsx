@@ -1,27 +1,16 @@
 /**
- * /sobre-morphiq
- *
- * Presenta a Morphiq como lo que es para el cliente: un equipo que diseña y
- * construye, con precio cerrado y un asesor que lo acompaña de principio a
- * fin. Sin cifras de plantilla ni promesas que no se puedan sostener.
+ * /sobre-morphiq: con quién se trabaja y cómo. La historia, las seis reglas y el camino de un proyecto, con el número del paso
+ * en grande rodando mientras se baja.
  */
+import { useEffect, useRef, useState } from 'react';
+import { Location01Icon, Mail01Icon } from '@hugeicons/core-free-icons';
 
-import { Mail, MapPin } from 'lucide-react';
-import {
-  BotonPrincipal,
-  BotonSecundario,
-  CabeceraPagina,
-  CierreCTA,
-  Contenedor,
-  Seccion,
-  TituloSeccion,
-} from '../components/ui';
-import { Reveal } from '../components/reactbits';
-import { Cascada, Cortina, Secuencia } from '../components/motion';
-import { Seo, nodoMigas, nodoPagina } from '../lib/seo';
-import { RUTAS } from '../config/rutas';
+import { Boton, Cabeza, Cierre, Icono, Llega, MarcaMorphiq, RUTAS, Seccion } from '../components/piezas';
+import { Cambios, Portadilla } from '../components/piezas/pagina';
 import { CONTACT } from '../content';
 import { gmailUrl } from '../lib/correo';
+import { Seo, nodoMigas, nodoPagina } from '../lib/seo';
+import '../estilos/sobre.css';
 
 const MIGAS = [
   { nombre: 'Inicio', path: RUTAS.inicio },
@@ -75,146 +64,91 @@ const PROCESO = [
   { titulo: 'Publicación', cuerpo: 'Sale en línea, te capacitamos si lleva panel y te acompañamos los primeros días.' },
 ];
 
-export default function Sobre() {
-  const grafo = [
-    nodoPagina({ path: RUTAS.sobre, title: TITLE, description: DESC }),
-    nodoMigas(MIGAS),
-  ];
+/** El camino: el paso que cruza la pantalla manda y la cifra rueda hasta su número. */
+function Camino({ pasos }) {
+  const lista = useRef(null);
+  const [va, setVa] = useState(1);
+  useEffect(() => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setVa(Number(e.target.dataset.n))), { rootMargin: '-46% 0px -46% 0px' });
+    [...lista.current.children].forEach((n) => io.observe(n));
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div className="camino">
+      <div className="camino__cifra" aria-hidden="true"><span style={{ '--va': va - 1 }}>{pasos.map((p, i) => <b key={p.titulo}>{i + 1}</b>)}</span></div>
+      <ol ref={lista}>
+        {pasos.map((p, i) => (
+          <li key={p.titulo} data-n={i + 1} data-va={va === i + 1 || undefined}>
+            <span className="camino__n" aria-hidden="true">{i + 1}</span>
+            <h3>{p.titulo}</h3>
+            <p>{p.cuerpo}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
 
+export default function Sobre() {
+  const grafo = [nodoPagina({ path: RUTAS.sobre, title: TITLE, description: DESC }), nodoMigas(MIGAS)];
   return (
     <>
       <Seo title={TITLE} description={DESC} path={RUTAS.sobre} grafo={grafo} />
 
-      <CabeceraPagina
+      <Portadilla
+        paleta="electrico"
+        forma="lado"
         migas={MIGAS}
-        eyebrow="Sobre Morphiq"
-        titulo="Somos un equipo. Construimos todo esto."
+        rotulo="Sobre Morphiq"
+        titulo={['Somos un equipo.', 'Construimos todo esto.']}
         resalte="Construimos todo esto."
         entrada="Morphiq es un estudio de diseño y desarrollo: un equipo que diseña, programa, publica y te acompaña de principio a fin."
-        aparte={
-          <div className="tarjeta-firma">
-            <span className="firma3d" translate="no" aria-label="Morphiq">MORPHIQ</span>
+        acciones={
+          <>
+            <Boton to={RUTAS.contacto} grande>Hablemos</Boton>
+            <Boton to={RUTAS.proyectos} tono="secundario" grande>Ver lo que hemos construido</Boton>
+          </>
+        }
+        pieza={
+          <div className="firma">
+            <MarcaMorphiq forma="stack" nombre="Morphiq" />
             <p>Astral Morphiq Systems</p>
             <small>Diseño · Desarrollo · Sistemas</small>
           </div>
         }
-        acciones={
-          <>
-            <BotonPrincipal to={RUTAS.contacto} grande>
-              Hablemos
-            </BotonPrincipal>
-            <BotonSecundario to={RUTAS.proyectos} grande>
-              Ver lo que hemos construido
-            </BotonSecundario>
-          </>
-        }
       />
 
-      {/* ---- La historia ---- */}
-      <Seccion>
-        <Contenedor ancho="medio">
-          <div className="bio">
-            {/* CORTINA en el párrafo de entrada: es la frase que abre la
-                historia y conviene que se descubra, no que se deslice. */}
-            <Cortina>
-              <p className="bio__parrafo bio__parrafo--destacado">
-                Empezamos haciendo páginas para negocios locales y acabamos construyendo los sistemas con los que
-                operan por dentro. Hoy hay varios negocios cobrando, cotizando y organizando su día en cosas que
-                construimos nosotros.
-              </p>
-            </Cortina>
-            <Reveal>
-              <p className="bio__parrafo">
-                Nos pasa seguido que alguien llega pidiendo «una página» y a los diez minutos de plática resulta
-                que lo que le duele es otra cosa: que se le caen los pedidos, que no sabe qué tiene en bodega, que
-                cotiza tres veces lo mismo. Por eso Morphiq no vende solo páginas. Vende que tu negocio funcione
-                mejor por dentro, y la página es la parte que se ve.
-              </p>
-            </Reveal>
-            <Reveal>
-              <p className="bio__parrafo">
-                Trabajamos desde la Ciudad de México. Si tu negocio está en la ciudad y hace falta, vamos a verte:
-                entender una operación en persona ahorra semanas de malentendidos. Y si estás fuera, el proceso
-                funciona igual por videollamada.
-              </p>
-            </Reveal>
-            <Reveal>
-              <p className="bio__parrafo">
-                Lo que hacemos está publicado: los proyectos de este sitio que están en línea llevan su enlace
-                directo. Es la forma más honesta que se nos ocurre de que no tengas que creernos nada.
-              </p>
-            </Reveal>
-
-            <Reveal>
-              <div className="bio__enlaces">
-                <a href={gmailUrl(CONTACT.email)} target="_blank" rel="noreferrer">
-                  <Mail size={17} aria-hidden="true" />
-                  {CONTACT.email}
-                </a>
-                <span>
-                  <MapPin size={17} aria-hidden="true" />
-                  {CONTACT.location}
-                </span>
-              </div>
-            </Reveal>
+      <Seccion paleta="cielo">
+        <div className="lienzo historia">
+          <Llega as="p" className="historia__abre">Empezamos haciendo páginas para negocios locales y acabamos construyendo los sistemas con los que operan por dentro. Hoy hay varios negocios cobrando, cotizando y organizando su día en cosas que construimos nosotros.</Llega>
+          <div className="historia__sigue">
+            <Llega as="p" i={0}>Nos pasa seguido que alguien llega pidiendo «una página» y a los diez minutos de plática resulta que lo que le duele es otra cosa: que se le caen los pedidos, que no sabe qué tiene en bodega, que cotiza tres veces lo mismo. Por eso Morphiq no vende solo páginas. Vende que tu negocio funcione mejor por dentro, y la página es la parte que se ve.</Llega>
+            <Llega as="p" i={1}>Trabajamos desde la Ciudad de México. Si tu negocio está en la ciudad y hace falta, vamos a verte: entender una operación en persona ahorra semanas de malentendidos. Y si estás fuera, el proceso funciona igual por videollamada.</Llega>
+            <Llega as="p" i={2}>Lo que hacemos está publicado: los proyectos de este sitio que están en línea llevan su enlace directo. Es la forma más honesta que se nos ocurre de que no tengas que creernos nada.</Llega>
           </div>
-        </Contenedor>
+          <Llega className="historia__datos">
+            <a className="enlace" href={gmailUrl(CONTACT.email)} target="_blank" rel="noreferrer"><Icono i={Mail01Icon} t={19} /> {CONTACT.email}</a>
+            <span><Icono i={Location01Icon} t={19} /> {CONTACT.location}</span>
+          </Llega>
+        </div>
       </Seccion>
 
-      {/* ---- Cómo trabajamos ---- */}
-      <Seccion tono="elevado">
-        <Contenedor>
-          <TituloSeccion
-            eyebrow="Cómo trabajamos"
-            titulo="Seis cosas que no negociamos."
-            entrada="No son valores de folleto. Son las reglas por las que puedes reclamarnos si no las cumplimos."
-          />
-          <Cascada className="principios" paso={0.05}>
-            {PRINCIPIOS.map((p) => (
-              <article key={p.titulo} className="principio">
-                <h3>{p.titulo}</h3>
-                <p>{p.cuerpo}</p>
-              </article>
-            ))}
-          </Cascada>
-        </Contenedor>
+      <Seccion paleta="uva">
+        <div className="lienzo">
+          <Cabeza reparto rotulo="Cómo trabajamos" titulo="Seis cosas que no negociamos." entrada="No son valores de folleto. Son las reglas por las que puedes reclamarnos si no las cumplimos." />
+          <Cambios items={PRINCIPIOS} />
+        </div>
       </Seccion>
 
-      {/* ---- El proceso ---- */}
-      <Seccion>
-        <Contenedor>
-          <TituloSeccion
-            eyebrow="El proceso"
-            titulo="Qué pasa desde que nos escribes hasta que sale en línea."
-            entrada="Lo importante: no desapareces del proceso. Vas viendo y vas opinando."
-          />
-          {/* SECUENCIA. Siete pasos que se encienden uno a uno al bajar:
-              es un proceso, y verlo construirse es más honesto que verlo
-              aparecer entero de golpe. */}
-          <Secuencia as="ol" className="proceso-largo" paso={0.04}>
-            {PROCESO.map((paso, i) => (
-              <li key={paso.titulo}>
-                <span className="proceso-largo__numero" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div>
-                  <h3>{paso.titulo}</h3>
-                  <p>{paso.cuerpo}</p>
-                </div>
-              </li>
-            ))}
-          </Secuencia>
-          <Reveal>
-            <p className="proceso-largo__nota">
-              Sobre los cambios, para que no haya sorpresas: los ajustes dentro del alcance acordado van
-              incluidos. Los que amplían el alcance se cotizan aparte, y lo hablamos antes de hacerlos, nunca en
-              la factura final. No prometemos revisiones infinitas porque nadie que las promete las cumple.
-            </p>
-          </Reveal>
-        </Contenedor>
+      <Seccion paleta="lima" className="seccion--camino">
+        <div className="lienzo">
+          <Cabeza reparto rotulo="El proceso" titulo="Qué pasa desde que nos escribes hasta que sale en línea." entrada="Lo importante: no desapareces del proceso. Vas viendo y vas opinando." />
+          <Camino pasos={PROCESO} />
+          <Llega as="p" className="nota nota--pie">Sobre los cambios, para que no haya sorpresas: los ajustes dentro del alcance acordado van incluidos. Los que amplían el alcance se cotizan aparte, y lo hablamos antes de hacerlos, nunca en la factura final. No prometemos revisiones infinitas porque nadie que las promete las cumple.</Llega>
+        </div>
       </Seccion>
 
-      <CierreCTA
+      <Cierre
         titulo="¿Nos conocemos?"
         cuerpo="Cuéntanos qué hace tu negocio. Aunque todavía no sepas qué necesitas, con una plática corta salimos de dudas todos."
         servicio="otro"

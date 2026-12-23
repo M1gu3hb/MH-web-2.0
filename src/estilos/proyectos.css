@@ -147,3 +147,112 @@
   }
 }
 
+
+/* ── El índice: ninguna fila repite el reparto de la anterior ── */
+@media (min-width: 860px) {
+  .proyectos--indice {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .proyectos--indice > :nth-child(5n + 1) {
+    grid-column: span 12;
+  }
+  .proyectos--indice > :nth-child(5n + 2) {
+    grid-column: span 7;
+  }
+  .proyectos--indice > :nth-child(5n + 3) {
+    grid-column: span 5;
+    margin-top: 16%;
+  }
+  .proyectos--indice > :nth-child(5n + 4) {
+    grid-column: span 5;
+  }
+  .proyectos--indice > :nth-child(5n + 5) {
+    grid-column: span 7;
+    margin-top: 9%;
+  }
+}
+@media (min-width: 1100px) {
+  .proyectos--indice > :nth-child(5n + 1) > a {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: clamp(20px, 2.6vw, 48px);
+    align-items: end;
+  }
+  .proyectos--indice > :nth-child(5n + 1) .proyecto__nombre {
+    display: block;
+  }
+  .proyectos--indice > :nth-child(5n + 1) .proyecto__ver {
+    display: flex;
+    margin-top: 16px;
+  }
+}
+.nombres {
+  display: flex;
+  gap: clamp(30px, 3.6vw, 64px);
+  padding: 6px var(--margen) 18px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+.nombres::-webkit-scrollbar {
+  display: none;
+}
+.nombres:focus-visible {
+  outline-offset: -3px;
+}
+.nombres span {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--texto);
+}
+.nombres strong {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.6rem);
+  font-weight: 270;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+.filtros {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: clamp(36px, 5vw, 80px);
+  padding: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: 99px;
+  background: var(--a-cristal-hundido);
+}
+.filtros button {
+  position: relative;
+  flex: none;
+  min-height: 48px;
+  padding-inline: 20px;
+  font-weight: 450;
+}
+.filtros button > span:last-child {
+  position: relative;
+}
+.filtros [aria-pressed='true'] {
+  color: var(--a-papel);
+}
+.filtros__puesto {
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  background: var(--a-tinta);
+}
+.fuera-de-vista {
+  display: grid;
+  gap: 28px;
+  justify-items: start;
+  margin-top: clamp(80px, 10vw, 170px);
+}
+.fuera-de-vista p {
+  max-width: 34ch;
+  font-size: clamp(1.4rem, 1.05rem + 1.7vw, 2.5rem);
+  font-weight: 290;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}

@@ -1,30 +1,26 @@
 /**
- * /proyectos/[slug] — el caso completo.
- *
- * Estructura fija: contexto, problema, objetivo, solución, qué se construyó
- * y con qué. El resultado se cuenta en cualitativo porque es lo único que se
- * puede sostener: aquí no hay ni un porcentaje inventado.
+ * Un caso: su nombre, su pantalla usándose a todo lo ancho y la historia completa. El color de la página sale del color del
+ * proyecto; la pantalla es del cliente y no se toca.
  */
+import { useParams } from 'react-router-dom';
+import { LinkSquare02Icon, Tick02Icon } from '@hugeicons/core-free-icons';
 
-import { Link, useParams } from 'react-router-dom';
-import { ArrowUpRight, Check, ExternalLink } from 'lucide-react';
-import {
-  BotonPrincipal,
-  BotonSecundario,
-  Contenedor,
-  Migas,
-  PortadaProyecto,
-  Seccion,
-  TarjetaProyecto,
-  CierreCTA,
-  TituloSeccion,
-} from '../components/ui';
-import { GlareHover, Reveal, ScrambleText } from '../components/reactbits';
-import { DemoProyecto } from '../components/proyectos';
-import { Seo, nodoCaso, nodoMigas, nodoPagina } from '../lib/seo';
+import { Boton, Cabeza, Cierre, Icono, Llega, Migas, RUTAS, Seccion, Titulo } from '../components/piezas';
+import { Muestra, Proyecto } from '../components/piezas/Proyecto';
 import { PROYECTOS, proyectoPorSlug, rutaProyecto } from '../content/proyectos';
-import { RUTAS } from '../config/rutas';
+import { paletaDeColor } from '../lib/color';
+import { Seo, nodoCaso, nodoMigas, nodoPagina } from '../lib/seo';
 import NoEncontrada from './NoEncontrada';
+import '../estilos/caso.css';
+
+function Parte({ titulo, children, className = '' }) {
+  return (
+    <section className={`parte ${className}`}>
+      <Llega as="h2">{titulo}</Llega>
+      <Llega i={1} className="parte__dice">{children}</Llega>
+    </section>
+  );
+}
 
 export default function ProyectoDetalle() {
   const { slug } = useParams();
@@ -57,217 +53,79 @@ export default function ProyectoDetalle() {
     nodoCaso({ proyecto, path: ruta }),
   ];
 
+  const paleta = paletaDeColor(proyecto.acento);
   return (
     <>
-      <Seo
-        title={title}
-        description={description}
-        path={ruta}
-        /* Sin `image`: la tarjeta social del sitio mide 1200×630 y la maqueta
-           del caso 760×753. Declarar unas medidas y entregar otras es lo que
-           hace que el enlace salga recortado al compartirlo. La maqueta sí va
-           en el JSON-LD, que no impone formato. */
-        grafo={grafo}
-      />
+      <Seo title={title} description={description} path={ruta} grafo={grafo} />
 
-      {/* ---- Cabecera del caso ---- */}
-      <header className="caso-cabecera" style={{ '--acento': proyecto.acento }}>
-        <Contenedor>
+      <Seccion paleta={paleta} className="caso">
+        <div className="lienzo">
           <Migas ruta={migas} />
-          <div className="caso-cabecera__reparto">
+          <div className="caso__cabeza">
             <div>
-              {/* Lo que todavía se está construyendo lo dice aquí, dentro de
-                  su ficha, y en ningún otro sitio: en el índice la tarjeta es
-                  igual a las demás. */}
-              {enDesarrollo && (
-                <p className="caso-estado">
-                  <span className="caso-estado__punto" aria-hidden="true" />
-                  En desarrollo
-                </p>
-              )}
-              <p className="caso-cabecera__industria">{proyecto.industria}</p>
-              <h1 className="caso-cabecera__titulo">{proyecto.nombre}</h1>
-              <p className="caso-cabecera__tipo">{proyecto.tipo}</p>
-              <p className="caso-cabecera__resumen">{proyecto.resumen}</p>
-
-              {/* El índice va en el `style` y no en una clase por posición:
-                  el número de etiquetas cambia de caso a caso y el CSS lo
-                  lee de `--i` para escalonar la llegada. Es la lista que la
-                  persona escanea para decidir si este caso se parece a lo
-                  suyo, así que se entrega en orden de lectura. */}
-              <ul className="caso-cabecera__etiquetas">
-                {proyecto.etiquetas.map((e, i) => (
-                  <li key={e} style={{ '--i': i }}>
-                    {e}
-                  </li>
-                ))}
-              </ul>
-
-              {enlaces.length === 1 && (
-                <a className="tactile-button tactile-button--glow" href={enlaces[0].url} target="_blank" rel="noreferrer">
-                  <ExternalLink size={16} aria-hidden="true" />
-                  {enlaces[0].etiqueta}
-                </a>
-              )}
-
-              {enlaces.length > 1 && (
-                <ul className="caso-cabecera__enlaces" aria-label="Verlos en línea">
-                  {enlaces.map((e) => (
+              <Llega as="p" className="rotulo">{proyecto.industria}{enDesarrollo && <> · <strong>En desarrollo</strong></>}</Llega>
+              <Titulo nivel="h1" talla="t1" lineas={proyecto.nombre} />
+            </div>
+            <Llega i={2} className="caso__que">
+              <p className="caso__tipo">{proyecto.tipo}</p>
+              <p className="guia">{proyecto.resumen}</p>
+              <ul className="proyecto__etiquetas">{proyecto.etiquetas.map((e) => <li key={e}>{e}</li>)}</ul>
+              {enlaces.length > 0 && (
+                <ul className="acciones" aria-label={enlaces.length > 1 ? 'Verlos en línea' : undefined}>
+                  {enlaces.map((e, i) => (
                     <li key={e.url}>
-                      <a className="tactile-button tactile-button--paper" href={e.url} target="_blank" rel="noreferrer">
-                        <ExternalLink size={16} aria-hidden="true" />
-                        {e.etiqueta}
-                      </a>
+                      <Boton href={e.url} target="_blank" rel="noreferrer" tono={i ? 'secundario' : 'primario'} grande flecha={false} icono={LinkSquare02Icon}>{e.etiqueta}</Boton>
                     </li>
                   ))}
                 </ul>
               )}
-            </div>
-
-            {/* Los productos propios no tienen una pantalla que valga como
-                retrato —una ventana de terminal no cuenta nada—, así que en vez
-                de fingir una captura llevan portada tipográfica. */}
-            {/* La misma lámina de luz que ya lleva esta maqueta cuando es
-                tarjeta en el índice (`ui/index.jsx`). Hoy tiene gesto en
-                pequeño y lo pierde al ampliarse, que es al revés de lo que
-                uno espera. Va con `as="figure"` para no meter un div de más
-                entre la rejilla del reparto y su hijo. */}
-            {/* Y encima, la demostración: el proyecto usándose, con un rótulo
-                que dice qué pasa en cada momento. El marco pasa a 16:10, que
-                es la proporción de todas las escenas. */}
-            <GlareHover as="figure" className="caso-cabecera__imagen caso-demo">
-              {proyecto.imagen ? (
-                <img
-                  src={proyecto.imagen}
-                  alt={`Interfaz del proyecto ${proyecto.nombre}`}
-                  width="760"
-                  height="480"
-                  fetchpriority="high"
-                />
-              ) : (
-                <PortadaProyecto proyecto={proyecto} />
-              )}
-              <DemoProyecto slug={proyecto.slug} pronto />
-            </GlareHover>
+            </Llega>
           </div>
-        </Contenedor>
-      </header>
-
-      {/* ---- Resultado, en una línea ---- */}
-      <Seccion tono="acento" className="caso-resultado">
-        <Contenedor ancho="estrecho">
-          <Reveal>
-            {/* Solo la etiqueta, nunca la frase: la frase es la conclusión
-                del caso, ya la trae el `Reveal` y ya está tratada como el
-                momento de la página; apilarle un segundo gesto encima sería
-                animar lo que ya se mueve. La etiqueta está quieta, es corta
-                y es la firma del sitio: hace de golpe de atención para que
-                la frase se lea con peso. El H1 no se toca — es texto de
-                primera pantalla en once páginas. */}
-            <p className="caso-resultado__etiqueta">
-              <ScrambleText text="El resultado" trigger="view" />
-            </p>
-            <p className="caso-resultado__frase">{proyecto.resultado}</p>
-          </Reveal>
-        </Contenedor>
+          <figure className="caso__pantalla"><Muestra proyecto={proyecto} pronto alt={`Interfaz del proyecto ${proyecto.nombre}`} /></figure>
+        </div>
       </Seccion>
 
-      {/* ---- La narrativa ---- */}
-      <Seccion>
-        <Contenedor ancho="estrecho">
-          <div className="caso-cuerpo">
-            <Reveal>
-              <section className="caso-bloque">
-                <h2>El contexto</h2>
-                <p>{proyecto.contexto}</p>
-              </section>
-            </Reveal>
-
-            <Reveal>
-              <section className="caso-bloque">
-                <h2>El problema</h2>
-                <ul className="caso-lista caso-lista--problema">
-                  {proyecto.problema.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-              </section>
-            </Reveal>
-
-            <Reveal>
-              <section className="caso-bloque">
-                <h2>El objetivo</h2>
-                <p>{proyecto.objetivo}</p>
-              </section>
-            </Reveal>
-
-            <Reveal>
-              <section className="caso-bloque">
-                <h2>La solución</h2>
-                <ul className="caso-lista caso-lista--solucion">
-                  {proyecto.solucion.map((s) => (
-                    <li key={s}>
-                      <Check size={15} aria-hidden="true" />
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            </Reveal>
-
-            <Reveal>
-              <section className="caso-bloque">
-                <h2>Qué se construyó</h2>
-                <ul className="caso-piezas">
-                  {proyecto.construido.map((c) => (
-                    <li key={c}>{c}</li>
-                  ))}
-                </ul>
-              </section>
-            </Reveal>
-
-            {proyecto.tecnologias?.length > 0 && (
-              <Reveal>
-                <section className="caso-bloque">
-                  <h2>Con qué está hecho</h2>
-                  <ul className="caso-tecnologias">
-                    {proyecto.tecnologias.map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
-                  </ul>
-                </section>
-              </Reveal>
-            )}
-          </div>
-        </Contenedor>
+      <Seccion paleta={paleta} intensidad={0.9}>
+        <div className="lienzo caso__resultado">
+          <Llega as="p" className="rotulo">El resultado</Llega>
+          <Llega as="p" i={1} className="caso__frase">{proyecto.resultado}</Llega>
+        </div>
       </Seccion>
 
-      {/* ---- Relacionados ---- */}
+      <Seccion paleta="cielo">
+        <div className="lienzo">
+          <Parte titulo="El contexto"><p className="guia">{proyecto.contexto}</p></Parte>
+          <Parte titulo="El problema" className="parte--problema">
+            <ul>{proyecto.problema.map((p) => <li key={p}>{p}</li>)}</ul>
+          </Parte>
+          <Parte titulo="El objetivo"><p className="guia">{proyecto.objetivo}</p></Parte>
+          <Parte titulo="La solución" className="parte--solucion">
+            <ul>{proyecto.solucion.map((s) => <li key={s}><Icono i={Tick02Icon} t={20} trazo={1.6} /><span>{s}</span></li>)}</ul>
+          </Parte>
+          <Parte titulo="Qué se construyó" className="parte--piezas">
+            <ul>{proyecto.construido.map((c) => <li key={c}>{c}</li>)}</ul>
+          </Parte>
+          {proyecto.tecnologias?.length > 0 && (
+            <Parte titulo="Con qué está hecho" className="parte--tecnologias">
+              <ul>{proyecto.tecnologias.map((t) => <li key={t}>{t}</li>)}</ul>
+            </Parte>
+          )}
+        </div>
+      </Seccion>
+
       {relacionados.length > 0 && (
-        <Seccion tono="elevado">
-          <Contenedor>
-            <TituloSeccion titulo="Proyectos parecidos" />
-            <div className="rejilla-proyectos">
-              {relacionados.map((p, i) => (
-                <Reveal key={p.slug} delay={i * 0.07}>
-                  <TarjetaProyecto proyecto={p} ruta={rutaProyecto(p.slug)} />
-                </Reveal>
-              ))}
+        <Seccion paleta="uva">
+          <div className="lienzo">
+            <Cabeza titulo="Proyectos parecidos" />
+            <div className="proyectos proyectos--salto">
+              {relacionados.map((p, i) => <Proyecto key={p.slug} proyecto={p} i={i} />)}
             </div>
-            <Reveal>
-              <div className="seccion__pie">
-                <BotonSecundario to={RUTAS.proyectos}>Ver todos los proyectos</BotonSecundario>
-              </div>
-            </Reveal>
-          </Contenedor>
+            <Llega className="acciones acciones--pie"><Boton to={RUTAS.proyectos} tono="secundario" grande>Ver todos los proyectos</Boton></Llega>
+          </div>
         </Seccion>
       )}
 
-      <CierreCTA
-        titulo={`¿Quieres algo como ${proyecto.nombre}?`}
-        cuerpo="Cuéntanos qué tiene tu negocio de parecido y de distinto. Con eso te decimos qué costaría."
-        servicio="otro"
-      />
+      <Cierre titulo={`¿Quieres algo como ${proyecto.nombre}?`} cuerpo="Cuéntanos qué tiene tu negocio de parecido y de distinto. Con eso te decimos qué costaría." servicio="otro" />
     </>
   );
 }

@@ -3,7 +3,7 @@
  * la página; en el teléfono cada momento trae su teléfono. La mano usa el sistema hasta que alguien la releva.
  * A las 22:15 ya es de noche, y el sistema también.
  */
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 
 import { POS_DIA } from '../../content/morphiqpos';
 import { useMediaQuery } from '../../hooks/useMediaQuery';

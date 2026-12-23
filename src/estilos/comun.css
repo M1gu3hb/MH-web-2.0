@@ -339,6 +339,10 @@ html[data-tema-cambia]::view-transition-new(root) {
   margin-top: clamp(36px, 4.6vw, 72px);
 }
 
+.nota--pie {
+  margin-top: clamp(24px, 2.6vw, 40px);
+}
+
 /* ── Preguntas ─────────────────────────────────────────────── */
 .preguntas {
   display: grid;
@@ -491,7 +495,13 @@ html[data-tema-cambia]::view-transition-new(root) {
 }
 .cierre .t1 {
   position: relative;
+  z-index: 1;
   max-width: 13ch;
+}
+@media (min-width: 900px) {
+  .cierre .t1 {
+    max-width: min(13ch, calc(100% - clamp(230px, 34vw, 560px) + 3vw));
+  }
 }
 .cierre__abajo {
   position: relative;

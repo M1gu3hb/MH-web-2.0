@@ -9,7 +9,7 @@
  *    <html> o <body> es del escenario. Se genera aquí y se guarda en el repo: la página no necesita Tailwind para compilar.
  */
 import { readFile, writeFile, mkdtemp } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -106,6 +106,28 @@ arbol.walkRules((r) => {
   while (q && q.name !== 'container') q = q.parent;
   if (!q) r.remove();
 });
+/* ── 4. Fuera lo que nadie pinta ─────────────────────────── */
+// Una regla se queda si todas sus clases aparecen en el código que usa la página (o empiezan como una que se arma al vuelo).
+const codigo = (
+  await Promise.all(
+    ['src/pos', 'src/components', 'src/paginas'].flatMap((d) => readdirSync(path.join(raiz, d), { recursive: true }).filter((f) => /\.(tsx?|jsx?)$/.test(f)).map((f) => readFile(path.join(raiz, d, f), 'utf8')))
+  )
+).join('\n');
+const palabras = new Set(codigo.match(/[\w-]+/g));
+const armadas = [...codigo.matchAll(/([\w-]*-)\$\{/g)].map((m) => m[1]).filter((x) => x.length > 3);
+const viva = (c) => palabras.has(c) || armadas.some((a) => c.startsWith(a));
+arbol.walkRules((r) => {
+  if (r.parent?.type === 'atrule' && /keyframes/.test(r.parent.name)) return;
+  const quedan = r.selectors.filter((s) => (s.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, '').match(/\.[as]-[\w-]+/g) ?? []).every((c) => viva(c.slice(1))));
+  if (!quedan.length) r.remove();
+  else if (quedan.length < r.selectors.length) r.selectors = quedan;
+});
+const enUso = arbol.toString();
+arbol.walkAtRules('keyframes', (k) => {
+  if ((enUso.match(new RegExp(`\\b${k.params}\\b`, 'g')) ?? []).length < 2) k.remove();
+});
+for (let i = 0; i < 3; i++) arbol.walkAtRules((q) => q.nodes && !q.nodes.length && q.remove());
+
 await writeFile(path.join(pos, 'pos.css'), `/* Generado por scripts/pos-css.mjs. No se edita a mano. */\n${arbol.toString()}`);
 const texto = piezas.toString();
 const usados = [...cuadros].filter(([k]) => new RegExp(`\\b${k}\\b`).test(texto)).map(([, v]) => v);

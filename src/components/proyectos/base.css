@@ -51,7 +51,7 @@
   position: relative;
   width: min(100cqw, 160cqh);
   aspect-ratio: 16 / 10;
-  font-size: clamp(8px, calc(min(100cqw, 160cqh) * 0.03), 26px);
+  font-size: clamp(8px, calc(min(100cqw, 160cqh) * 0.03), 56px);
   line-height: 1.2;
 }
 

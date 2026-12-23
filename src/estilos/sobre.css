@@ -1,0 +1,135 @@
+/* ============================================================
+   SOBRE MORPHIQ
+   ============================================================ */
+.firma {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+}
+.firma img {
+  width: min(100%, 560px);
+  height: auto;
+  margin-bottom: 30px;
+  filter: drop-shadow(0 40px 38px rgb(var(--a-sombra) / 0.3));
+}
+.firma p {
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+}
+.firma small {
+  font-size: 0.9375rem;
+  color: var(--texto);
+}
+.historia__abre {
+  max-width: 26ch;
+  font-size: clamp(1.75rem, 1rem + 3.2vw, 4.2rem);
+  font-weight: 265;
+  letter-spacing: -0.052em;
+  line-height: 1.02;
+  text-wrap: pretty;
+}
+.historia__sigue {
+  display: grid;
+  gap: 22px clamp(28px, 3.4vw, 60px);
+  margin-top: clamp(40px, 5.4vw, 92px);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.historia__datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 34px;
+  margin-top: 40px;
+}
+.historia__datos > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+@media (min-width: 900px) {
+  .historia__sigue {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ── El camino: la cifra se queda y rueda hasta el paso que se lee ── */
+.seccion--camino {
+  overflow: visible;
+}
+.camino {
+  margin-top: clamp(32px, 4.4vw, 72px);
+}
+.camino li {
+  padding-block: clamp(24px, 3.4vw, 60px);
+  border-top: 1px solid var(--a-raya);
+}
+.camino h3 {
+  font-size: clamp(1.8rem, 1.2rem + 2.2vw, 3.5rem);
+  font-weight: 280;
+  letter-spacing: -0.052em;
+  line-height: 1;
+}
+.camino p {
+  margin-top: 14px;
+  max-width: 46ch;
+  font-size: 1.0625rem;
+  color: var(--texto);
+}
+.camino__cifra {
+  display: none;
+}
+@media (max-width: 899px) {
+  .camino li {
+    display: grid;
+    grid-template-columns: 4.6rem minmax(0, 1fr);
+  }
+  .camino__n {
+    grid-row: 1 / 3;
+    font-size: 5rem;
+    font-weight: 230;
+    letter-spacing: -0.06em;
+    line-height: 0.8;
+  }
+}
+@media (min-width: 900px) {
+  .camino {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(24px, 4vw, 80px);
+    align-items: start;
+  }
+  .camino__n {
+    display: none;
+  }
+  .camino__cifra {
+    position: sticky;
+    top: max(110px, calc(50svh - 15vw));
+    display: block;
+    height: 0.92em;
+    overflow: hidden;
+    font-size: clamp(16rem, 30vw, 34rem);
+    font-weight: 200;
+    letter-spacing: -0.07em;
+    line-height: 0.92;
+    -webkit-mask-image: linear-gradient(transparent, #000 9% 91%, transparent);
+    mask-image: linear-gradient(transparent, #000 9% 91%, transparent);
+  }
+  .camino__cifra span {
+    display: block;
+    transform: translateY(calc(var(--va) * -0.92em));
+    transition: transform var(--a-resorte-suave-ms) var(--a-resorte-suave);
+  }
+  .camino__cifra b {
+    display: block;
+    height: 0.92em;
+    font-weight: inherit;
+  }
+  .camino li {
+    min-height: 34svh;
+    transition: opacity 0.3s;
+  }
+  .camino li:not([data-va]) {
+    opacity: 0.72;
+  }
+}

@@ -130,6 +130,10 @@ for (const f of SE_MIDEN) {
   await writeFile(ruta, s);
 }
 
+// Lo que ninguna pantalla de la página pide (o que ya tiene su versión en `web/`).
+const SOBRAN = ['data/guias.ts', 'data/negocio.ts', 'data/reportes.ts', 'fondo/reaccion.ts', 'imagenes/impresora-58.webp', 'imagenes/impresora-80.webp', 'site/guias.ts', 'site/negocio-vivo.ts', 'site/pdf.ts', 'site/routes.ts', 'ui/barra-iconos.tsx', 'ui/base.tsx', 'ui/bloque.tsx', 'ui/calendario.tsx', 'ui/canto.ts', 'ui/carrusel.tsx', 'ui/desliza.ts', 'ui/dial.tsx', 'ui/fachada.tsx', 'ui/figura-matriz.tsx', 'ui/hoja.tsx', 'ui/impresora-3d.tsx', 'ui/linea-tiempo.tsx', 'ui/metrica.tsx', 'ui/perilla.tsx', 'ui/pila.tsx', 'ui/progreso.tsx', 'ui/recibo.tsx', 'ui/rotulos.ts', 'ui/servicio.tsx', 'ui/sugerencias.tsx', 'ui/vidrio-listo.ts'];
+await Promise.all(SOBRAN.map((f) => rm(path.join(real, f), { force: true })));
+
 // Las imágenes que las pantallas piden y la marca, con nombre nuevo (se guardan un año en el navegador).
 const publico = path.join(raiz, 'public/mpos');
 await rm(publico, { recursive: true, force: true });

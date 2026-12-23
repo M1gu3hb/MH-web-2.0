@@ -4,7 +4,8 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 
 export default [
-  { ignores: ['dist'] },
+  /* src/pos/real y src/pos/vidrio son copia del punto de venta: se revisan allá. */
+  { ignores: ['dist', 'src/pos/real', 'src/pos/vidrio'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
@@ -25,4 +26,5 @@ export default [
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     },
   },
+  { files: ['scripts/**', '*.config.js', 'vite.pos.js'], languageOptions: { globals: { ...globals.node, ...globals.browser } } },
 ];

@@ -1,36 +1,21 @@
 /**
- * /precios — con revelación progresiva.
- *
- * El error clásico de una página de precios es enseñar noventa palomitas de
- * golpe. Aquí primero eliges qué buscas (web o sistema), y solo entonces
- * aparecen las opciones de esa familia con su detalle. Todo el contenido
- * sigue en el DOM: lo que cambia es qué se muestra, no qué existe, para que
- * Google lo lea completo y quien use Ctrl+F lo encuentre.
+ * /precios. Primero los números; luego se elige qué se busca y se ven sólo esos planes. El ancla de la dirección
+ * (/precios#crm) abre su familia y lleva a su plan: esas direcciones están en los datos estructurados.
  */
-
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { InformationCircleIcon } from '@hugeicons/core-free-icons';
 import { motion as Motion } from 'motion/react';
-import { Info } from 'lucide-react';
-import {
-  Acordeon,
-  BotonPrincipal,
-  BotonSecundario,
-  CabeceraPagina,
-  CierreCTA,
-  Contenedor,
-  Precio,
-  Seccion,
-  TarjetaPlan,
-  TituloSeccion,
-} from '../components/ui';
-import { Reveal } from '../components/reactbits';
-import { Escala } from '../components/motion';
-import { useReducedMotion } from '../hooks/useReducedMotion';
-import { Seo, nodoMigas, nodoOferta, nodoPagina, nodoPreguntas } from '../lib/seo';
+
+import { Boton, Cabeza, Cierre, Icono, Llega, Precio, Preguntas, RUTAS, Seccion } from '../components/piezas';
+import { Portadilla } from '../components/piezas/pagina';
+import { Plan } from '../components/piezas/Plan';
 import { AVISO_IVA, PLANES, PLANES_SISTEMAS, PLANES_WEB, rutaDelPlan } from '../config/pricing';
-import { DOMINIO, RUTAS } from '../config/rutas';
+import { DOMINIO } from '../config/rutas';
 import { PREGUNTAS_PRECIOS } from '../content';
+import { VIVO } from '../lib/resortes';
+import { Seo, nodoMigas, nodoOferta, nodoPagina, nodoPreguntas } from '../lib/seo';
+import '../estilos/precios.css';
 
 const MIGAS = [
   { nombre: 'Inicio', path: RUTAS.inicio },
@@ -56,44 +41,7 @@ const FAMILIAS = [
   },
 ];
 
-
-/* ------------------------------------------------------------
-   La marca de la elección, otra vez viajando
-   ------------------------------------------------------------
-   Tercera y última vez que aparece este gesto en el sitio —barra, filtros
-   de /proyectos y aquí—, y es a propósito: que la marca de selección viaje
-   de una opción a otra es del sitio, no un truco de una página.
-
-   `layoutId` propio: solo tiene que hacer el viaje entre las dos opciones
-   de este selector. Compartirlo con la barra, que está montada al mismo
-   tiempo, haría que Motion moviera una sola pastilla entre las dos zonas.
-
-   Lo que este añadido NO arregla, y conviene tenerlo escrito: el efecto de
-   elegir familia ocurre 800 px más abajo, fuera de la vista. Eso es
-   maquetación, no movimiento. Con la pastilla, al menos el clic tiene
-   consecuencia visible donde está el dedo.
-
-   El `is-activa` que ya pinta el botón se queda; esto se suma debajo. */
-function IndicadorFamilia() {
-  const reducido = useReducedMotion();
-
-  /* Con reduced motion, la misma pastilla sin `layoutId`: aparece de golpe
-     en su sitio. Se degrada el viaje, nunca el dato de qué elegiste —que
-     además lo lleva `aria-pressed`. */
-  if (reducido) return <span className="selector-familia__pastilla" aria-hidden="true" />;
-
-  return (
-    <Motion.span
-      className="selector-familia__pastilla"
-      aria-hidden="true"
-      layoutId="familia-activa"
-      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-    />
-  );
-}
-
-/* Qué familia contiene el plan que pide el ancla. Sin ancla, o con una que no
-   corresponde a ningún plan, se abre la de páginas web como siempre. */
+/* Qué familia trae el plan que pide el ancla; sin ancla, la de páginas web. */
 function familiaDelAncla() {
   try {
     const id = decodeURIComponent(window.location.hash.replace('#', ''));
@@ -105,31 +53,22 @@ function familiaDelAncla() {
   }
 }
 
+const SIEMPRE = [
+  ['Precio cerrado antes de empezar.', 'Si nos equivocamos al calcular, es problema nuestro.'],
+  ['Un asesor desde el primer día.', 'No hay cadena de correos ni pases de un área a otra.'],
+  ['Ves avances durante el proceso.', 'No desaparecemos tres semanas.'],
+  ['Lo que se construye es tuyo.', 'Dominio y proyecto quedan a tu nombre.'],
+  ['Sin contrato de permanencia.', 'Los servicios mensuales se cancelan cuando quieras.'],
+];
+
 export default function Precios() {
-  /* ------------------------------------------------------------
-     EL ANCLA DE LA URL MANDA SOBRE LA FAMILIA QUE SE ABRE
-     ------------------------------------------------------------
-     El OfferCatalog de esta página declara siete ofertas, cada una con su
-     URL: /precios#crm, /precios#punto-de-venta, etc. Esas direcciones no
-     llevaban a ninguna parte: solo se montan las tarjetas de la familia
-     activa, así que las siete aterrizaban al principio de la página. Ahora
-     el ancla elige la familia, la tarjeta existe y el navegador puede ir a
-     ella. Prometer una dirección en los datos estructurados y no entregarla
-     es peor que no prometerla.
-     ------------------------------------------------------------ */
   const [familia, setFamilia] = useState(familiaDelAncla);
   const activa = FAMILIAS.find((f) => f.id === familia);
 
-  /* El navegador intenta ir al ancla al cargar, cuando la tarjeta todavía no
-     existe: React aún no ha montado nada. Así que se repite el salto una vez
-     montada. `block: 'center'` y no `'start'` porque la barra de arriba es
-     fija y con `'start'` el titular de la tarjeta queda debajo de ella. */
+  /* El navegador busca el ancla antes de que exista la tarjeta: el salto se repite ya montada. */
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.replace('#', ''));
-    if (!id) return;
-    const destino = document.getElementById(id);
-    if (!destino) return;
-    destino.scrollIntoView({ block: 'center', behavior: 'auto' });
+    if (id) document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'auto' });
   }, []);
 
   const grafo = [
@@ -156,155 +95,92 @@ export default function Precios() {
     <>
       <Seo title={TITLE} description={DESC} path={RUTAS.precios} grafo={grafo} />
 
-      <CabeceraPagina
+      <Portadilla
+        paleta="lima"
         migas={MIGAS}
-        eyebrow="Precios"
+        rotulo="Precios"
         titulo="Cuánto cuesta, sin que tengas que preguntar."
         resalte="sin que tengas que preguntar"
         entrada="Todos los precios son de partida y el final se cierra antes de empezar. Nunca a mitad del proyecto."
-        aparte={
-          <ul className="anclas-cabecera">
+        antes={
+          <ul className="tarifa">
             {[PLANES.webEsencial, PLANES.webProfesional, PLANES.crm, PLANES.mantenimiento].map((plan) => (
               <li key={plan.id}>
-                <span className="anclas-cabecera__nombre">{plan.nombre}</span>
-                <Precio plan={plan} tamano="compacto" />
+                <span>{plan.nombre}</span>
+                <Precio plan={plan} />
               </li>
             ))}
           </ul>
         }
         acciones={
           <>
-            <BotonPrincipal to={RUTAS.contacto} grande>
-              Pedir cotización
-            </BotonPrincipal>
-            <BotonSecundario to={RUTAS.servicios} grande>
-              Ver servicios
-            </BotonSecundario>
+            <Boton to={RUTAS.contacto} grande>Pedir cotización</Boton>
+            <Boton to={RUTAS.servicios} tono="secundario" grande>Ver servicios</Boton>
           </>
         }
       />
 
-      {/* ---- Paso 1: qué buscas ---- */}
-      <Seccion tono="elevado">
-        <Contenedor>
-          <TituloSeccion
-            titulo="¿Qué estás buscando?"
-            entrada="Elige por dónde va tu necesidad y te enseñamos solo lo que aplica."
-            centrado
-          />
-          <div className="selector-familia" role="group" aria-label="Elige qué tipo de solución buscas">
+      <Seccion paleta="cielo">
+        <div className="lienzo">
+          <Cabeza reparto titulo="¿Qué estás buscando?" entrada="Elige por dónde va tu necesidad y te enseñamos solo lo que aplica." />
+          <div className="familia-elige" role="group" aria-label="Elige qué tipo de solución buscas">
             {FAMILIAS.map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                className={`selector-familia__opcion ${familia === f.id ? 'is-activa' : ''}`}
-                aria-pressed={familia === f.id}
-                onClick={() => setFamilia(f.id)}
-              >
-                <strong>{f.etiqueta}</strong>
-                <span>{f.ayuda}</span>
-                {familia === f.id && <IndicadorFamilia />}
+              <button key={f.id} type="button" aria-pressed={familia === f.id} onClick={() => setFamilia(f.id)}>
+                {familia === f.id && <Motion.span layoutId="familia-precio" className="familia-elige__puesta" transition={VIVO} aria-hidden="true" />}
+                <span><strong>{f.etiqueta}</strong> <small>{f.ayuda}</small></span>
               </button>
             ))}
           </div>
-        </Contenedor>
-      </Seccion>
 
-      {/* ---- Paso 2: los planes de esa familia ---- */}
-      <Seccion>
-        <div className="contenedor contenedor--amplio">
-          <div className={`planes planes--${activa.planes.length}`}>
-            {activa.planes.map((plan, i) => (
-              <Escala key={plan.id} id={plan.id} delay={i * 0.07} desde={0.96}>
-                <TarjetaPlan plan={plan} detallada />
-              </Escala>
-            ))}
+          <div className="planes planes--familia" key={familia}>
+            {activa.planes.map((plan, i) => <Plan key={plan.id} id={plan.id} plan={plan} i={i} detallada forma={i === 2 ? 'larga' : 'alta'} />)}
           </div>
 
-          <Reveal>
-            <aside className="nota-precio">
-              <Info size={18} aria-hidden="true" />
-              <p>
-                <strong>Lo que «desde» significa aquí:</strong> es el precio real del alcance más sencillo de ese
-                plan, no un gancho. Si tu proyecto cabe ahí, ese es tu precio. Cada tarjeta te dice además qué
-                encarece el proyecto, para que lo sepas antes de escribirnos y no en la llamada.
-                <br />
-                <br />
-                {AVISO_IVA}
+          <Llega as="aside" className="lo-que-es-desde">
+            <Icono i={InformationCircleIcon} t={40} trazo={1} />
+            <div>
+              <p className="guia">
+                <strong>Lo que «desde» significa aquí:</strong> es el precio real del alcance más sencillo de ese plan, no un gancho. Si tu proyecto cabe ahí, ese es tu precio. Cada tarjeta te dice además qué encarece el proyecto, para que lo sepas antes de escribirnos y no en la llamada.
               </p>
-            </aside>
-          </Reveal>
+              <p className="nota">{AVISO_IVA}</p>
+            </div>
+          </Llega>
         </div>
       </Seccion>
 
-      {/* ---- Los que no caben en la elección ---- */}
-      <Seccion tono="elevado">
-        <Contenedor>
-          <TituloSeccion
-            titulo="Y tres que se cotizan aparte"
-            entrada="Porque dependen tanto del caso que publicar un número sería inventarlo."
-          />
-          <div className="planes planes--3">
-            <Reveal>
-              <TarjetaPlan plan={PLANES.ecosistema} detallada />
-            </Reveal>
-            <Reveal delay={0.07}>
-              <TarjetaPlan plan={PLANES.restaurantes} detallada />
-            </Reveal>
-            <Reveal delay={0.14}>
-              <TarjetaPlan plan={PLANES.facturacion} detallada />
-            </Reveal>
+      <Seccion paleta="uva">
+        <div className="lienzo">
+          <Cabeza reparto titulo="Y tres que se cotizan aparte" entrada="Porque dependen tanto del caso que publicar un número sería inventarlo." />
+          <div className="planes planes--hoja">
+            {[PLANES.ecosistema, PLANES.restaurantes, PLANES.facturacion].map((plan, i) => <Plan key={plan.id} id={plan.id} plan={plan} i={i} detallada />)}
           </div>
-          <Reveal>
-            <p className="planes__pie">
-              ¿Tienes un restaurante? Hay una página entera dedicada a eso.{' '}
-              <Link to={RUTAS.restaurantes}>Ver soluciones para restaurantes</Link>
-            </p>
-          </Reveal>
-        </Contenedor>
+          <Llega as="p" className="nota nota--pie">
+            ¿Tienes un restaurante? Hay una página entera dedicada a eso. <Link className="enlace" to={RUTAS.restaurantes}>Ver soluciones para restaurantes</Link>
+          </Llega>
+        </div>
       </Seccion>
 
-      {/* ---- Qué incluye siempre, cueste lo que cueste ---- */}
-      <Seccion>
-        <Contenedor ancho="estrecho">
-          <TituloSeccion titulo="Lo que va incluido siempre, elijas lo que elijas" />
-          {/* El `Reveal` sigue trayendo el bloque entero y no se toca. El
-              `--i` es para que, DENTRO, el filete de acento de cada punto se
-              dibuje uno detrás de otro por CSS. Son dos animaciones sobre
-              propiedades distintas del mismo bloque: no se pisan, se suman.
-              Cambiar el `Reveal` por `Secuencia` habría sido sustituir, y
-              meter `Secuencia` dentro deja un doble fundido feo. */}
-          <Reveal>
-            <ul className="incluido-siempre">
-              <li style={{ '--i': 0 }}>
-                <strong>Precio cerrado antes de empezar.</strong> Si nos equivocamos al calcular, es problema nuestro.
-              </li>
-              <li style={{ '--i': 1 }}>
-                <strong>Un asesor desde el primer día.</strong> No hay cadena de correos ni pases de un área a otra.
-              </li>
-              <li style={{ '--i': 2 }}>
-                <strong>Ves avances durante el proceso.</strong> No desaparecemos tres semanas.
-              </li>
-              <li style={{ '--i': 3 }}>
-                <strong>Lo que se construye es tuyo.</strong> Dominio y proyecto quedan a tu nombre.
-              </li>
-              <li style={{ '--i': 4 }}>
-                <strong>Sin contrato de permanencia.</strong> Los servicios mensuales se cancelan cuando quieras.
-              </li>
-            </ul>
-          </Reveal>
-        </Contenedor>
+      <Seccion paleta="lima">
+        <div className="lienzo">
+          <Cabeza titulo="Lo que va incluido siempre, elijas lo que elijas" />
+          <ul className="siempre">
+            {SIEMPRE.map(([a, b], i) => (
+              <Llega as="li" key={a} i={i % 3}>
+                <strong>{a}</strong> <span>{b}</span>
+              </Llega>
+            ))}
+          </ul>
+        </div>
       </Seccion>
 
-      {/* ---- Dudas ---- */}
-      <Seccion tono="elevado">
-        <Contenedor ancho="estrecho">
-          <TituloSeccion titulo="Lo que todos preguntan del precio" />
-          <Acordeon items={PREGUNTAS_PRECIOS} />
-        </Contenedor>
+      <Seccion paleta="humo">
+        <div className="lienzo lienzo--medio">
+          <Cabeza titulo="Lo que todos preguntan del precio" />
+          <Preguntas items={PREGUNTAS_PRECIOS} />
+        </div>
       </Seccion>
 
-      <CierreCTA
+      <Cierre
         titulo="¿Cuál te queda?"
         cuerpo="Cuéntanos qué hace tu negocio y qué necesitas resolver. Te decimos cuál de estos te toca y cuánto costaría el tuyo en concreto."
         servicio="otro"

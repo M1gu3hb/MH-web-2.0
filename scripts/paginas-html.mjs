@@ -53,7 +53,7 @@ function escapar(s = '') {
    por su cuenta y la tarjeta sale mal cortada. Cuando existan tarjetas
    sociales por caso —1200×630 de verdad—, se añaden aquí y `imagenSocial`
    deja de caer en esta. */
-const TARJETA_SOCIAL = { ruta: '/og-morphiq.jpg', tipo: 'image/jpeg', ancho: 1200, alto: 630 };
+const TARJETA_SOCIAL = { ruta: '/og-morphiq-v2.jpg', tipo: 'image/jpeg', ancho: 1200, alto: 630 };
 
 function cabecera({ dominio, path, title, description, image, grafo }) {
   const url = `${dominio}${path === '/' ? '/' : path}`;
@@ -90,23 +90,8 @@ function cabecera({ dominio, path, title, description, image, grafo }) {
  * base se eliminan antes, porque dos meta robots contradictorias en la
  * misma página son una ambigüedad que no hay razón para dejar ahí.
  */
-function aplicar(base, head, noscript, robots, { conLockup = false } = {}) {
+function aplicar(base, head, noscript, robots) {
   let html = base;
-  /* ------------------------------------------------------------
-     EL PRELOAD DE LA INTRO NO ES DE TODAS LAS RUTAS
-     ------------------------------------------------------------
-     La pantalla de arranque solo existe en la home, y solo la primera vez de
-     la sesión (Layout.jsx lo decide con `pathname === '/'`). Pero su imagen
-     se pedía con `preload` y `fetchpriority="high"` desde el HTML base, que
-     es el molde de las 22 rutas: en /precios o en una ficha de proyecto se
-     descargaba a máxima prioridad un archivo que no se usa NUNCA, compitiendo
-     con el recurso que sí es el LCP de esa página. Search Console lo cantaba
-     en las seis URLs inspeccionadas: «preloaded using link preload but not
-     used within a few seconds».
-     ------------------------------------------------------------ */
-  if (!conLockup) {
-    html = html.replace(/\s*<link rel="preload" as="image"[^>]*lockup-apilado[^>]*\/>/g, '');
-  }
   if (robots) {
     html = html.replace(/\s*<meta name="(robots|googlebot)"[^>]*\/>/g, '');
   }
@@ -182,24 +167,6 @@ async function main() {
        peticiones en cascada. */
     return [entrada.file, ...(entrada.imports ?? []).map((k) => manifiesto[k]?.file).filter(Boolean)];
   };
-
-  /* Las tres fuentes de marca, precargadas.
-     El titular del hero está en Exo 2. Sin precargarla, el navegador pinta
-     primero con la de sistema, y cuando llega la real remide el titular: el
-     bloque entero cambia de alto y todo lo de abajo se recoloca. Medido en
-     la home de escritorio: 0.39 de CLS, casi cuatro veces el umbral. Con la
-     fuente pedida desde el HTML, llega antes del primer pintado y no hay
-     intercambio que provoque salto. */
-  const FUENTES = [
-    'node_modules/@fontsource-variable/exo-2/files/exo-2-latin-wght-normal.woff2',
-    'node_modules/@fontsource-variable/syne/files/syne-latin-wght-normal.woff2',
-    'node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2',
-  ];
-
-  const preloadFuentes = FUENTES.map((k) => manifiesto[k]?.file)
-    .filter(Boolean)
-    .map((f) => `<link rel="preload" as="font" type="font/woff2" href="/${f}" crossorigin />`)
-    .join('\n    ');
 
   const precargar = (modulo) =>
     trozoDe(modulo)
@@ -599,24 +566,12 @@ async function main() {
       ...(pag.extra ?? []),
     ];
     const preload = pag.modulo ? '\n    ' + precargar(pag.modulo) : '';
-    const head = cabecera({ dominio: DOMINIO, ...pag, grafo }) + preload + '\n    ' + preloadFuentes;
-    const html = aplicar(base, head, pag.noscript, undefined, { conLockup: pag.path === RUTAS.inicio });
+    const head = cabecera({ dominio: DOMINIO, ...pag, grafo }) + preload;
+    const html = aplicar(base, head, pag.noscript);
     const destino = join(DIST, pag.path, 'index.html');
     mkdirSync(dirname(destino), { recursive: true });
     writeFileSync(destino, html);
     escritas += 1;
-  }
-
-  /* La home no pasa por el bucle —su HTML es el base— pero necesita las
-     fuentes igual, y más que ninguna: su titular es el más grande del sitio. */
-  if (preloadFuentes) {
-    const inicio = readFileSync(baseRuta, 'utf8');
-    if (!inicio.includes('rel="preload" as="font"')) {
-      writeFileSync(
-        baseRuta,
-        inicio.replace('</head>', `  ${preloadFuentes}\n  </head>`)
-      );
-    }
   }
 
   /* El manifiesto es de uso interno del build: este script lo acaba de leer

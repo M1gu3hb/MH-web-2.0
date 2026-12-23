@@ -32,8 +32,6 @@ export const SERVICIOS = [
     resumen:
       'Desde una página sencilla y bien hecha hasta una tienda en línea que tú mismo administras. También remodelamos el sitio que ya tienes.',
     acento: '#ff684f',
-    imagen: '/servicios/web.webp',
-    imagenSq: '/servicios/web-sq.webp',
     paraTi: 'Tu negocio solo vive en redes sociales, o tu página actual da pena enseñarla.',
     puntos: ['Diseño propio', 'Formularios que te llegan', 'Contenido que editas tú'],
   },
@@ -45,8 +43,6 @@ export const SERVICIOS = [
     resumen:
       'Punto de venta, control de existencias y tableros para ver cómo va el negocio de verdad.',
     acento: '#4f95ff',
-    imagen: '/servicios/pos.webp',
-    imagenSq: '/servicios/pos-sq.webp',
     paraTi: 'Llevas la venta en libreta o en Excel, y no sabes qué tienes hasta que se acaba.',
     puntos: ['Caja e inventario', 'Varias sucursales', 'Reportes del dueño'],
   },
@@ -58,8 +54,6 @@ export const SERVICIOS = [
     resumen:
       'Prospectos, seguimiento y procesos que corren solos en vez de vivir en tu cabeza.',
     acento: '#5e63ff',
-    imagen: '/servicios/crm.webp',
-    imagenSq: '/servicios/crm-sq.webp',
     paraTi: 'Cotizas por WhatsApp y luego no te acuerdas a quién le quedaste de marcar.',
     puntos: ['Clientes en un solo lugar', 'Seguimiento por etapa', 'Avisos automáticos'],
   },
@@ -71,8 +65,6 @@ export const SERVICIOS = [
     resumen:
       'Aplicaciones de escritorio, web o móviles hechas desde cero para un problema concreto.',
     acento: '#f5a524',
-    imagen: '/servicios/software.webp',
-    imagenSq: '/servicios/software-sq.webp',
     paraTi: 'Ya probaste tres programas y ninguno hace exactamente lo que tu negocio necesita.',
     puntos: ['Escritorio, web o móvil', 'Hecho para tu proceso', 'Tuyo, no rentado'],
   },
@@ -84,8 +76,6 @@ export const SERVICIOS = [
     resumen:
       'La solución completa para restaurantes: página, menú con QR, punto de venta y pedidos.',
     acento: '#36d7d1',
-    imagen: '/servicios/automation.webp',
-    imagenSq: '/servicios/automation-sq.webp',
     paraTi: 'Reimprimes el menú cada vez que sube un precio, y la comanda sigue siendo de papel.',
     puntos: ['Menú QR que editas tú', 'Punto de venta y cocina', 'Clientes y promociones'],
     vertical: true,
