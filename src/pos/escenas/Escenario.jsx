@@ -113,7 +113,7 @@ export function Escenario({ medida = TABLETA, paleta = 'lima', ajustes = null, n
                 data-paleta={paleta}
                 data-forma-nav={lateral ? 'lateral' : 'abajo'}
                 data-lateral={lateral ? 'iconos' : undefined}
-                data-lenis-prevent-touch=""
+               
                 {...attrs}
                 style={{ ...vars, width: ancho, height: alto, visibility: escala ? undefined : 'hidden' }}
               >

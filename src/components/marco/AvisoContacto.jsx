@@ -130,7 +130,7 @@ export function AvisoContacto() {
       className="aviso"
       aria-labelledby="aviso-contacto-titulo"
       aria-describedby="aviso-contacto-texto"
-      data-lenis-prevent
+     
       onCancel={(e) => {
         e.preventDefault();
         cancelar();

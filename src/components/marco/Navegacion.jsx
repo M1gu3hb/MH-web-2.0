@@ -222,7 +222,7 @@ export function Navegacion() {
 
       <AnimatePresence>
         {abierto && (
-          <Hoja id="menu-telefono" origen={boton} className="hoja--telefono" role="dialog" aria-modal="true" aria-label="Menú de navegación" data-lenis-prevent="">
+          <Hoja id="menu-telefono" origen={boton} className="hoja--telefono" role="dialog" aria-modal="true" aria-label="Menú de navegación">
             <div ref={panel} className="menu">
               <div className="menu__alto">
                 <MarcaMorphiq forma="full" nombre="" />
