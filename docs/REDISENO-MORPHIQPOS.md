@@ -61,14 +61,18 @@ Se vieron en computadora. Documentación consultada: [React 19](https://react.de
 
 ## 4. La dirección
 
-**Regla general.** Cada sección pone su paleta y el fondo se funde al bajar. Un botón negro por pantalla. Ninguna sección repite la composición de la anterior.
+**Regla general.** Cada sección pone su paleta y el fondo se funde al bajar. Un botón principal por pantalla. Ninguna sección repite la composición de la anterior.
+
+**La casa es azul; MorphiqPOS conserva sus colores.** (Pedido de Miguel al ver la primera vista previa.) Todo el sitio va en seis azules sacados del logo, con tinta marino de día y marino profundo de noche: `src/lib/casa.js`, de donde sale `src/estilos/casa.css`. Las paletas del punto de venta se quedan donde se habla de él: `/morphiqpos`, su sección en el inicio, su caso y todas sus pantallas. El botón principal y el lugar donde estás en el menú son del azul del logo, y el pie es marino igual de día que de noche.
+
+**El logo es el original.** Son los archivos de siempre (`public/marca/*.webp` y los iconos de la pestaña), sin redibujar, sin versión clara y sin cambiarles un color. En la portada vuelve el símbolo con grosor que se ladea con el cursor y, al tocarlo, salta, destella, gira y firma (`inicio/LogoPortada.jsx`); en teléfono, la marca entera.
 
 | Página | Qué cambia y por qué |
 | --- | --- |
-| Inicio | El símbolo en metal, en 3D y con luz de estudio: sigue siendo el protagonista. Luego el sistema vivo, seis servicios en renglones (no en cuadrícula), proyectos de tamaños distintos y precios como cifras |
+| Inicio | El logo original, con su grosor, sobre un halo que lo recorta: sigue siendo el protagonista. Luego el sistema vivo, seis servicios en renglones (no en cuadrícula), proyectos de tamaños distintos y precios como cifras |
 | `/morphiqpos` | Abre con el local en miniatura, porque en tres segundos dice «negocio». El día avanza con la hora en grande. Cada giro trae su propia pantalla |
 | Arma tu POS | Computadora: controles a la izquierda y la obra a la derecha. Teléfono: todo en una pantalla, para ver a la vez lo que se cambia y el resultado |
-| Servicios | Una hoja de color por servicio con su objeto. En cada ficha, la demostración está en la portada |
+| Servicios | Una hoja azul por servicio, cada una en su tono y con su objeto. En cada ficha, la demostración está en la portada |
 | Precios | La portada ya trae los precios. Los planes se leen completos, sin nada escondido |
 | Proyectos | El marco es de la casa; la pantalla de adentro conserva los colores de cada cliente |
 | Contacto, Sobre Morphiq y 404 | El mismo material. El teléfono es una cifra más |
@@ -91,6 +95,8 @@ Para traer una versión nueva del punto de venta:
 node scripts/traer-pos.mjs <carpeta de MorphiqPOS-master>
 node scripts/pos-css.mjs
 ```
+
+`pos-css.mjs` también rehace `casa.css`: hay que correrlo al cambiar un azul en `src/lib/casa.js`.
 
 Si un cambio de la lista `PARCHES` ya no encaja, el script lo avisa.
 

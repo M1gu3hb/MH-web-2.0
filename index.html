@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es-MX" data-theme="light" data-paleta="electrico" data-movimiento="normal" data-bordes="destacadas" data-borde-tecnica="esquina" data-borde-luz="si" data-relleno="no" data-brillo="si" data-vidrioso="si" data-fondo-estilo="fluida" data-cifras="delgada" data-estados="tipo">
+<html lang="es-MX" data-theme="light" data-paleta="casa-azul" data-movimiento="normal" data-bordes="destacadas" data-borde-tecnica="esquina" data-borde-luz="si" data-relleno="no" data-brillo="si" data-vidrioso="si" data-fondo-estilo="fluida" data-cifras="delgada" data-estados="tipo">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f6f7f1" />
+    <meta name="theme-color" content="#f4f8ff" />
     <meta name="color-scheme" content="light dark" />
 
     <!-- De día por omisión; de noche si aquí ya se eligió. Y la calma, si el aparato pide menos movimiento. Antes de pintar. -->
@@ -13,8 +13,7 @@
         try {
           if (localStorage.getItem('morphiq-tema') === 'dark') {
             d.setAttribute('data-theme', 'dark');
-            if (d.getAttribute('data-paleta') === 'electrico') d.setAttribute('data-paleta', 'humo');
-            document.querySelector('meta[name="theme-color"]').content = '#15110e';
+            document.querySelector('meta[name="theme-color"]').content = '#060a16';
           }
         } catch (e) {}
         d.style.colorScheme = d.getAttribute('data-theme');
@@ -41,7 +40,7 @@
     <link rel="canonical" href="https://www.morphiq.com.mx/" />
 
     <link rel="preload" as="font" type="font/woff2" href="/src/fuentes/geist-latin-v1.woff2" crossorigin />
-    <link rel="preload" as="image" type="image/svg+xml" href="/marca/morphiq-full-v4.svg" />
+    <link rel="preload" as="image" type="image/webp" href="/marca/lockup-horizontal.webp" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Morphiq" />
@@ -51,7 +50,7 @@
       property="og:description"
       content="Diseñamos y construimos páginas web, puntos de venta, CRM y automatizaciones para negocios de la Ciudad de México, con precio cerrado antes de empezar."
     />
-    <meta property="og:image" content="https://www.morphiq.com.mx/og-morphiq-v2.jpg" />
+    <meta property="og:image" content="https://www.morphiq.com.mx/og-morphiq-v3.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -63,7 +62,7 @@
       name="twitter:description"
       content="Diseñamos y construimos páginas web, puntos de venta, CRM y automatizaciones para negocios de la Ciudad de México, con precio cerrado antes de empezar."
     />
-    <meta name="twitter:image" content="https://www.morphiq.com.mx/og-morphiq-v2.jpg" />
+    <meta name="twitter:image" content="https://www.morphiq.com.mx/og-morphiq-v3.jpg" />
     <meta name="twitter:image:alt" content="Morphiq — Digitalizamos la operación de tu negocio" />
 
     <!-- Los dos iconos anteriores no eran cuadrados (192x171 y 512x457) y
@@ -71,9 +70,9 @@
          del hero, recortado a su contenido y centrado en un lienzo cuadrado,
          sin el wordmark y con el fondo transparente. -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-v4-96.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-v4-192.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v4.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- ============================================================
          Datos estructurados
@@ -114,13 +113,13 @@
             "logo": {
               "@type": "ImageObject",
               "@id": "https://www.morphiq.com.mx/#logo",
-              "url": "https://www.morphiq.com.mx/marca/morphiq-logo-v4.png",
-              "contentUrl": "https://www.morphiq.com.mx/marca/morphiq-logo-v4.png",
+              "url": "https://www.morphiq.com.mx/marca/lockup-apilado.webp",
+              "contentUrl": "https://www.morphiq.com.mx/marca/lockup-apilado.webp",
               "width": 720,
-              "height": 720,
+              "height": 787,
               "caption": "Morphiq"
             },
-            "image": "https://www.morphiq.com.mx/og-morphiq-v2.jpg",
+            "image": "https://www.morphiq.com.mx/og-morphiq-v3.jpg",
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Ciudad de México",

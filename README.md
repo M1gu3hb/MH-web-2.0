@@ -51,7 +51,7 @@ Lo que está montado y conviene no romper sin querer:
 | JSON-LD | `index.html` | Un solo `@graph`: Organization, Person, WebSite, WebPage, 5 Service, OfferCatalog y FAQPage |
 | Nombres | `index.html` | `name` es Morphiq; `alternateName`, Astral Morphiq Systems. Igual en Organization, WebSite y `og:site_name` |
 | Favicon | `public/favicon*` | Cuadrados 1:1 sacados del símbolo del hero. Google descarta el favicon que no lo es |
-| Imagen social | `public/og-morphiq-v2.jpg` | 1200×630 |
+| Imagen social | `public/og-morphiq-v3.jpg` | 1200×630 |
 | `<noscript>` | `index.html` | Red de seguridad para rastreadores que no ejecutan JavaScript |
 | `noindex` en `*.vercel.app` | `vercel.json` | Evita que la copia de Vercel compita con el dominio real |
 

@@ -23,12 +23,12 @@ import { PALETA_DE } from './paletas';
 const FORMA = { web: 'abajo', sistemas: 'abajo', restaurantes: 'abajo', crm: 'lado', software: 'lado', facturacion: 'lado' };
 /* Los colores por los que pasa la página al bajar, a partir del suyo. */
 const CAMINO = {
-  web: ['brasa', 'cielo', 'uva', 'humo'],
-  sistemas: ['electrico', 'cielo', 'lima', 'humo'],
-  crm: ['uva', 'cielo', 'electrico', 'lima'],
-  software: ['humo', 'cielo', 'lima', 'brasa'],
-  restaurantes: ['lima', 'cielo', 'brasa', 'humo'],
-  facturacion: ['cielo', 'lima', 'electrico', 'humo'],
+  web: ['casa-cobalto', 'casa-hielo', 'casa-zafiro', 'casa-acero'],
+  sistemas: ['casa-azul', 'casa-hielo', 'casa-cian', 'casa-acero'],
+  crm: ['casa-zafiro', 'casa-hielo', 'casa-azul', 'casa-cian'],
+  software: ['casa-acero', 'casa-hielo', 'casa-cian', 'casa-cobalto'],
+  restaurantes: ['casa-cian', 'casa-hielo', 'casa-cobalto', 'casa-acero'],
+  facturacion: ['casa-hielo', 'casa-cian', 'casa-azul', 'casa-acero'],
 };
 
 export default function ServicioDetalle() {

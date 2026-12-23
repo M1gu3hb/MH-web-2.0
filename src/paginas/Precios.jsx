@@ -96,7 +96,7 @@ export default function Precios() {
       <Seo title={TITLE} description={DESC} path={RUTAS.precios} grafo={grafo} />
 
       <Portadilla
-        paleta="lima"
+        paleta="casa-azul"
         migas={MIGAS}
         rotulo="Precios"
         titulo="Cuánto cuesta, sin que tengas que preguntar."
@@ -120,7 +120,7 @@ export default function Precios() {
         }
       />
 
-      <Seccion paleta="cielo">
+      <Seccion paleta="casa-hielo">
         <div className="lienzo">
           <Cabeza reparto titulo="¿Qué estás buscando?" entrada="Elige por dónde va tu necesidad y te enseñamos solo lo que aplica." />
           <div className="familia-elige" role="group" aria-label="Elige qué tipo de solución buscas">
@@ -148,7 +148,7 @@ export default function Precios() {
         </div>
       </Seccion>
 
-      <Seccion paleta="uva">
+      <Seccion paleta="casa-zafiro">
         <div className="lienzo">
           <Cabeza reparto titulo="Y tres que se cotizan aparte" entrada="Porque dependen tanto del caso que publicar un número sería inventarlo." />
           <div className="planes planes--hoja">
@@ -160,7 +160,7 @@ export default function Precios() {
         </div>
       </Seccion>
 
-      <Seccion paleta="lima">
+      <Seccion paleta="casa-cian">
         <div className="lienzo">
           <Cabeza titulo="Lo que va incluido siempre, elijas lo que elijas" />
           <ul className="siempre">
@@ -173,7 +173,7 @@ export default function Precios() {
         </div>
       </Seccion>
 
-      <Seccion paleta="humo">
+      <Seccion paleta="casa-acero">
         <div className="lienzo lienzo--medio">
           <Cabeza titulo="Lo que todos preguntan del precio" />
           <Preguntas items={PREGUNTAS_PRECIOS} />

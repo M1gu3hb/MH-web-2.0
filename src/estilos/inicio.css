@@ -15,42 +15,161 @@
   align-content: end;
   min-height: calc(100svh - clamp(84px, 11vh, 120px) - clamp(28px, 5vh, 56px));
 }
-.simbolo {
+/* El halo contra el que se recorta el logo: luz blanca de día; de noche, lo oscuro donde el metal siempre brilló. */
+.portada__logo {
   position: relative;
-  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
 }
-.simbolo > * {
+.portada__logo::before {
+  content: '';
+  position: absolute;
+  inset: -16%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.96) 0%, rgb(255 255 255 / 0.86) 46%, rgb(255 255 255 / 0.36) 76%, transparent);
+  pointer-events: none;
+}
+[data-theme='dark'] .portada__logo::before {
+  background: radial-gradient(closest-side, rgb(4 8 20 / 0.94) 0%, rgb(4 9 24 / 0.86) 52%, rgb(6 14 40 / 0.4) 78%, transparent);
+}
+.logo3d {
+  position: relative;
+  width: 100%;
+  perspective: 1100px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.logo3d__escena,
+.logo3d__pila {
+  width: 100%;
+  transform-style: preserve-3d;
+}
+.logo3d__pila {
+  position: relative;
+  aspect-ratio: 1000 / 1011;
+}
+.logo3d__capa {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  user-select: none;
+  pointer-events: none;
 }
-/* La sombra que deja en el aire: del color de la paleta. */
-.simbolo::before {
-  content: '';
+.logo3d__capa--frente {
+  filter: drop-shadow(0 30px 50px rgb(var(--a-sombra) / 0.34));
+}
+/* El destello del metal: una franja de luz recortada a la silueta del logo. */
+.logo3d__brillo,
+.logo-entero__brillo {
   position: absolute;
-  inset: auto 16% 1%;
-  height: 12%;
-  border-radius: 50%;
-  background: rgb(var(--a-sombra) / 0.42);
-  filter: blur(38px);
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask: url('/marca/mask-simbolo.webp') 0 0 / 100% 100%;
+  mask: url('/marca/mask-simbolo.webp') 0 0 / 100% 100%;
 }
-.simbolo canvas {
+.logo3d__brillo {
+  background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.9) 50%, transparent 60%) no-repeat -160% 0 / 260% 100%;
   opacity: 0;
-  transition: opacity 0.35s;
+  transform: translateZ(3px);
 }
-.simbolo[data-vivo] canvas {
+.logo-entero__brillo {
+  background: linear-gradient(128deg, transparent 38%, rgb(150 195 255 / 0.3) 50%, transparent 62%);
+  transform: translateZ(1px);
+  -webkit-mask-image: url('/marca/mask-lockup.webp');
+  mask-image: url('/marca/mask-lockup.webp');
+}
+.logo3d[data-hace='destello'] .logo3d__brillo {
+  animation: logo-destello 0.95s ease;
+}
+.logo3d[data-hace='salto'] .logo3d__escena {
+  animation: logo-salto 0.95s cubic-bezier(0.3, 1.35, 0.4, 1);
+}
+.logo3d[data-hace='giro'] .logo3d__escena {
+  animation: logo-giro 1.5s cubic-bezier(0.6, 0.04, 0.18, 1);
+}
+/* La firma se escribe debajo, con su propio dibujo. */
+.logo3d__nombre {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 28%;
+  width: 44%;
+  height: auto;
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+  transition:
+    clip-path 0.9s var(--ease-out),
+    opacity 0.3s ease;
+}
+.logo3d[data-hace='nombre'] .logo3d__nombre {
+  clip-path: inset(0);
   opacity: 1;
 }
-.simbolo[data-vivo] img {
-  opacity: 0;
-  transition: opacity 0.25s 0.25s;
+@keyframes logo-destello {
+  from {
+    opacity: 1;
+    background-position: -160% 0;
+  }
+  to {
+    opacity: 1;
+    background-position: 160% 0;
+  }
 }
-[data-theme='dark'] .simbolo__dia,
-[data-theme='light'] .simbolo__noche {
-  display: none;
+@keyframes logo-salto {
+  34% {
+    transform: translateY(-9%) scale(1.02);
+  }
+  60% {
+    transform: scale(0.99);
+  }
+  78% {
+    transform: translateY(-3.2%);
+  }
+}
+@keyframes logo-giro {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+/* En el teléfono, la marca entera. El dedo que la inclina es el mismo que baja la página: el gesto vertical es de la página. */
+.logo-entero {
+  position: relative;
+  width: 100%;
+  perspective: 900px;
+  touch-action: pan-y;
+  user-select: none;
+}
+.logo-entero__pieza {
+  position: relative;
+  transform-style: preserve-3d;
+}
+.logo-entero__pieza img {
+  width: 100%;
+  filter: drop-shadow(0 18px 26px rgb(var(--a-sombra) / 0.26));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo3d {
+    animation: logo-flota 7.5s ease-in-out infinite;
+  }
+  @media (hover: none) {
+    .logo3d__pila {
+      animation: logo-mece 9s ease-in-out infinite;
+    }
+  }
+}
+@keyframes logo-flota {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes logo-mece {
+  0%,
+  100% {
+    transform: rotateY(-10deg) rotateX(3.5deg);
+  }
+  50% {
+    transform: rotateY(11deg) rotateX(-3.5deg);
+  }
 }
 /* Escrito en mayúsculas en el contenido; aquí se dice como se habla. */
 .portada__titulo {
@@ -113,11 +232,12 @@
     font-size: var(--letra);
   }
   /* Ocupa lo que deja libre la frase: nunca la pisa. */
-  .portada .simbolo {
+  .portada__logo {
     position: absolute;
-    top: -2%;
-    right: clamp(-60px, -2.6vw, -12px);
-    width: min(100% - 5.95 * var(--letra) + 2.6vw, 80vh);
+    top: 3%;
+    right: clamp(0px, 1.6vw, 28px);
+    /* Lo último es el alto que queda entre el menú y los datos, contando la firma. */
+    width: min(100% - 6.4 * var(--letra), 64vh, (100svh - 262px) / 1.12);
   }
   .portada__abajo {
     max-width: min(620px, 50%);
@@ -137,9 +257,13 @@
   .portada__lienzo {
     align-content: center;
   }
-  .portada .simbolo {
-    width: min(96%, 56svh, 560px);
-    margin: 0 auto -9%;
+  .portada__logo {
+    width: min(70%, 40svh, 480px);
+    margin: 0 auto clamp(18px, 4svh, 44px);
+  }
+  /* Donde va el símbolo suelto, deja abajo el lugar de su firma. */
+  .portada__logo:has(.logo3d) {
+    margin-bottom: 72px;
   }
   .portada__datos {
     display: grid;
@@ -156,6 +280,10 @@
 /* ── MorphiqPOS: la pantalla llega acostada y se endereza ── */
 .pos-inicio {
   overflow: clip;
+}
+.pos-inicio .rotulo,
+.pos-inicio .firma {
+  color: var(--texto);
 }
 .pos-inicio__cabeza {
   display: grid;

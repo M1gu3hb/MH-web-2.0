@@ -149,7 +149,7 @@
   box-shadow: var(--a-sombra-flotante), inset 0 0 0 1px var(--a-filo);
 }
 [data-theme='dark'] .elige__hoja {
-  background: #33261f;
+  background: color-mix(in oklab, var(--a-solido), var(--a-tinta) 6%);
 }
 .elige__hoja ul {
   max-height: 364px;

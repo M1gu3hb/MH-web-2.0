@@ -53,7 +53,7 @@ function escapar(s = '') {
    por su cuenta y la tarjeta sale mal cortada. Cuando existan tarjetas
    sociales por caso —1200×630 de verdad—, se añaden aquí y `imagenSocial`
    deja de caer en esta. */
-const TARJETA_SOCIAL = { ruta: '/og-morphiq-v2.jpg', tipo: 'image/jpeg', ancho: 1200, alto: 630 };
+const TARJETA_SOCIAL = { ruta: '/og-morphiq-v3.jpg', tipo: 'image/jpeg', ancho: 1200, alto: 630 };
 
 function cabecera({ dominio, path, title, description, image, grafo }) {
   const url = `${dominio}${path === '/' ? '/' : path}`;
@@ -92,7 +92,7 @@ function cabecera({ dominio, path, title, description, image, grafo }) {
  */
 function aplicar(base, head, noscript, robots, paleta) {
   let html = base;
-  if (paleta) html = html.replace(/data-paleta="\w+"/, `data-paleta="${paleta}"`);
+  if (paleta) html = html.replace(/data-paleta="[\w-]+"/, `data-paleta="${paleta}"`);
   if (robots) {
     html = html.replace(/\s*<meta name="(robots|googlebot)"[^>]*\/>/g, '');
   }
@@ -176,7 +176,7 @@ async function main() {
 
   const { RUTAS, DOMINIO, MENU } = await importar('src/config/rutas.js');
   const { PALETA_DE, PALETA_PORTADA } = await importar('src/paginas/paletas.js');
-  const { paletaDeColor } = await importar('src/lib/color.js');
+  const { paletasDeCaso } = await importar('src/lib/color.js');
   const { PAGINAS_SERVICIO, SERVICIOS } = await importar('src/content/servicios.js');
   const { PROYECTOS } = await importar('src/content/proyectos.js');
   const { PLANES, precioEnLinea, rutaDelPlan } = await importar('src/config/pricing.js');
@@ -440,7 +440,7 @@ async function main() {
     paginas.push({
       path: ruta,
       modulo: 'ProyectoDetalle',
-      paleta: paletaDeColor(p.acento),
+      paleta: paletasDeCaso(p)[0],
       title: `${p.tituloSeo ?? `${p.nombre}: ${p.tipo}`} | Morphiq`,
       description: p.resumen,
       image: imagenSocial,

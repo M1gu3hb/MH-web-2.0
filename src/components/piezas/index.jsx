@@ -180,7 +180,7 @@ const partir = (t) => {
   const c = t.search(/(?<=[.?!])\s+(?=\S)/);
   return c < 0 ? [t] : [t.slice(0, c).trim(), t.slice(c).trim()];
 };
-export function Cierre({ titulo, lineas, resalte, cuerpo, servicio, etiqueta = 'Cuéntanos tu proyecto', rotulo = 'Hablemos', kicker = '¿Tienes una idea?', segunda, paleta = 'brasa', conNota = true, fondo }) {
+export function Cierre({ titulo, lineas, resalte, cuerpo, servicio, etiqueta = 'Cuéntanos tu proyecto', rotulo = 'Hablemos', kicker = '¿Tienes una idea?', segunda, paleta = 'casa-cobalto', conNota = true, fondo }) {
   return (
     <Seccion paleta={paleta} intensidad={1} className="cierre" data-sin-flotante="">
       <div className="lienzo cierre__lienzo">

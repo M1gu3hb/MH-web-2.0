@@ -1,6 +1,0 @@
-/* Generado por scripts/logo-morphiq.mjs: los contornos del símbolo de Morphiq, en las unidades del original. */
-export const CENTRO = [229.3, 485];
-export const RADIO = 197.5;
-/* El cuerpo (M y H) y las piezas azules. */
-export const CUERPO = 'M71.6,366.1A197.5,197.5 0 0 0 222.3,682.38L222.3,642.84A158,158 0 0 1 80.08,433.08L171.3,524.3L232.8,467.55L232.8,682.47A197.5,197.5 0 0 0 274.8,677.19L274.8,547.8L327.8,525.85L327.8,656.18A197.5,197.5 0 0 0 369.8,623.8L369.8,385.5L327.8,385.5L327.8,482.85L274.8,504.8L274.8,370.29L171.3,465.8Z';
-export const AZULES = ["M78.19,357.84A197.5,197.5 0 0 1 342.7,323.3L314.23,351.77A158,158 0 0 0 106.25,385.9Z","M380.3,393.78A148,148 0 0 1 380.3,597.22Z","M347.3,341h30v30h-30Z","M380.3,311h27v27h-27Z","M391.3,358h30v30h-30Z"];

@@ -96,7 +96,7 @@ export default function Sobre() {
       <Seo title={TITLE} description={DESC} path={RUTAS.sobre} grafo={grafo} />
 
       <Portadilla
-        paleta="electrico"
+        paleta="casa-azul"
         forma="lado"
         migas={MIGAS}
         rotulo="Sobre Morphiq"
@@ -118,7 +118,7 @@ export default function Sobre() {
         }
       />
 
-      <Seccion paleta="cielo">
+      <Seccion paleta="casa-hielo">
         <div className="lienzo historia">
           <Llega as="p" className="historia__abre">Empezamos haciendo páginas para negocios locales y acabamos construyendo los sistemas con los que operan por dentro. Hoy hay varios negocios cobrando, cotizando y organizando su día en cosas que construimos nosotros.</Llega>
           <div className="historia__sigue">
@@ -133,14 +133,14 @@ export default function Sobre() {
         </div>
       </Seccion>
 
-      <Seccion paleta="uva">
+      <Seccion paleta="casa-zafiro">
         <div className="lienzo">
           <Cabeza reparto rotulo="Cómo trabajamos" titulo="Seis cosas que no negociamos." entrada="No son valores de folleto. Son las reglas por las que puedes reclamarnos si no las cumplimos." />
           <Cambios items={PRINCIPIOS} />
         </div>
       </Seccion>
 
-      <Seccion paleta="lima" className="seccion--camino">
+      <Seccion paleta="casa-cian" className="seccion--camino">
         <div className="lienzo">
           <Cabeza reparto rotulo="El proceso" titulo="Qué pasa desde que nos escribes hasta que sale en línea." entrada="Lo importante: no desapareces del proceso. Vas viendo y vas opinando." />
           <Camino pasos={PROCESO} />

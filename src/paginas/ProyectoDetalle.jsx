@@ -8,7 +8,7 @@ import { LinkSquare02Icon, Tick02Icon } from '@hugeicons/core-free-icons';
 import { Boton, Cabeza, Cierre, Icono, Llega, Migas, RUTAS, Seccion, Titulo } from '../components/piezas';
 import { Muestra, Proyecto } from '../components/piezas/Proyecto';
 import { PROYECTOS, proyectoPorSlug, rutaProyecto } from '../content/proyectos';
-import { paletaDeColor } from '../lib/color';
+import { paletasDeCaso } from '../lib/color';
 import { Seo, nodoCaso, nodoMigas, nodoPagina } from '../lib/seo';
 import NoEncontrada from './NoEncontrada';
 import '../estilos/caso.css';
@@ -53,7 +53,7 @@ export default function ProyectoDetalle() {
     nodoCaso({ proyecto, path: ruta }),
   ];
 
-  const paleta = paletaDeColor(proyecto.acento);
+  const [paleta, relato, parecidos, cierre] = paletasDeCaso(proyecto);
   return (
     <>
       <Seo title={title} description={description} path={ruta} grafo={grafo} />
@@ -92,7 +92,7 @@ export default function ProyectoDetalle() {
         </div>
       </Seccion>
 
-      <Seccion paleta="cielo">
+      <Seccion paleta={relato}>
         <div className="lienzo">
           <Parte titulo="El contexto"><p className="guia">{proyecto.contexto}</p></Parte>
           <Parte titulo="El problema" className="parte--problema">
@@ -114,7 +114,7 @@ export default function ProyectoDetalle() {
       </Seccion>
 
       {relacionados.length > 0 && (
-        <Seccion paleta="uva">
+        <Seccion paleta={parecidos}>
           <div className="lienzo">
             <Cabeza titulo="Proyectos parecidos" />
             <div className="proyectos proyectos--salto">
@@ -125,7 +125,7 @@ export default function ProyectoDetalle() {
         </Seccion>
       )}
 
-      <Cierre titulo={`¿Quieres algo como ${proyecto.nombre}?`} cuerpo="Cuéntanos qué tiene tu negocio de parecido y de distinto. Con eso te decimos qué costaría." servicio="otro" />
+      <Cierre titulo={`¿Quieres algo como ${proyecto.nombre}?`} cuerpo="Cuéntanos qué tiene tu negocio de parecido y de distinto. Con eso te decimos qué costaría." servicio="otro" paleta={cierre} />
     </>
   );
 }

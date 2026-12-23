@@ -146,7 +146,7 @@ export default function Contacto() {
       <Seo title={TITLE} description={DESC} path={RUTAS.contacto} grafo={grafo} />
 
       <Portadilla
-        paleta="brasa"
+        paleta="casa-cobalto"
         migas={MIGAS}
         rotulo="Contacto"
         titulo="Cuéntanos qué necesita tu negocio."
@@ -163,7 +163,7 @@ export default function Contacto() {
         </div>
       </Portadilla>
 
-      <Seccion paleta="cielo" data-sin-flotante="">
+      <Seccion paleta="casa-hielo" data-sin-flotante="">
         <div className="lienzo contacto">
           <form className="ficha" noValidate onSubmit={(e) => (e.preventDefault(), enviar('whatsapp'))}>
             <p className="ficha__ayuda">Solo el nombre y el mensaje son obligatorios. Lo demás nos ayuda a contestarte mejor, pero si prefieres no ponerlo, adelante.</p>

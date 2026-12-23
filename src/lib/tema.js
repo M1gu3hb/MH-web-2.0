@@ -8,7 +8,7 @@ import { flushSync } from 'react-dom';
 import { releer } from '~/site/prefs';
 
 const CLAVE = 'morphiq-tema';
-const BARRA = { light: '#f6f7f1', dark: '#15110e' };
+const BARRA = { light: '#f4f8ff', dark: '#060a16' };
 const oyentes = new Set();
 
 export const tema = () => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');

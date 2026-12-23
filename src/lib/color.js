@@ -11,3 +11,13 @@ export function paletaDeColor(hex) {
   const lejos = (a) => Math.min(Math.abs(a - h), 360 - Math.abs(a - h));
   return Object.keys(MATICES).sort((a, c) => lejos(MATICES[a]) - lejos(MATICES[c]))[0];
 }
+
+/**
+ * Los casos se cuentan en la casa: cada uno toma el azul más cercano a su color y el color del cliente se queda en su pantalla.
+ * El de MorphiqPOS es del producto, así que conserva las paletas del punto de venta: [portada, relato, parecidos, cierre].
+ */
+const EN_CASA = { electrico: 'casa-azul', uva: 'casa-zafiro', lima: 'casa-cian', cielo: 'casa-hielo', brasa: 'casa-cobalto', humo: 'casa-cobalto' };
+export function paletasDeCaso({ slug, acento }) {
+  const suya = paletaDeColor(acento);
+  return slug === 'morphiqpos' ? [suya, 'cielo', 'uva', 'brasa'] : [EN_CASA[suya], 'casa-hielo', 'casa-zafiro', 'casa-cobalto'];
+}

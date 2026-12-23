@@ -16,7 +16,7 @@ export default function NoEncontrada() {
       <Seo title="Página no encontrada | Morphiq" description="La página que buscas no existe o cambió de dirección." path="/404" noindex />
 
       <Portadilla
-        paleta="humo"
+        paleta="casa-acero"
         forma="lado"
         rotulo="Error 404"
         titulo="Esta página no existe."
@@ -30,7 +30,7 @@ export default function NoEncontrada() {
         pieza={<div className="perdida" aria-hidden="true"><span>4</span><span>0</span><span>4</span></div>}
       />
 
-      <Seccion paleta="cielo">
+      <Seccion paleta="casa-hielo">
         <div className="lienzo">
           <ul className="salidas">
             {SERVICIOS.map((s, i) => (

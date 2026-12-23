@@ -16,7 +16,7 @@ const PAGINAS = MENU.filter((e) => !e.hijos && e.href !== RUTAS.inicio);
 export function Pie() {
   return (
     <footer className="pie">
-      <div className="pie__hoja a-cristal" data-material="solido">
+      <div className="pie__hoja" data-theme="dark" data-paleta="casa-azul">
         <div className="pie__alto">
           <Link className="pie__marca" to={RUTAS.inicio} aria-label="Morphiq. Ir al inicio">
             <MarcaMorphiq forma="full" nombre="" />

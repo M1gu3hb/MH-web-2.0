@@ -84,7 +84,7 @@ export default function Servicios() {
       <Seo title={TITLE} description={DESC} path={RUTAS.servicios} grafo={grafo} />
 
       <Portadilla
-        paleta="cielo"
+        paleta="casa-cian"
         migas={MIGAS}
         rotulo="Servicios"
         antes={
@@ -103,7 +103,7 @@ export default function Servicios() {
         }
       />
 
-      <Seccion paleta="lima">
+      <Seccion paleta="casa-cian">
         <div className="lienzo">
           <Cabeza reparto titulo="Empieza por tu situación, no por la categoría." resalte="tu situación" entrada="Nadie se levanta pensando «necesito un CRM». Se levanta pensando «otra vez se me pasó marcarle»." />
           <Llega className="decide" role="table" aria-label="Qué servicio corresponde a cada situación">
@@ -123,7 +123,7 @@ export default function Servicios() {
         </div>
       </Seccion>
 
-      <Seccion paleta="electrico">
+      <Seccion paleta="casa-azul">
         <div className="lienzo">
           <Cabeza reparto titulo="Los seis frentes, en detalle." resalte="Los seis frentes">
             <p className="guia"><strong>6</strong> frentes · un precio de partida cada uno</p>
@@ -134,7 +134,7 @@ export default function Servicios() {
         </div>
       </Seccion>
 
-      <Seccion paleta="uva">
+      <Seccion paleta="casa-zafiro">
         <div className="lienzo">
           <Idea
             titulo="Y cuando funcionan juntos"

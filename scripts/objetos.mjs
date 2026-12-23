@@ -17,17 +17,6 @@ const p = await b.newPage();
 p.on('pageerror', (e) => console.error(e.message));
 await p.goto('http://localhost:5174/foto.html');
 await p.waitForFunction(() => window.objetos);
-if (process.argv[2] === 'simbolo') {
-  for (const noche of [false, true]) {
-    const url = await p.evaluate((n) => window.fotoSimbolo(n), noche);
-    writeFileSync('/tmp/simbolo.png', Buffer.from(url.split(',')[1], 'base64'));
-    const a = `public/objetos/simbolo-${noche ? 'noche' : 'dia'}-v1.webp`;
-    execFileSync('python3', ['-c', 'import sys;from PIL import Image;Image.open(sys.argv[1]).convert("RGBA").save(sys.argv[2],"WEBP",quality=84,method=6)', '/tmp/simbolo.png', a]);
-    console.log('✓', a);
-  }
-  await b.close();
-  process.exit();
-}
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : await p.evaluate(() => window.objetos);
 for (const id of ids)
   for (const noche of [false, true]) {

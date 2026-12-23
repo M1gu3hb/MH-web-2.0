@@ -11,6 +11,10 @@
   --titulo-3: clamp(1.5rem, 1.2rem + 1.2vw, 2.15rem);
   --letra-guia: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
 }
+/* Sobre los azules de la casa, que pesan más, la letra también. */
+[data-paleta^='casa-'] {
+  --texto: color-mix(in srgb, var(--a-tinta) 91%, transparent);
+}
 
 .lienzo {
   width: min(100% - var(--margen) * 2, 1360px);

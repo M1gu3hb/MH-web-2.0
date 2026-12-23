@@ -3,6 +3,7 @@
 @layer sitio, properties, theme, base, components, utilities;
 @import './letras.css';
 @import './tokens.css';
+@import './casa.css';
 @import './piezas.css';
 @import './base.css' layer(sitio);
 @import './comun.css';

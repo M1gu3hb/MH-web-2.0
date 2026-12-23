@@ -1,20 +1,22 @@
 /**
  * Las dos marcas, con sus archivos originales y nunca mezcladas:
- *   · Morphiq, la empresa: el logo metálico (public/marca/morphiq-*-v4.svg).
+ *   · Morphiq, la empresa: el logo de metal azul y plata, tal cual está dibujado (public/marca). Es el mismo de día y de noche:
+ *     no se redibuja, no se aclara y no se le cambia un color.
  *   · MorphiqPOS, el producto: el ticket con la «m» de cristal (public/mpos/marca/, las del punto de venta).
- * Se montan las dos pinturas y el CSS enseña la del tema: al hacerse de noche no hay un cuadro con la equivocada.
  */
 import { LogoMorphiq } from '~/ui/logo';
 
-const MEDIDAS = { full: [1576, 494], stack: [1121, 900], icon: [494, 494], word: [1056, 278] };
+const ARTE = {
+  full: ['lockup-horizontal', 1100, 297],
+  stack: ['lockup-apilado', 720, 787],
+  icon: ['simbolo-v2-lg', 1000, 1011],
+};
 
 export function MarcaMorphiq({ forma = 'full', nombre = 'Morphiq', className = '', prioridad = false }) {
-  const [ancho, alto] = MEDIDAS[forma];
-  const comun = { width: ancho, height: alto, alt: '', decoding: prioridad ? 'sync' : 'async', draggable: false };
+  const [archivo, ancho, alto] = ARTE[forma];
   return (
     <span className={`marca marca--${forma} ${className}`} translate="no" role={nombre ? 'img' : undefined} aria-label={nombre || undefined} aria-hidden={nombre ? undefined : true}>
-      <img className="marca__dia" src={`/marca/morphiq-${forma}-v4.svg`} {...comun} />
-      <img className="marca__noche" src={`/marca/morphiq-${forma}-oscuro-v4.svg`} {...comun} loading="lazy" />
+      <img src={`/marca/${archivo}.webp`} width={ancho} height={alto} alt="" decoding={prioridad ? 'sync' : 'async'} loading={prioridad ? undefined : 'lazy'} draggable="false" />
     </span>
   );
 }

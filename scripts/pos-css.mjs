@@ -29,6 +29,17 @@ const T = await import(pathToFileURL(path.join(tmp, 't.mjs')).href);
 await build({ entryPoints: [path.join(pos, 'real/fondo/malla.ts')], outfile: path.join(tmp, 'm.mjs'), format: 'esm', bundle: true, logLevel: 'error', alias: { '~/tokens': path.join(pos, 'real/tokens.ts') } });
 const { ajustarColores, mallaCss } = await import(pathToFileURL(path.join(tmp, 'm.mjs')).href);
 const quietas = Object.entries(T.PALETAS).flatMap(([id, p]) => ['light', 'dark'].map((t) => `[data-theme='${t}'][data-paleta='${id}']{--a-malla-quieta:${mallaCss(ajustarColores(p[t], { intensidad: 0.74, saturacion: 1 }))}}`));
+// Los azules de la casa (src/lib/casa.js) salen de la misma máquina, en su propia hoja: el punto de venta no los conoce.
+const { CASA, TINTAS, FUERZA } = await import(pathToFileURL(path.join(raiz, 'src/lib/casa.js')).href);
+Object.assign(T.PALETAS, CASA);
+const reglas = (o, pre = '') => Object.entries(o).map(([k, v]) => `--a-${pre}${k}:${v}`).join(';');
+await writeFile(
+  path.join(raiz, 'src/estilos/casa.css'),
+  `/* Generado por scripts/pos-css.mjs desde src/lib/casa.js. No se edita a mano. */\n${['light', 'dark'].flatMap((t) => [
+    `[data-theme=${t}][data-paleta^='casa-']{${reglas(TINTAS[t])}}`,
+    ...Object.entries(CASA).map(([id, p]) => `[data-theme=${t}][data-paleta=${id}]{--a-papel:${p[t].papel};--a-acento:${p[t].acento};--a-acento-tinta:${p[t].acentoTinta};--a-sombra:${p[t].sombra};${reglas(T.materialPaleta(id, t), 'mat-')};--a-malla-quieta:${mallaCss(ajustarColores(p[t], { intensidad: FUERZA, saturacion: 1 }))}}`),
+  ]).join('\n')}\n`,
+);
 const linear = Object.entries(T.RESORTES).map(([k, r]) => {
   const d = T.resorteDura(r), n = 36, p = [];
   for (let i = 0; i <= n; i++) p.push(i === n ? '1' : T.resorteEn(r, (i / n) * d).toFixed(4));

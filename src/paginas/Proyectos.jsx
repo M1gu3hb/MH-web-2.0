@@ -117,7 +117,7 @@ export default function Proyectos() {
       <Seo title={TITLE} description={DESC} path={RUTAS.proyectos} grafo={grafo} />
 
       <Portadilla
-        paleta="uva"
+        paleta="casa-zafiro"
         migas={MIGAS}
         rotulo="Trabajo real"
         titulo="Negocios que ya están funcionando con esto."
@@ -131,7 +131,7 @@ export default function Proyectos() {
         }
       />
 
-      <Seccion paleta="cielo" className="todos-los-proyectos">
+      <Seccion paleta="casa-hielo" className="todos-los-proyectos">
         <Cinta />
         <div className="lienzo">
           {categorias.length > 2 && (

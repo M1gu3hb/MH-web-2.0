@@ -11,13 +11,6 @@
   width: auto;
   height: 100%;
 }
-.marca__noche,
-[data-theme='dark'] .marca__dia {
-  display: none;
-}
-[data-theme='dark'] .marca__noche {
-  display: block;
-}
 
 /* ── El menú ───────────────────────────────────────────────── */
 .nav {
@@ -39,6 +32,12 @@
   height: 68px;
   padding: 10px 10px 10px 22px;
   border-radius: 999px;
+}
+/* De día pasa por encima de hojas marino y del pie: con más cuerpo, el logo y las palabras se leen igual en todas partes. */
+[data-theme='light'] .nav__capsula {
+  background: rgb(255 255 255 / 0.76);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
 }
 .nav__marca {
   display: block;
@@ -159,6 +158,21 @@
 [data-theme='dark'] .boton-tema__luna {
   transform: none;
   opacity: 1;
+}
+
+/* ── El azul manda en lo que se toca ───────────────────────── */
+/* Fuera de MorphiqPOS, el botón principal y dónde estás en el menú van en el azul del logo. Dentro de un escenario, no. */
+[data-paleta^='casa-'] :is(.nav__pastilla, .filtros__puesto),
+[data-paleta^='casa-'] .a-boton[data-tono='primario']:not(.mpos *) {
+  color: #fff;
+  background: linear-gradient(180deg, #3b7bff, #1557ff 52%, #0c46e2);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 -1px 0 rgb(4 20 90 / 0.4), 0 1px 2px rgb(10 40 150 / 0.4), 0 calc(9px + var(--h, 0) * 4px) calc(20px + var(--h, 0) * 8px) -8px rgb(18 82 255 / 0.62);
+}
+[data-paleta^='casa-'] .nav__enlace > [data-aqui],
+[data-paleta^='casa-'] .nav__enlace[data-aqui] > span:not(.nav__pastilla),
+[data-paleta^='casa-'] .nav__enlace[data-aqui] > svg,
+[data-paleta^='casa-'] .filtros [aria-pressed='true'] {
+  color: #fff;
 }
 
 /* ── Una hoja que nace de su botón ─────────────────────────── */
@@ -343,6 +357,13 @@
   margin-inline: auto;
   padding: clamp(28px, 4.4vw, 72px) clamp(22px, 4.4vw, 72px) clamp(20px, 2.4vw, 34px);
   border-radius: clamp(32px, 4vw, 56px);
+}
+/* El pie es la casa a oscuras: marino con la luz azul del logo, igual de día que de noche. Lleva sus propios valores
+   (data-theme y data-paleta en la hoja), así que dentro de MorphiqPOS también es el de Morphiq. */
+.pie__hoja {
+  color: var(--a-tinta);
+  background: radial-gradient(60% 90% at 88% 0%, rgb(24 92 255 / 0.62), transparent), radial-gradient(46% 80% at 6% 112%, rgb(22 120 255 / 0.4), transparent), linear-gradient(180deg, #0a1638, #070e26);
+  box-shadow: inset 0 1px 0 rgb(190 216 255 / 0.24), inset 0 0 0 1px rgb(150 190 255 / 0.12);
 }
 .pie__alto {
   display: flex;

@@ -9,7 +9,7 @@ import { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight02Icon, ArrowUpRight01Icon, Mail01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
 
-import Simbolo from '../components/inicio/Simbolo';
+import LogoPortada from '../components/inicio/LogoPortada';
 import { Objeto } from '../components/producto/Objeto';
 import { useCerca } from '../components/producto/useVista';
 import { Boton, Cabeza, Cierre, Icono, Llega, MarcaMorphiq, MarcaPos, Pasos, Precio, Preguntas, RUTAS, Seccion, Titulo, contactoCon } from '../components/piezas';
@@ -47,9 +47,9 @@ const FRENTES = [
 function Portada() {
   const [antes, ven, medio, necesita] = HERO.claim;
   return (
-    <Seccion paleta="electrico" className="portada" id="inicio">
+    <Seccion paleta="casa-azul" className="portada" id="inicio">
       <div className="lienzo portada__lienzo">
-        <Simbolo />
+        <LogoPortada />
         <Titulo nivel="h1" talla="t1" className="portada__titulo" lineas={HERO.title.map((l) => l.text)} resalte={HERO.title[2].text} />
         <div className="portada__abajo">
           <Llega i={2} as="p" className="guia portada__frase">
@@ -140,7 +140,7 @@ export default function Inicio() {
       <Portada />
       <ElPos />
 
-      <Seccion paleta="cielo" id="que-necesitas">
+      <Seccion paleta="casa-hielo" id="que-necesitas">
         <div className="lienzo">
           <Cabeza reparto rotulo="Empieza por aquí" titulo="¿Qué necesita tu negocio?" resalte="tu negocio" entrada="Elige lo que más se parezca a tu situación. Cada camino lleva a una explicación completa, con precios." />
           <Soluciones />
@@ -150,7 +150,7 @@ export default function Inicio() {
         </div>
       </Seccion>
 
-      <Seccion paleta="uva">
+      <Seccion paleta="casa-zafiro">
         <div className="lienzo">
           <Cabeza ancha rotulo="Trabajo real" titulo="Negocios que ya funcionan con esto." resalte="ya funcionan" entrada="No son maquetas de portafolio. Están en línea y los puedes abrir." />
           <div className="proyectos proyectos--salto">
@@ -160,7 +160,7 @@ export default function Inicio() {
         </div>
       </Seccion>
 
-      <Seccion paleta="lima" id="precios">
+      <Seccion paleta="casa-cian" id="precios">
         <div className="lienzo">
           <Cabeza reparto rotulo="Precios" titulo="Los precios están publicados." resalte="publicados" entrada="Ninguna agencia te los enseña antes de la llamada. Aquí están, con lo que incluye cada uno y lo que lo encarece.">
             <p className="desde-chico">Desde <strong>$2,000</strong> MXN</p>
@@ -179,7 +179,7 @@ export default function Inicio() {
         </div>
       </Seccion>
 
-      <Seccion paleta="cielo">
+      <Seccion paleta="casa-hielo">
         <div className="lienzo">
           <header className="cabeza">
             <p className="rotulo cierre__rotulo"><span>Cómo trabajamos</span> <span>Cuatro pasos</span></p>
@@ -190,7 +190,7 @@ export default function Inicio() {
         </div>
       </Seccion>
 
-      <Seccion paleta="electrico" className="quienes">
+      <Seccion paleta="casa-azul" className="quienes">
         <div className="lienzo quienes__lienzo">
           <div className="quienes__marca">
             <MarcaMorphiq forma="stack" nombre="Morphiq" />
@@ -211,7 +211,7 @@ export default function Inicio() {
         </div>
       </Seccion>
 
-      <Seccion paleta="humo">
+      <Seccion paleta="casa-acero">
         <div className="lienzo lienzo--medio">
           <Cabeza titulo="Lo que todos preguntan primero." resalte="preguntan primero" />
           <Preguntas items={PREGUNTAS_INICIO} />

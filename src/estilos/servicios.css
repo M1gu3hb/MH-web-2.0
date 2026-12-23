@@ -119,57 +119,39 @@
   background: var(--f-malla);
   box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.55), 0 40px 60px -36px rgb(var(--f-sombra) / 0.65);
 }
-/* Los colores de cada hoja son las mallas del punto de venta (tokens.ts), quietas. */
-.frente[data-paleta-de='brasa'] {
-  --f-sombra: 120 40 60;
-  --f-malla: radial-gradient(70% 80% at 96% 4%, #ff9b3f, transparent), radial-gradient(80% 80% at 100% 100%, #ff4d92, transparent), radial-gradient(60% 70% at 30% 100%, #ffc3dc, transparent), #fff1e4;
-}
-.frente[data-paleta-de='electrico'] {
-  --f-sombra: 30 48 120;
-  --f-malla: radial-gradient(75% 85% at 92% 0%, #3f6dff, transparent), radial-gradient(80% 80% at 100% 100%, #7fd0ff, transparent), radial-gradient(60% 60% at 20% 100%, #dde8ff, transparent), #f4f8ff;
-}
-.frente[data-paleta-de='uva'] {
-  --f-sombra: 80 40 130;
-  --f-malla: radial-gradient(70% 80% at 8% 0%, #8b4fff, transparent), radial-gradient(80% 80% at 100% 8%, #e052d9, transparent), radial-gradient(70% 60% at 90% 100%, #ffbbe2, transparent), #f9f2ff;
-}
-.frente[data-paleta-de='humo'] {
-  --f-sombra: 110 60 30;
-  --f-malla: radial-gradient(75% 85% at 100% 0%, #ffb56d, transparent), radial-gradient(80% 70% at 80% 110%, #f26d3c, transparent), radial-gradient(60% 60% at 0% 90%, #f4e4d4, transparent), #fcf7f1;
-}
-.frente[data-paleta-de='lima'] {
-  --f-sombra: 80 90 60;
-  --f-malla: radial-gradient(75% 85% at 96% 0%, #cdf24a, transparent), radial-gradient(70% 70% at 100% 100%, #d9ccff, transparent), radial-gradient(60% 60% at 10% 100%, #ffe0ea, transparent), #f9fbf1;
-}
-.frente[data-paleta-de='cielo'] {
-  --f-sombra: 70 70 100;
-  --f-malla: radial-gradient(75% 85% at 94% 0%, #bcdfff, transparent), radial-gradient(80% 70% at 90% 105%, #ffd6be, transparent), radial-gradient(60% 60% at 10% 100%, #ffe8c2, transparent), #f9fbff;
-}
+/* Seis azules de la casa (src/lib/casa.js), a todo color y con la letra en blanco. La de facturación, clara, les da aire. */
 .frente {
-  --f-tinta: #15161c;
-  --f-suave: #15161cd6;
+  --f-tinta: #fff;
+  --f-suave: #ffffffe0;
+  --f-sombra: 10 40 130;
+}
+.frente[data-paleta-de='casa-cobalto'] {
+  --f-malla: radial-gradient(78% 84% at 100% 0%, #58a4ff, transparent), radial-gradient(80% 80% at 100% 100%, #0d6bf0, transparent), radial-gradient(70% 70% at 0% 100%, #0a2fb4, transparent), #1450ee;
+}
+.frente[data-paleta-de='casa-azul'] {
+  --f-malla: radial-gradient(80% 84% at 96% 0%, #2f78ff, transparent), radial-gradient(80% 70% at 100% 100%, #0a4fb8, transparent), radial-gradient(70% 70% at 0% 100%, #071a5e, transparent), #0c2f9c;
+}
+.frente[data-paleta-de='casa-zafiro'] {
+  --f-malla: radial-gradient(80% 84% at 10% 0%, #7f97ff, transparent), radial-gradient(80% 80% at 100% 10%, #3f74ff, transparent), radial-gradient(80% 70% at 60% 110%, #1a1f8c, transparent), #2c3fd0;
+}
+.frente[data-paleta-de='casa-acero'] {
+  --f-malla: radial-gradient(80% 86% at 100% 0%, #7196d8, transparent), radial-gradient(80% 70% at 90% 105%, #1746a8, transparent), radial-gradient(60% 60% at 0% 90%, #0d1a3c, transparent), #1d3568;
+}
+.frente[data-paleta-de='casa-cian'] {
+  --f-malla: radial-gradient(80% 86% at 98% 0%, #3dbcff, transparent), radial-gradient(70% 70% at 100% 100%, #1258dc, transparent), radial-gradient(60% 60% at 6% 100%, #08419c, transparent), #0a63cc;
+}
+.frente[data-paleta-de='casa-hielo'] {
+  --f-tinta: #0a1127;
+  --f-suave: #0a1127dc;
+  --f-malla: radial-gradient(80% 86% at 94% 0%, #79b8ff, transparent), radial-gradient(80% 70% at 100% 105%, #a9d8ff, transparent), radial-gradient(60% 60% at 8% 100%, #ffffff, transparent), #e4f0ff;
 }
 [data-theme='dark'] .frente {
-  --f-tinta: #fbf3ea;
-  --f-suave: #fbf3eacc;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 40px 60px -36px #000;
+  box-shadow: inset 0 1px 0 rgb(190 216 255 / 0.26), 0 40px 60px -36px #000;
 }
-[data-theme='dark'] .frente[data-paleta-de='brasa'] {
-  --f-malla: radial-gradient(70% 80% at 96% 4%, #c4520f, transparent), radial-gradient(80% 80% at 100% 100%, #7c1942, transparent), #190f0b;
-}
-[data-theme='dark'] .frente[data-paleta-de='electrico'] {
-  --f-malla: radial-gradient(75% 85% at 92% 0%, #1a2f72, transparent), radial-gradient(80% 80% at 100% 100%, #532610, transparent), #14110f;
-}
-[data-theme='dark'] .frente[data-paleta-de='uva'] {
-  --f-malla: radial-gradient(70% 80% at 8% 0%, #3d2180, transparent), radial-gradient(80% 80% at 100% 8%, #6e1c62, transparent), radial-gradient(60% 60% at 90% 100%, #5c2810, transparent), #15100f;
-}
-[data-theme='dark'] .frente[data-paleta-de='humo'] {
-  --f-malla: radial-gradient(75% 85% at 100% 0%, #8e420f, transparent), radial-gradient(80% 70% at 80% 110%, #60300e, transparent), #14100d;
-}
-[data-theme='dark'] .frente[data-paleta-de='lima'] {
-  --f-malla: radial-gradient(75% 85% at 96% 0%, #4c5a16, transparent), radial-gradient(70% 70% at 100% 100%, #5a2f14, transparent), #13120d;
-}
-[data-theme='dark'] .frente[data-paleta-de='cielo'] {
-  --f-malla: radial-gradient(75% 85% at 94% 0%, #223a58, transparent), radial-gradient(80% 70% at 90% 105%, #6e311a, transparent), #16120f;
+[data-theme='dark'] .frente[data-paleta-de='casa-hielo'] {
+  --f-tinta: #eef4ff;
+  --f-suave: #eef4ffd6;
+  --f-malla: radial-gradient(80% 86% at 94% 0%, #2f6fc4, transparent), radial-gradient(80% 70% at 100% 105%, #16409a, transparent), #0c1f4c;
 }
 .frente__liga {
   position: absolute;
@@ -180,7 +162,7 @@
 .frente__objeto {
   position: absolute;
   right: 2.5%;
-  bottom: calc(46% + 6px);
+  bottom: calc(46% + 22px);
   width: min(58%, 380px);
   transform-origin: 50% 90%;
   transition: transform var(--a-resorte-vivo-ms) var(--a-resorte-vivo);
@@ -259,8 +241,8 @@
   /* En la hoja angosta el título ocupa casi todo el ancho: el objeto se sube y asoma. */
   .frente:is(:nth-child(4n + 2), :nth-child(4n + 3)) .frente__objeto {
     bottom: auto;
-    top: -7%;
-    width: min(56%, 310px);
+    top: -10%;
+    width: min(54%, 290px);
   }
 }
 @media (max-width: 859px) {
@@ -396,7 +378,7 @@
   box-shadow: 0 8px 16px -8px rgb(var(--a-sombra) / 0.6);
 }
 [data-theme='dark'] .d-interruptor__puesto {
-  background: #5a473b;
+  background: color-mix(in oklab, var(--a-solido), var(--a-tinta) 9%);
 }
 .d-sitio__mesa {
   display: grid;
@@ -592,7 +574,7 @@
   padding: clamp(12px, 1.3vw, 20px);
   border-radius: 22px;
   color: #fff;
-  background: linear-gradient(150deg, #8b4fff, #e052d9);
+  background: linear-gradient(150deg, #0f3fd6, #2f7dff);
   box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.4), 0 26px 30px -16px rgb(var(--a-sombra) / 0.75);
 }
 .d-cliente em {
@@ -623,7 +605,7 @@
   box-shadow: var(--a-sombra-tarjeta);
 }
 [data-theme='dark'] .d-mensaje__globo {
-  background: #3a2c24;
+  background: color-mix(in oklab, var(--a-solido), var(--a-tinta) 9%);
 }
 .d-mensaje__de {
   display: flex;
@@ -686,7 +668,7 @@
 }
 [data-theme='dark'] .d-trasto,
 [data-theme='dark'] .d-app {
-  background: #3a2c24;
+  background: color-mix(in oklab, var(--a-solido), var(--a-tinta) 9%);
 }
 .d-trasto b {
   margin-top: clamp(14px, 2vw, 30px);
@@ -786,7 +768,7 @@
   box-shadow: var(--a-sombra-flotante);
 }
 [data-theme='dark'] .d-cfdi {
-  background: #3a2c24;
+  background: color-mix(in oklab, var(--a-solido), var(--a-tinta) 9%);
 }
 .d-cfdi__cabeza {
   font-weight: 480;

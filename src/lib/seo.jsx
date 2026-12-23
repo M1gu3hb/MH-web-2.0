@@ -21,7 +21,7 @@ import { useEffect } from 'react';
 import { DOMINIO } from '../config/rutas';
 
 const MARCA = 'data-seo';
-const IMAGEN_POR_DEFECTO = `${DOMINIO}/og-morphiq-v2.jpg`;
+const IMAGEN_POR_DEFECTO = `${DOMINIO}/og-morphiq-v3.jpg`;
 
 function fijarMeta(selector, attrs) {
   let nodo = document.head.querySelector(selector);

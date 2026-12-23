@@ -192,7 +192,7 @@
 }
 .datos-pos dd {
   align-self: start;
-  color: var(--a-tinta-suave);
+  color: var(--texto);
   line-height: 1.3;
   margin-top: 3px;
 }
