@@ -1,5 +1,7 @@
 # CONTENT — inventario de copy y datos
 
+> **De antes del rediseño de diciembre de 2026.** Se guarda como historia; lo vigente está en [REDISENO-MORPHIQPOS.md](./REDISENO-MORPHIQPOS.md).
+
 Todo el texto que ve el visitante, dónde vive y quién lo controla. Necesario para
 el rediseño porque **el copy está partido entre `data.js` y JSX incrustado**.
 

@@ -107,6 +107,7 @@ export default function Contacto() {
   const enviar = (canal) => {
     if (!completo) {
       setTocado(true);
+      document.getElementById(datos.nombre.trim().length < 2 ? 'nombre' : 'mensaje')?.focus();
       return;
     }
     try {

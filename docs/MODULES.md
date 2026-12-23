@@ -1,5 +1,7 @@
 # MODULES — componentes, estado y contratos
 
+> **De antes del rediseño de diciembre de 2026.** Se guarda como historia; lo vigente está en [REDISENO-MORPHIQPOS.md](./REDISENO-MORPHIQPOS.md).
+
 Referencia técnica de cada módulo React: qué recibe, qué guarda, qué efectos
 dispara y de qué depende. Consultar antes de modificar cualquier componente.
 

@@ -1,5 +1,7 @@
 # DESIGN SYSTEM — estado actual
 
+> **De antes del rediseño de diciembre de 2026.** Se guarda como historia; lo vigente está en [REDISENO-MORPHIQPOS.md](./REDISENO-MORPHIQPOS.md).
+
 Inventario de todo lo visual que hoy existe en `src/styles.css` (3 152 líneas).
 Lo que está bien, lo que está implícito y lo que hay que formalizar antes del
 rediseño.

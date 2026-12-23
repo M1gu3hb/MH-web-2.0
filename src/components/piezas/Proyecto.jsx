@@ -26,13 +26,16 @@ export function Muestra({ proyecto, pronto = false, alt }) {
 export function Proyecto({ proyecto, i = 0, grande = false, nivel: N = 'h3' }) {
   return (
     <Llega as="article" i={i} className={`proyecto ${grande ? 'proyecto--grande' : ''}`}>
-      <Link to={rutaProyecto(proyecto.slug)}>
+      <div className="proyecto__caja">
         <Muestra proyecto={proyecto} />
         <div className="proyecto__texto">
           <p className="proyecto__industria">{proyecto.industria}</p>
           <N className="proyecto__nombre">
-            {proyecto.nombre}
-            <span className="proyecto__ver"><span>Ver el caso</span> <Icono i={ArrowUpRight01Icon} t={22} trazo={1.4} /></span>
+            {/* El enlace cubre la tarjeta entera desde aquí: adentro de la pantalla puede haber otros. */}
+            <Link to={rutaProyecto(proyecto.slug)} className="proyecto__enlace">
+              {proyecto.nombre}
+              <span className="proyecto__ver"><span>Ver el caso</span> <Icono i={ArrowUpRight01Icon} t={22} trazo={1.4} /></span>
+            </Link>
           </N>
           <p className="proyecto__tipo">{proyecto.tipo}</p>
           <p className="proyecto__resumen">{proyecto.resumen}</p>
@@ -41,7 +44,7 @@ export function Proyecto({ proyecto, i = 0, grande = false, nivel: N = 'h3' }) {
             {proyecto.etiquetas.slice(0, grande ? 4 : 3).map((e) => <li key={e}>{e}</li>)}
           </ul>
         </div>
-      </Link>
+      </div>
     </Llega>
   );
 }

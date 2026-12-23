@@ -1,5 +1,7 @@
 # CHANGELOG — rediseño v3
 
+> **De antes del rediseño de diciembre de 2026.** Se guarda como historia; lo vigente está en [REDISENO-MORPHIQPOS.md](./REDISENO-MORPHIQPOS.md).
+
 **Publicado en producción** el 5 de agosto de 2026 en
 `https://www.mh-astral-systems.com` (commit `50dd1dc`).
 

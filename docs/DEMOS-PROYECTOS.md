@@ -1,20 +1,23 @@
 # Demostraciones de proyecto
 
 Cada proyecto del portafolio lleva una escena animada que lo enseña usándose.
-Se monta encima de la maqueta horneada, en la tarjeta (índice, home,
-relacionados) y en la cabecera de su ficha.
+Se monta encima de su imagen, en la tarjeta (índice, inicio, relacionados) y en
+la cabecera de su ficha. El marco, el cursor y el rótulo son de la casa; lo de
+adentro conserva los colores y la marca de cada cliente.
 
 ## Dónde vive
 
 | Archivo | Qué es |
 | --- | --- |
 | `src/components/proyectos/index.jsx` | `DemoProyecto` y el mapa `slug → [grupo, componente]` |
+| `src/components/proyectos/nucleo.jsx` | El guion, el cursor y las cifras |
 | `src/components/proyectos/base.jsx` + `base.css` | El andamio: `guion`, `useEscena`, `Marco`, el rótulo y las piezas compartidas |
 | `src/components/proyectos/jch.jsx` | El recinto: sitio, CRM, portal del cliente, estudio 3D, baile |
 | `src/components/proyectos/web.jsx` | Los sitios: Vero, The Best Moment, Fiesta Total, enlaces, TheXaviMTZ, académico |
-| `src/components/proyectos/producto.jsx` | Productos y cajas: GLYPHOS, Confetti, Berlín, GESTECH, Photo Booth, NFC, Morphiq UI, MorphiqPOS |
+| `src/components/proyectos/producto.jsx` | Productos y cajas: GLYPHOS, Confetti, Berlín, GESTECH, Photo Booth, NFC, Morphiq UI |
+| `src/components/proyectos/pos.jsx` | MorphiqPOS: el sistema de verdad, no una ilustración |
 
-Los tres grupos son tres trozos de JS y CSS que se piden por separado. Una
+Los grupos son trozos de JS y CSS que se piden por separado. Una
 ficha descarga solo el suyo.
 
 ## Las reglas de una escena

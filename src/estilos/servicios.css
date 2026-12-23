@@ -248,26 +248,19 @@
     grid-template-columns: repeat(12, minmax(0, 1fr));
     row-gap: clamp(60px, 6vw, 96px);
   }
-  .frente:nth-child(1),
-  .frente:nth-child(4) {
+  .frente:nth-child(4n + 1),
+  .frente:nth-child(4n + 4) {
     grid-column: span 7;
   }
-  .frente:nth-child(2),
-  .frente:nth-child(3) {
+  .frente:nth-child(4n + 2),
+  .frente:nth-child(4n + 3) {
     grid-column: span 5;
   }
-  /* Restaurantes es la solución entera: va a todo lo ancho. */
-  .frente:nth-child(5) {
-    grid-column: 1 / -1;
-    min-height: clamp(380px, 31vw, 500px);
-  }
-  .frente:nth-child(5) .frente__objeto {
-    right: 6%;
-    bottom: 7%;
-    width: min(42%, 500px);
-  }
-  .frente:nth-child(6) {
-    grid-column: 3 / -3;
+  /* En la hoja angosta el título ocupa casi todo el ancho: el objeto se sube y asoma. */
+  .frente:is(:nth-child(4n + 2), :nth-child(4n + 3)) .frente__objeto {
+    bottom: auto;
+    top: -7%;
+    width: min(56%, 310px);
   }
 }
 @media (max-width: 859px) {

@@ -1,5 +1,7 @@
 # Investigación para el rediseño de Morphiq
 
+> **De antes del rediseño de diciembre de 2026.** Se guarda como historia; lo vigente está en [REDISENO-MORPHIQPOS.md](./REDISENO-MORPHIQPOS.md).
+
 > Documento de trabajo del rediseño multipágina. Recoge qué se miró, qué se
 > aprendió y qué decisiones salieron de ahí. No es un informe para el
 > cliente: es la memoria de por qué el sitio está hecho como está.

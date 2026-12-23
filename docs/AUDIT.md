@@ -1,5 +1,7 @@
 # AUDIT — hallazgos con severidad
 
+> **De antes del rediseño de diciembre de 2026.** Se guarda como historia; lo vigente está en [REDISENO-MORPHIQPOS.md](./REDISENO-MORPHIQPOS.md).
+
 Auditoría del estado actual: rendimiento, accesibilidad, SEO, UX/conversión,
 código e infraestructura. Cada hallazgo tiene ID, evidencia verificable y
 arreglo concreto.

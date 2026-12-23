@@ -1,5 +1,7 @@
 # PROJECT — MH Web 2.0
 
+> **De antes del rediseño de diciembre de 2026.** Se guarda como historia; lo vigente está en [REDISENO-MORPHIQPOS.md](./REDISENO-MORPHIQPOS.md).
+
 ## 1. Qué es
 
 Sitio insignia de **MH Astral Systems**, un estudio de diseño y software

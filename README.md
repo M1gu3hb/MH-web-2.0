@@ -6,26 +6,21 @@ software a la medida para negocios.
 
 En producción: [www.morphiq.com.mx](https://www.morphiq.com.mx/)
 
-## Experiencia
+## Cómo es
 
-- Dirección visual propia en tema oscuro, con azul eléctrico y plata sobre tinta.
-- Símbolo de marca en 3D por capas, con reacciones al clic y sin depender del ratón.
-- Consola de capacidades para web, POS, CRM, datos y automatización.
-- Casos reales enlazados a su sitio en vivo cuando lo tienen, sin testimonios ni métricas inventadas.
-- Loader funcional que espera tipografías, logo y carga del documento.
-- Movimiento de interfaz con Motion y scroll suave con Lenis, con freno propio
-  para que un deslizamiento fuerte no se salte las secciones animadas.
-- Navegación accesible y alternativa completa para `prefers-reduced-motion`.
-- CTA directo a WhatsApp.
+- El mismo diseño que MorphiqPOS: malla de color viva, cristal, cifras enormes y delgadas y objetos en 3D.
+- De día por omisión, con botón de noche.
+- El punto de venta que se ve es el de verdad, hecho con su propio código (`src/pos/`).
+- El texto se pinta primero; el 3D llega después y tiene imagen de respaldo.
+- Con «reducir movimiento» todo se entiende igual.
+- Contacto por WhatsApp y por correo.
 
 ## Stack
 
-- React 18 + Vite 6
-- Three.js, React Three Fiber y Drei (escena 3D pesada, hoy en pausa)
-- Motion + Lenis
-- Lucide React
-- CSS nativo responsive
-- Manrope, Syne y Exo 2 servidas localmente con Fontsource
+- React 19 + Vite 6 + React Router 7
+- Motion y three.js
+- Hugeicons, Geist y Geist Mono (servidas desde el propio sitio)
+- CSS propio. Lo del punto de venta se genera con `scripts/pos-css.mjs`
 
 ## Desarrollo
 
@@ -56,28 +51,13 @@ Lo que está montado y conviene no romper sin querer:
 | JSON-LD | `index.html` | Un solo `@graph`: Organization, Person, WebSite, WebPage, 5 Service, OfferCatalog y FAQPage |
 | Nombres | `index.html` | `name` es Morphiq; `alternateName`, Astral Morphiq Systems. Igual en Organization, WebSite y `og:site_name` |
 | Favicon | `public/favicon*` | Cuadrados 1:1 sacados del símbolo del hero. Google descarta el favicon que no lo es |
-| Imagen social | `public/og-morphiq.jpg` | 1200×630 |
+| Imagen social | `public/og-morphiq-v2.jpg` | 1200×630 |
 | `<noscript>` | `index.html` | Red de seguridad para rastreadores que no ejecutan JavaScript |
 | `noindex` en `*.vercel.app` | `vercel.json` | Evita que la copia de Vercel compita con el dominio real |
 
 ## Documentación
 
-El mapeo completo del repositorio, la auditoría y el plan de rediseño están en
-[`docs/`](./docs/INDEX.md):
-
-| Documento | Contenido |
-| --- | --- |
-| [INDEX](./docs/INDEX.md) | Índice de toda la documentación |
-| [PROJECT](./docs/PROJECT.md) | Producto, audiencia, objetivos, stack, decisiones |
-| [FILEMAP](./docs/FILEMAP.md) | Inventario archivo por archivo y grafo de importaciones |
-| [MODULES](./docs/MODULES.md) | Componentes: props, estado, efectos, accesibilidad, coste |
-| [DESIGN-SYSTEM](./docs/DESIGN-SYSTEM.md) | Tokens, tipografía, color, movimiento, deuda visual |
-| [CONTENT](./docs/CONTENT.md) | Inventario de copy, voz y tono, huecos de conversión |
-| [VERCEL](./docs/VERCEL.md) | Proyectos, dominios, caché, cabeceras, hallazgos de infraestructura |
-| [AUDIT](./docs/AUDIT.md) | 50 hallazgos con severidad, evidencia y arreglo |
-| [REDESIGN](./docs/REDESIGN.md) | Propuesta de rediseño y sistema nuevo |
-| [ROADMAP](./docs/ROADMAP.md) | Ejecución por fases con criterios de aceptación |
-| [CHANGELOG-REDESIGN](./docs/CHANGELOG-REDESIGN.md) | Qué cambió en el rediseño v3 y cómo volver atrás |
+Empieza por [docs/REDISENO-MORPHIQPOS.md](./docs/REDISENO-MORPHIQPOS.md). El resto está en el [índice](./docs/INDEX.md).
 
 ## Contacto
 

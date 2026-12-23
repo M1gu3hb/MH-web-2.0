@@ -1,5 +1,7 @@
 # ROADMAP — plan de ejecución
 
+> **De antes del rediseño de diciembre de 2026.** Se guarda como historia; lo vigente está en [REDISENO-MORPHIQPOS.md](./REDISENO-MORPHIQPOS.md).
+
 Orden de trabajo con criterios de aceptación. Cada fase deja el sitio en estado
 publicable: nada queda a medias entre fases.
 

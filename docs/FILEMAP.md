@@ -1,5 +1,7 @@
 # FILEMAP — inventario archivo por archivo
 
+> **De antes del rediseño de diciembre de 2026.** Se guarda como historia; lo vigente está en [REDISENO-MORPHIQPOS.md](./REDISENO-MORPHIQPOS.md).
+
 Todo lo que existe en el repositorio (excluyendo `node_modules`, `.git`, `dist`).
 **23 archivos versionados. 4 519 líneas de código propio.**
 

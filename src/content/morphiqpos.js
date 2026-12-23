@@ -120,10 +120,7 @@ export const POS_DIA = [
 
 /* ------------------------------------------------------------
    Giros — un sistema, muchos negocios
-   ------------------------------------------------------------
-   `arte` es el dibujo ASCII de cada giro. Son cinco renglones del mismo
-   ancho (11 caracteres) y solo ASCII puro, para que la monoespaciada los
-   alinee igual en cualquier aparato. */
+   ------------------------------------------------------------ */
 
 export const POS_GIROS = [
   {
@@ -133,7 +130,6 @@ export const POS_GIROS = [
     cuerpo:
       'El más completo. Del mapa de mesas al cierre del día, con el menú que el comensal abre desde su teléfono.',
     modulos: ['Mapa de mesas', 'Comandas a cocina', 'Menú con QR', 'Propinas', 'Recetas e insumos', 'Para llevar'],
-    arte: ['   _____   ', '  /     \\  ', ' (  o o  ) ', '  \\_____/  ', ' ====+==== '],
   },
   {
     id: 'cafeteria',
@@ -142,7 +138,6 @@ export const POS_GIROS = [
     cuerpo:
       'Cobras primero y preparas después. La fila de la barra se ve en pantalla con el nombre de cada cliente.',
     modulos: ['Fila de barra', 'Opciones por bebida', 'Combos', 'Clientes frecuentes', 'Insumos por receta', 'Corte por turno'],
-    arte: ['   ) ) )   ', '  ._____.  ', '  |     |) ', '  |_____|  ', ' ========= '],
   },
   {
     id: 'tienda',
@@ -151,7 +146,6 @@ export const POS_GIROS = [
     cuerpo:
       'Escaneas y cobras. El inventario baja solo, el mayoreo se aplica por volumen y el fiado lleva su cuenta.',
     modulos: ['Lector de códigos', 'Venta por peso', 'Mayoreo', 'Fiado por cliente', 'Conteo físico', 'Compras por caja'],
-    arte: [' ||| | ||| ', ' ||| | ||| ', ' ||| | ||| ', ' ||| | ||| ', ' 7 50104 3 '],
   },
   {
     id: 'ferreteria',
@@ -160,7 +154,6 @@ export const POS_GIROS = [
     cuerpo:
       'Cable por metro, lámina por corte, tornillo por kilo. Cotizas, apartas y le llevas la cuenta a cada obra.',
     modulos: ['Corte por medida', 'Cotizaciones', 'Crédito a clientes', 'Cuentas por obra', 'Mínimos de stock', 'Proveedores'],
-    arte: ['    ___    ', '   /   \\=  ', '   \\___/   ', '    | |    ', '    |_|    '],
   },
   {
     id: 'estetica',
@@ -169,7 +162,6 @@ export const POS_GIROS = [
     cuerpo:
       'La agenda por persona y por silla, la cita que se cobra al terminar y la comisión de cada quien al cierre.',
     modulos: ['Agenda por empleado', 'Citas y servicios', 'Comisiones', 'Ficha del cliente', 'Productos en venta', 'Propina al prestador'],
-    arte: ['  o     o  ', '   \\   /   ', '    \\ /    ', '    / \\    ', '   8   8   '],
   },
 ];
 
@@ -247,26 +239,26 @@ export const POS_CONEXION = {
 /* ------------------------------------------------------------
    100 % personalizado
    ------------------------------------------------------------
-   Los ocho estilos existen de verdad en el sistema, con estos nombres. */
+   Cada estilo es una combinación de ajustes que existen en el punto de venta (components/producto/estilos.js). */
 
 export const POS_ESTILOS = [
-  { id: 'morphiq', nombre: 'Morphiq', radio: 14, fuente: 'cuerpo', superficie: 'solida' },
-  { id: 'cristal', nombre: 'Cristal', radio: 22, fuente: 'cuerpo', superficie: 'vidrio' },
-  { id: 'relieve', nombre: 'Relieve', radio: 18, fuente: 'cuerpo', superficie: 'relieve' },
-  { id: 'taller', nombre: 'Taller', radio: 6, fuente: 'cuerpo', superficie: 'solida' },
-  { id: 'bloque', nombre: 'Bloque', radio: 0, fuente: 'display', superficie: 'bloque' },
-  { id: 'terminal', nombre: 'Terminal', radio: 2, fuente: 'mono', superficie: 'linea' },
-  { id: 'papel', nombre: 'Papel', radio: 10, fuente: 'cuerpo', superficie: 'papel' },
-  { id: 'noche', nombre: 'Noche', radio: 16, fuente: 'cuerpo', superficie: 'noche' },
+  { id: 'morphiq', nombre: 'Morphiq' },
+  { id: 'cristal', nombre: 'Cristal' },
+  { id: 'relieve', nombre: 'Relieve' },
+  { id: 'taller', nombre: 'Taller' },
+  { id: 'bloque', nombre: 'Bloque' },
+  { id: 'terminal', nombre: 'Terminal' },
+  { id: 'papel', nombre: 'Papel' },
+  { id: 'noche', nombre: 'Noche' },
 ];
 
 export const POS_COLORES = [
-  { id: 'azul', nombre: 'Azul', valor: '#0a66ff' },
-  { id: 'terracota', nombre: 'Terracota', valor: '#d2552c' },
-  { id: 'verde', nombre: 'Verde', valor: '#1f9d63' },
-  { id: 'ambar', nombre: 'Ámbar', valor: '#e0a021' },
-  { id: 'rosa', nombre: 'Rosa', valor: '#e0457b' },
-  { id: 'violeta', nombre: 'Violeta', valor: '#7a5cff' },
+  { id: 'azul', nombre: 'Azul' },
+  { id: 'terracota', nombre: 'Terracota' },
+  { id: 'verde', nombre: 'Verde' },
+  { id: 'ambar', nombre: 'Ámbar' },
+  { id: 'rosa', nombre: 'Rosa' },
+  { id: 'violeta', nombre: 'Violeta' },
 ];
 
 export const POS_PERSONALIZA = {
@@ -371,18 +363,3 @@ export const POS_INICIO = {
   puntos: ['Para cualquier tipo de negocio', 'Control de inventario y caja', '100 % personalizado'],
 };
 
-/* ------------------------------------------------------------
-   El nombre, en caracteres
-   ------------------------------------------------------------
-   Generado con figlet (fuente «slant») y guardado como lista de renglones
-   para no pelearse con las barras invertidas dentro de una plantilla. Todos
-   los renglones miden lo mismo. */
-
-export const POS_ROTULO = [
-  "    __  ___                 __    _       ____  ____  _____",
-  "   /  |/  /___  _________  / /_  (_)___ _/ __ \\/ __ \\/ ___/",
-  "  / /|_/ / __ \\/ ___/ __ \\/ __ \\/ / __ `/ /_/ / / / /\\__ \\ ",
-  " / /  / / /_/ / /  / /_/ / / / / / /_/ / ____/ /_/ /___/ / ",
-  "/_/  /_/\\____/_/  / .___/_/ /_/_/\\__, /_/    \\____//____/  ",
-  "                 /_/               /_/                     "
-];

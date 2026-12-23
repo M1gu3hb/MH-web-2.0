@@ -1,5 +1,7 @@
 # REDESIGN — propuesta de rediseño
 
+> **De antes del rediseño de diciembre de 2026.** Se guarda como historia; lo vigente está en [REDISENO-MORPHIQPOS.md](./REDISENO-MORPHIQPOS.md).
+
 Basado en el mapeo de `FILEMAP.md`, `MODULES.md`, `DESIGN-SYSTEM.md`,
 `CONTENT.md`, `AUDIT.md` y `VERCEL.md`.
 

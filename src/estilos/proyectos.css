@@ -39,9 +39,8 @@
   z-index: 1;
   display: block;
 }
-.proyecto > a {
-  display: block;
-  color: inherit;
+.proyecto__caja {
+  position: relative;
 }
 .proyecto__texto {
   padding: clamp(18px, 1.8vw, 28px) clamp(6px, 0.75vw, 11px) 0;
@@ -51,11 +50,20 @@
   font-size: 0.875rem;
   color: var(--texto);
 }
-.proyecto__nombre {
+.proyecto__enlace {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
+  color: inherit;
+}
+.proyecto__enlace::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+.proyecto__nombre {
   margin-top: 6px;
   font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.75rem);
   font-weight: 290;
@@ -102,20 +110,20 @@
   margin-inline: 0.55em;
 }
 @media (hover: hover) {
-  .proyecto > a:hover .muestra {
+  .proyecto__caja:hover .muestra {
     transform: translateY(-7px) scale(1.008);
   }
-  .proyecto > a:hover .proyecto__ver svg {
+  .proyecto__caja:hover .proyecto__ver svg {
     transform: translate(4px, -4px);
   }
 }
-.proyecto > a:active .muestra {
+.proyecto__caja:active .muestra {
   transform: scale(0.988);
 }
-.proyecto > a:focus-visible {
+.proyecto__enlace:focus-visible {
   outline: 0;
 }
-.proyecto > a:focus-visible .muestra {
+.proyecto__caja:has(a:focus-visible) .muestra {
   outline: 3px solid var(--a-tinta);
   outline-offset: 4px;
 }
@@ -145,6 +153,22 @@
   }
   .proyectos--salto > :nth-child(4n + 3) {
     grid-column: span 5;
+  }
+  /* El que se queda solo va a lo largo: su texto de un lado y la pantalla del otro. */
+  .proyectos--salto > :nth-child(4n + 3):last-child {
+    grid-column: 1 / -1;
+  }
+  .proyectos--salto > :nth-child(4n + 3):last-child > .proyecto__caja {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    align-items: end;
+    gap: clamp(28px, 4vw, 72px);
+  }
+  .proyectos--salto > :nth-child(4n + 3):last-child .muestra {
+    order: 2;
+  }
+  .proyectos--salto > :nth-child(4n + 3):last-child .proyecto__texto {
+    padding: 0 0 clamp(6px, 0.75vw, 11px);
   }
   .proyectos--salto > :nth-child(4n + 4) {
     grid-column: span 7;
@@ -177,7 +201,7 @@
   }
 }
 @media (min-width: 1100px) {
-  .proyectos--indice > :nth-child(5n + 1) > a {
+  .proyectos--indice > :nth-child(5n + 1) > .proyecto__caja {
     display: grid;
     grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
     gap: clamp(20px, 2.6vw, 48px);

@@ -218,3 +218,8 @@
   container: escena / inline-size;
   overflow: visible;
 }
+
+/* Sin movimiento, la cifra se escribe de corrido y perdía el alto que le da su contador: el renglón de abajo se le encimaba. */
+[data-movimiento='calma'] .mpos .a-cifra-entero {
+  line-height: 1.32;
+}

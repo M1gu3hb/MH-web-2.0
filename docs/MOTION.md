@@ -1,5 +1,7 @@
 # Sistema de movimiento de Morphiq — v2
 
+> **De antes del rediseño de diciembre de 2026.** Se guarda como historia; lo vigente está en [REDISENO-MORPHIQPOS.md](./REDISENO-MORPHIQPOS.md).
+
 **El sitio responde, revela y narra.**
 
 La primera versión de este documento decía «el sitio responde, no baila», y
