@@ -36,12 +36,12 @@ const quieto = () => document.documentElement.getAttribute('data-movimiento') ==
 const conQue = (t) => (t > 1000 ? Math.ceil(t / 500) * 500 : Math.ceil((t + 1) / 100) * 100);
 
 /** La venta en curso. Vive fuera de la pantalla para que cambiarla de aspecto no la borre. */
-export function useVenta() {
+export function useVenta(productos = PLATILLOS) {
   const [cuenta, setCuenta] = useState({});
   const [pago, setPago] = useState('efectivo');
   const [ticket, setTicket] = useState(null);
   const folio = useRef(128);
-  const lineas = useMemo(() => PLATILLOS.filter((p) => cuenta[p.id]).map((p) => ({ ...p, n: cuenta[p.id], total: p.precio * cuenta[p.id] })), [cuenta]);
+  const lineas = useMemo(() => productos.filter((p) => cuenta[p.id]).map((p) => ({ ...p, n: cuenta[p.id], total: p.precio * cuenta[p.id] })), [productos, cuenta]);
   const total = lineas.reduce((t, l) => t + l.total, 0);
   const piezas = lineas.reduce((t, l) => t + l.n, 0);
   const mover = useCallback(
@@ -62,7 +62,7 @@ export function useVenta() {
     setTicket(null);
     setCuenta({});
   }, []);
-  return { cuenta, lineas, total, piezas, pago, setPago, mover, ticket, cerrar, nueva, recibido: conQue(total) };
+  return { productos, cuenta, lineas, total, piezas, pago, setPago, mover, ticket, cerrar, nueva, recibido: conQue(total) };
 }
 
 /** La venta que enseña el papel antes de que alguien venda algo. */
@@ -90,8 +90,8 @@ export function partesDe(t, nombre) {
   ];
 }
 
-export default function CajaPropia({ nombre, venta }) {
-  const { cuenta, lineas, total, piezas, pago, setPago, mover, ticket, cerrar, nueva, recibido } = venta;
+export default function CajaPropia({ nombre, venta, nota = 'Caja 1 · 13:41' }) {
+  const { productos, cuenta, lineas, total, piezas, pago, setPago, mover, ticket, cerrar, nueva, recibido } = venta;
   const { fase, correr, reiniciar } = useGuion();
   const [contar, setContar] = useState(false);
   const impresora = useImpresora(impresoraSimulada);
@@ -129,12 +129,12 @@ export default function CajaPropia({ nombre, venta }) {
   return (
     <div className="cp" data-abre={ticket || cobrando ? '' : undefined}>
       <Suelta i={0} className="cp-cabeza">
-        <p className="a-etiqueta">Caja 1 · 13:41</p>
+        <p className="a-etiqueta">{nota}</p>
         <h3 style={{ '--largo': Math.max(8, nombre.length) }}>{nombre}</h3>
       </Suelta>
 
       <div className="cp-carta" role="group" aria-label="Productos" inert={ticket || cobrando ? true : undefined}>
-        {PLATILLOS.map((p, i) => {
+        {productos.map((p, i) => {
           const n = cuenta[p.id] ?? 0;
           return (
             <Tarjeta key={p.id} i={i + 1} talla="ficha" className="cp-ficha" silueta={false}>

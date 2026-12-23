@@ -108,7 +108,13 @@
   }
   .planes--dos .plan {
     height: 100%;
-    align-content: space-between;
+    grid-template-rows: auto 1fr auto;
+  }
+  .planes--dos .plan__cuerpo {
+    align-content: start;
+  }
+  .planes--dos:has(> :nth-child(2)[data-destacado]) {
+    grid-template-columns: 5fr 7fr;
   }
   /* El plan a lo largo: el precio de un lado y lo que trae del otro. */
   .plan--larga {

@@ -32,6 +32,7 @@
 /* ── Secciones ─────────────────────────────────────────────── */
 .seccion {
   position: relative;
+  overflow-x: clip;
   padding-block: calc(var(--aire) / 2);
 }
 .seccion:last-of-type {
@@ -332,6 +333,10 @@ html[data-tema-cambia]::view-transition-new(root) {
 }
 [data-theme='dark'] .objeto__noche {
   display: block;
+}
+
+.acciones--pie {
+  margin-top: clamp(36px, 4.6vw, 72px);
 }
 
 /* ── Preguntas ─────────────────────────────────────────────── */

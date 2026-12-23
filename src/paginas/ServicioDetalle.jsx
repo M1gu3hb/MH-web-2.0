@@ -1,397 +1,196 @@
 /**
- * Las cinco páginas de servicio salen de aquí.
- *
- * Cada bloque se pinta solo si el contenido lo trae, así que una página
- * puede tener «¿qué es un CRM?» y otra no sin que haya cinco componentes
- * casi iguales. El orden de los bloques está pensado como una conversación
- * de venta: primero se reconoce el problema, luego se enseña qué cambia,
- * luego qué se puede construir, luego cuánto cuesta, luego pruebas de que
- * ya se hizo antes, y al final se resuelven las dudas.
+ * Las seis páginas de servicio. Cada bloque se pinta sólo si su contenido lo trae (src/content/servicios.js), en el orden de
+ * una conversación: te reconozco el problema, qué cambia, qué se puede construir, cuánto cuesta, que ya se hizo antes y tus
+ * dudas. Cada servicio tiene su color y su demostración, que se toca.
  */
-
 import { useLocation } from 'react-router-dom';
-import { AlertTriangle, ArrowRight, Check } from 'lucide-react';
-import {
-  Acordeon,
-  BotonPrincipal,
-  BotonSecundario,
-  CabeceraPagina,
-  CierreCTA,
-  Contenedor,
-  Seccion,
-  TarjetaPlan,
-  TarjetaProyecto,
-  TituloSeccion,
-  contactoCon,
-} from '../components/ui';
-import { Reveal } from '../components/reactbits';
-import { Cascada, Cortina, Escala, Lateral, Secuencia } from '../components/motion';
-import {
-  AutomationScreen,
-  CrmScreen,
-  FacturacionScreen,
-  PosScreen,
-  RestauranteScreen,
-  SoftwareScreen,
-  WebsiteScreen,
-} from '../components/mockups/ServiceScreens';
-import { Seo, nodoMigas, nodoPagina, nodoPreguntas, nodoServicio } from '../lib/seo';
-import { PAGINAS_SERVICIO } from '../content/servicios';
-import { PLANES } from '../config/pricing';
-import { PROYECTOS, rutaProyecto } from '../content/proyectos';
-import { RUTAS } from '../config/rutas';
-import NoEncontrada from './NoEncontrada';
+import { Link } from 'react-router-dom';
+import { Alert02Icon } from '@hugeicons/core-free-icons';
 
-/* La maqueta que preside cada página de servicio. Es la misma familia que
-   se usa en las tarjetas de la home, así que el visitante que hizo clic
-   reconoce dónde ha llegado. */
-const MAQUETA_DE = {
-  web: WebsiteScreen,
-  sistemas: PosScreen,
-  crm: CrmScreen,
-  software: SoftwareScreen,
-  restaurantes: RestauranteScreen,
-  facturacion: FacturacionScreen,
+import { Boton, Cabeza, Cierre, Icono, Llega, Pasos, Preguntas, RUTAS, Seccion, contactoCon } from '../components/piezas';
+import { Cambios, Frases, Hoja, Idea, Portadilla } from '../components/piezas/pagina';
+import { Plan } from '../components/piezas/Plan';
+import { Proyecto } from '../components/piezas/Proyecto';
+import { DemoServicio } from '../components/servicios';
+import { PLANES } from '../config/pricing';
+import { PROYECTOS } from '../content/proyectos';
+import { PAGINAS_SERVICIO } from '../content/servicios';
+import { Seo, nodoMigas, nodoPagina, nodoPreguntas, nodoServicio } from '../lib/seo';
+import NoEncontrada from './NoEncontrada';
+import { PALETA_DE } from './paletas';
+
+/* Cómo se acomoda la portada de cada quien, según lo que mide su demostración. */
+const FORMA = { web: 'abajo', sistemas: 'abajo', restaurantes: 'abajo', crm: 'lado', software: 'lado', facturacion: 'lado' };
+/* Los colores por los que pasa la página al bajar, a partir del suyo. */
+const CAMINO = {
+  web: ['brasa', 'cielo', 'uva', 'humo'],
+  sistemas: ['electrico', 'cielo', 'lima', 'humo'],
+  crm: ['uva', 'cielo', 'electrico', 'lima'],
+  software: ['humo', 'cielo', 'lima', 'brasa'],
+  restaurantes: ['lima', 'cielo', 'brasa', 'humo'],
+  facturacion: ['cielo', 'lima', 'electrico', 'humo'],
 };
 
 export default function ServicioDetalle() {
   const { pathname } = useLocation();
-  const pagina = PAGINAS_SERVICIO[pathname];
+  const p = PAGINAS_SERVICIO[pathname];
+  if (!p) return <NoEncontrada />;
 
-  if (!pagina) return <NoEncontrada />;
-
-  const Maqueta = MAQUETA_DE[pagina.id];
-
-  const proyectos = (pagina.proyectos ?? [])
-    .map((slug) => PROYECTOS.find((p) => p.slug === slug))
-    .filter(Boolean);
-
+  const [suya, dos, tres, cuatro] = CAMINO[p.id];
+  const proyectos = (p.proyectos ?? []).map((slug) => PROYECTOS.find((x) => x.slug === slug)).filter(Boolean);
   const grafo = [
-    nodoPagina({ path: pathname, title: pagina.seo.title, description: pagina.seo.description }),
-    nodoMigas(pagina.migas),
-    nodoServicio({
-      id: pagina.id,
-      nombre: pagina.hero.titulo,
-      tipo: pagina.schema.tipo,
-      descripcion: pagina.schema.descripcion,
-      path: pathname,
-    }),
-    /* El FAQPage solo se emite porque las preguntas están visibles en la
-       página. Marcar preguntas que el visitante no ve es justo lo que
-       Google considera abuso del dato estructurado. */
-    ...(pagina.faq?.length ? [nodoPreguntas({ path: pathname, preguntas: pagina.faq })] : []),
+    nodoPagina({ path: pathname, title: p.seo.title, description: p.seo.description }),
+    nodoMigas(p.migas),
+    nodoServicio({ id: p.id, nombre: p.hero.titulo, tipo: p.schema.tipo, descripcion: p.schema.descripcion, path: pathname }),
+    /* Las preguntas se declaran sólo porque están a la vista en la página. */
+    ...(p.faq?.length ? [nodoPreguntas({ path: pathname, preguntas: p.faq })] : []),
   ];
 
   return (
-    /* El acento del servicio se declara una vez aquí, en la raíz de la
-       página, y de él cuelga todo lo que lo use más abajo. Antes solo se le
-       pasaba a `CabeceraPagina`, así que el resto de la página caía en el
-       valor de reserva: las frases de «¿te suena?» pintaban su flecha en azul
-       en las seis páginas, incluida la de páginas web, que es coral. */
-    <div className="pagina-servicio" style={{ '--acento': pagina.acento }}>
-      <Seo
-        title={pagina.seo.title}
-        description={pagina.seo.description}
-        path={pathname}
-        grafo={grafo}
-      />
+    <>
+      <Seo title={p.seo.title} description={p.seo.description} path={pathname} grafo={grafo} />
 
-      <CabeceraPagina
-        migas={pagina.migas}
-        eyebrow={pagina.hero.eyebrow}
-        titulo={pagina.hero.titulo}
-        resalte={pagina.hero.resalte}
-        entrada={pagina.hero.entrada}
-        acento={pagina.acento}
-        /* Aquí la maqueta va viva: está suelta, no dentro de un enlace, y
-           tiene sitio de sobra. Es el único punto de la web donde el
-           visitante puede tocar el servicio en vez de leerlo. */
-        maqueta={Maqueta ? <Maqueta interactivo /> : null}
-        pista={pagina.pista}
+      <Portadilla
+        paleta={PALETA_DE[p.id]}
+        forma={FORMA[p.id]}
+        migas={p.migas}
+        rotulo={p.hero.eyebrow}
+        titulo={p.hero.titulo}
+        resalte={p.hero.resalte}
+        entrada={p.hero.entrada}
+        pieza={<DemoServicio id={p.id} />}
+        pista={p.pista}
         acciones={
           <>
-            <BotonPrincipal to={contactoCon(pagina.hero.servicio)} grande>
-              Cotizar mi proyecto
-            </BotonPrincipal>
-            <BotonSecundario to={RUTAS.proyectos} grande>
-              Ver proyectos
-            </BotonSecundario>
+            <Boton to={contactoCon(p.hero.servicio)} grande>Cotizar mi proyecto</Boton>
+            <Boton to={RUTAS.proyectos} tono="secundario" grande>Ver proyectos</Boton>
           </>
         }
       />
 
-      {/* ---- ¿Qué es? Solo donde la palabra asusta ---- */}
-      {pagina.quees && (
-        <Seccion tono="elevado">
-          <Contenedor ancho="medio">
-            {/* CORTINA. El explicador se descubre tras una máscara: es el
-                primer bloque después de la cabecera y conviene que se lea
-                como que se abre, no como que llega deslizándose. */}
-            <Cortina>
-              <div className="explicador">
-                <h2 className="explicador__titulo">{pagina.quees.titulo}</h2>
-                <p className="explicador__cuerpo">{pagina.quees.cuerpo}</p>
-                <p className="explicador__remate">{pagina.quees.remate}</p>
+      {p.quees && (
+        <Seccion paleta={suya}>
+          <div className="lienzo"><Idea titulo={p.quees.titulo} cuerpo={p.quees.cuerpo} remate={p.quees.remate} /></div>
+        </Seccion>
+      )}
+
+      {p.problemas && (
+        <Seccion paleta={dos}>
+          <div className="lienzo problemas">
+            <Cabeza titulo={p.problemas.titulo} />
+            <Frases items={p.problemas.lista} />
+            {p.problemas.nota && <Llega as="p" className="nota nota--pie">{p.problemas.nota}</Llega>}
+          </div>
+        </Seccion>
+      )}
+
+      {p.beneficios && (
+        <Seccion paleta={tres}>
+          <div className="lienzo">
+            <Cabeza titulo={p.beneficios.titulo} />
+            <Cambios items={p.beneficios.lista} />
+          </div>
+        </Seccion>
+      )}
+
+      {p.ecosistema && (
+        <Seccion paleta={tres}>
+          <div className="lienzo">
+            <Cabeza reparto titulo={p.ecosistema.titulo} entrada={p.ecosistema.entrada} />
+            <Cambios items={p.ecosistema.piezas.map((x) => ({ titulo: x.nombre, cuerpo: x.cuerpo }))} />
+          </div>
+        </Seccion>
+      )}
+
+      {p.capacidades && (
+        <Seccion paleta={tres}>
+          <div className="lienzo">
+            <Cabeza reparto titulo={p.capacidades.titulo} entrada={p.capacidades.entrada} />
+            <Hoja grupos={p.capacidades.grupos} />
+            {p.capacidades.nota && <Llega as="p" className="nota nota--pie">{p.capacidades.nota}</Llega>}
+          </div>
+        </Seccion>
+      )}
+
+      {p.automatizacion && (
+        <Seccion paleta={dos}>
+          <div className="lienzo">
+            <Cabeza ancha titulo={p.automatizacion.titulo} entrada={p.automatizacion.entrada} />
+            <ul className="solas">
+              {p.automatizacion.ejemplos.map((x, i) => <Llega as="li" key={x} i={i % 3}>{x}</Llega>)}
+            </ul>
+          </div>
+        </Seccion>
+      )}
+
+      {(p.remodelacion || p.editable) && (
+        <Seccion paleta={dos}>
+          <div className="lienzo">
+            {p.remodelacion && <Idea titulo={p.remodelacion.titulo} cuerpo={p.remodelacion.cuerpo} remate={p.remodelacion.remate} />}
+            {p.editable && <Idea reves titulo={p.editable.titulo} cuerpo={p.editable.cuerpo} remate={p.editable.remate} />}
+          </div>
+        </Seccion>
+      )}
+
+      {p.proceso && (
+        <Seccion paleta={dos}>
+          <div className="lienzo">
+            <Cabeza titulo={p.proceso.titulo} />
+            <Pasos pasos={p.proceso.pasos} />
+          </div>
+        </Seccion>
+      )}
+
+      {p.aviso && (
+        <Seccion paleta={dos}>
+          <div className="lienzo">
+            <Llega as="aside" className="aviso-claro">
+              <Icono i={Alert02Icon} t={44} trazo={1} />
+              <div>
+                <h2 className="t3">{p.aviso.titulo}</h2>
+                <p className="guia">{p.aviso.cuerpo}</p>
               </div>
-            </Cortina>
-          </Contenedor>
+            </Llega>
+          </div>
         </Seccion>
       )}
 
-      {/* ---- El espejo: te reconozco el problema antes de venderte nada ---- */}
-      {pagina.problemas && (
-        <Seccion>
-          <Contenedor>
-            <TituloSeccion titulo={pagina.problemas.titulo} />
-            {/* SECUENCIA. «¿Esto te suena?» funciona si los problemas van
-                cayendo uno a uno mientras bajas: cada línea es un golpe, y
-                verlos aparecer de golpe los convierte en una lista. */}
-            <Secuencia as="ul" className="problemas" paso={0.045}>
-              {pagina.problemas.lista.map((p) => (
-                <li key={p} className="problemas__item">
-                  <ArrowRight size={16} aria-hidden="true" />
-                  <span>{p}</span>
-                </li>
-              ))}
-            </Secuencia>
-            {pagina.problemas.nota && (
-              <Reveal>
-                <p className="problemas__nota">{pagina.problemas.nota}</p>
-              </Reveal>
-            )}
-          </Contenedor>
-        </Seccion>
-      )}
-
-      {/* ---- Qué cambia ---- */}
-      {pagina.beneficios && (
-        <Seccion tono="elevado">
-          <Contenedor>
-            <TituloSeccion titulo={pagina.beneficios.titulo} />
-            {/* CASCADA. Bloques hermanos del mismo peso: escalonado corto. */}
-            <Cascada className="beneficios" paso={0.055}>
-              {pagina.beneficios.lista.map((b) => (
-                <article key={b.titulo} className="beneficio">
-                  <h3>{b.titulo}</h3>
-                  <p>{b.cuerpo}</p>
-                </article>
-              ))}
-            </Cascada>
-          </Contenedor>
-        </Seccion>
-      )}
-
-      {/* ---- Las piezas del ecosistema (restaurantes) ---- */}
-      {pagina.ecosistema && (
-        <Seccion tono="elevado">
-          <Contenedor>
-            <TituloSeccion titulo={pagina.ecosistema.titulo} entrada={pagina.ecosistema.entrada} />
-            {/* ESCALA. Las piezas del ecosistema son objetos: llegan desde
-                el fondo, no desde abajo. */}
-            <div className="piezas">
-              {pagina.ecosistema.piezas.map((pieza, i) => (
-                <Escala key={pieza.nombre} delay={i * 0.05} desde={0.95}>
-                  <article className="pieza">
-                    <h3>{pieza.nombre}</h3>
-                    <p>{pieza.cuerpo}</p>
-                  </article>
-                </Escala>
-              ))}
+      {p.niveles && (
+        <Seccion paleta={cuatro} id="precios">
+          <div className="lienzo">
+            <Cabeza reparto titulo={p.niveles.titulo} entrada={p.niveles.entrada} />
+            <div className={`planes ${p.niveles.planes.length === 2 ? 'planes--dos' : 'planes--uno'}`}>
+              {p.niveles.planes.map((k, i) => <Plan key={k} plan={PLANES[k]} i={i} detallada servicio={p.hero.servicio} forma={p.niveles.planes.length === 2 ? 'alta' : 'larga'} />)}
             </div>
-          </Contenedor>
+            <Llega as="p" className="nota nota--pie">
+              Todos los precios son un punto de partida y se cierran antes de empezar. <Link className="enlace" to={RUTAS.precios}>Ver todos los precios</Link>
+            </Llega>
+          </div>
         </Seccion>
       )}
 
-      {/* ---- Qué se puede construir ---- */}
-      {pagina.capacidades && (
-        <Seccion>
-          <Contenedor>
-            <TituloSeccion titulo={pagina.capacidades.titulo} entrada={pagina.capacidades.entrada} />
-            {/* LATERAL ALTERNO. Los grupos entran desde lados opuestos:
-                es lo que rompe la monotonía de una página larga sin que
-                ninguna sección tenga que ser distinta de las demás. */}
-            <div className="capacidades">
-              {pagina.capacidades.grupos.map((grupo, i) => (
-                <Lateral key={grupo.nombre} desde={i % 2 ? 'derecha' : 'izquierda'} delay={i * 0.04} distancia={5}>
-                  <article className="capacidad">
-                    <h3 className="capacidad__nombre">{grupo.nombre}</h3>
-                    <ul>
-                      {grupo.items.map((item) => (
-                        <li key={item}>
-                          <Check size={14} aria-hidden="true" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                </Lateral>
-              ))}
-            </div>
-            {pagina.capacidades.nota && (
-              <Reveal>
-                <p className="capacidades__nota">{pagina.capacidades.nota}</p>
-              </Reveal>
-            )}
-          </Contenedor>
-        </Seccion>
-      )}
-
-      {/* ---- Automatización (CRM) ---- */}
-      {pagina.automatizacion && (
-        <Seccion tono="elevado">
-          <Contenedor>
-            <TituloSeccion titulo={pagina.automatizacion.titulo} entrada={pagina.automatizacion.entrada} />
-            {/* SECUENCIA otra vez, y aquí es lo correcto: son reglas de
-                automatización, o sea pasos, y verlas encenderse una tras
-                otra es literalmente lo que hace el sistema del que hablan. */}
-            <Secuencia as="ul" className="ejemplos" paso={0.04}>
-              {pagina.automatizacion.ejemplos.map((e) => (
-                <li key={e} className="ejemplos__item">{e}</li>
-              ))}
-            </Secuencia>
-          </Contenedor>
-        </Seccion>
-      )}
-
-      {/* ---- Remodelar un sitio que ya existe (web) ----
-          Usa el mismo `explicador` que los otros bloques de texto: es una
-          idea más de la misma página, no una sección con reglas propias. */}
-      {pagina.remodelacion && (
-        <Seccion>
-          <Contenedor ancho="medio">
-            <Cortina>
-              <div className="explicador">
-                <h2 className="explicador__titulo">{pagina.remodelacion.titulo}</h2>
-                <p className="explicador__cuerpo">{pagina.remodelacion.cuerpo}</p>
-                <p className="explicador__remate">{pagina.remodelacion.remate}</p>
-              </div>
-            </Cortina>
-          </Contenedor>
-        </Seccion>
-      )}
-
-      {/* ---- Páginas editables (web) ---- */}
-      {pagina.editable && (
-        <Seccion tono="elevado">
-          <Contenedor ancho="medio">
-            <Cortina>
-              <div className="explicador">
-                <h2 className="explicador__titulo">{pagina.editable.titulo}</h2>
-                <p className="explicador__cuerpo">{pagina.editable.cuerpo}</p>
-                <p className="explicador__remate">{pagina.editable.remate}</p>
-              </div>
-            </Cortina>
-          </Contenedor>
-        </Seccion>
-      )}
-
-      {/* ---- Cómo se construye (software) ---- */}
-      {pagina.proceso && (
-        <Seccion>
-          <Contenedor>
-            <TituloSeccion titulo={pagina.proceso.titulo} />
-            <Secuencia as="ol" className="pasos" paso={0.05}>
-              {pagina.proceso.pasos.map((paso, i) => (
-                <li key={paso.titulo} className="paso">
-                  <span className="paso__numero" aria-hidden="true">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <h3>{paso.titulo}</h3>
-                  <p>{paso.cuerpo}</p>
-                </li>
-              ))}
-            </Secuencia>
-          </Contenedor>
-        </Seccion>
-      )}
-
-      {/* ---- Aviso honesto (facturación en restaurantes) ---- */}
-      {pagina.aviso && (
-        <Seccion>
-          <Contenedor ancho="estrecho">
-            {/* El icono lleva clase propia para que el CSS pueda darle su
-                golpe de atención sin depender de `.aviso > svg`, que se
-                rompe en cuanto alguien añade otro icono aquí. Un golpe y
-                quieto: esto es honestidad sobre la facturación, no una
-                alarma, y un triángulo ámbar latiendo en bucle convierte una
-                decisión de negocio en un banner. El `Reveal` que ya trae el
-                bloque no se toca. */}
-            <Reveal>
-              <aside className="aviso">
-                <AlertTriangle size={20} className="aviso__icono" aria-hidden="true" />
-                <div>
-                  <h2 className="aviso__titulo">{pagina.aviso.titulo}</h2>
-                  <p>{pagina.aviso.cuerpo}</p>
-                </div>
-              </aside>
-            </Reveal>
-          </Contenedor>
-        </Seccion>
-      )}
-
-      {/* ---- Precios ---- */}
-      {pagina.niveles && (
-        <Seccion tono="elevado" id="precios">
-          <Contenedor>
-            <TituloSeccion titulo={pagina.niveles.titulo} entrada={pagina.niveles.entrada} />
-            <div className={`planes planes--${pagina.niveles.planes.length}`}>
-              {pagina.niveles.planes.map((clave, i) => (
-                <Escala key={clave} delay={i * 0.07} desde={0.96}>
-                  <TarjetaPlan plan={PLANES[clave]} detallada servicio={pagina.hero.servicio} />
-                </Escala>
-              ))}
-            </div>
-            <Reveal>
-              <p className="planes__pie">
-                Todos los precios son un punto de partida y se cierran antes de empezar.{' '}
-                <a href={RUTAS.precios}>Ver todos los precios</a>
-              </p>
-            </Reveal>
-          </Contenedor>
-        </Seccion>
-      )}
-
-      {/* ---- Prueba ---- */}
       {proyectos.length > 0 && (
-        <Seccion>
-          <Contenedor>
-            <TituloSeccion
-              eyebrow="Trabajo real"
-              titulo="Esto ya lo construimos."
-              resalte="ya lo construimos"
-              entrada="Cada proyecto tiene su caso completo y, cuando está en línea, su enlace para que lo abras."
-            />
-            <div className="rejilla-proyectos">
-              {proyectos.map((p, i) => (
-                <Escala key={p.slug} delay={i * 0.07} desde={0.95}>
-                  <TarjetaProyecto proyecto={p} ruta={rutaProyecto(p.slug)} />
-                </Escala>
-              ))}
+        <Seccion paleta={suya}>
+          <div className="lienzo">
+            <Cabeza reparto rotulo="Trabajo real" titulo="Esto ya lo construimos." resalte="ya lo construimos" entrada="Cada proyecto tiene su caso completo y, cuando está en línea, su enlace para que lo abras." />
+            <div className="proyectos proyectos--salto">
+              {proyectos.map((x, i) => <Proyecto key={x.slug} proyecto={x} i={i % 2} />)}
             </div>
-            <Reveal>
-              <div className="seccion__pie">
-                <BotonSecundario to={RUTAS.proyectos}>Ver todos los proyectos</BotonSecundario>
-              </div>
-            </Reveal>
-          </Contenedor>
+            <Llega className="acciones acciones--pie"><Boton to={RUTAS.proyectos} tono="secundario" grande>Ver todos los proyectos</Boton></Llega>
+          </div>
         </Seccion>
       )}
 
-      {/* ---- Dudas ---- */}
-      {pagina.faq && (
-        <Seccion tono="elevado">
-          <Contenedor ancho="medio">
-            <TituloSeccion titulo="Lo que suelen preguntarnos" resalte="suelen preguntarnos" variante="simple" />
-            <Acordeon items={pagina.faq} />
-          </Contenedor>
+      {p.faq && (
+        <Seccion paleta={dos}>
+          <div className="lienzo lienzo--medio">
+            <Cabeza titulo="Lo que suelen preguntarnos" resalte="suelen preguntarnos" />
+            <Preguntas items={p.faq} />
+          </div>
         </Seccion>
       )}
 
-      <CierreCTA
-        titulo={pagina.cierre.titulo}
-        cuerpo={pagina.cierre.cuerpo}
-        servicio={pagina.cierre.servicio}
-      />
-    </div>
+      <Cierre titulo={p.cierre.titulo} cuerpo={p.cierre.cuerpo} servicio={p.cierre.servicio} />
+    </>
   );
 }

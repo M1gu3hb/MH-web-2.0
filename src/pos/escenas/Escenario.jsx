@@ -22,7 +22,7 @@ export const TABLETA = { ancho: 1194, alto: 834 };
 export const COMPUTADORA = { ancho: 1366, alto: 860 };
 export const TELEFONO = { ancho: 390, alto: 780 };
 
-export function Escenario({ medida = TABLETA, paleta = 'lima', ajustes = null, negocio = null, marco = 'tableta', nav = null, children, className = '', refCaja, inerte = false, etiqueta, guion = null, enMarcha = true, clave, forma, alAcabar }) {
+export function Escenario({ medida = TABLETA, paleta = 'lima', ajustes = null, negocio = null, marco = 'tableta', nav = null, children, className = '', refCaja, inerte = false, etiqueta, guion = null, enMarcha = true, clave, forma, alAcabar, repite = false }) {
   const hueco = useRef(null);
   const mia = useRef(null);
   const [escala, setEscala] = useState(0);
@@ -62,7 +62,10 @@ export function Escenario({ medida = TABLETA, paleta = 'lima', ajustes = null, n
     if (!guion || !demuestra || !enMarcha || !escala || !caja || prefs().movimiento === 'calma') return undefined;
     const corte = new AbortController();
     const mano = crearMano({ caja, cursor: cursor.current, senal: corte.signal, escala: () => caja.getBoundingClientRect().width / ancho, tactil: ancho < 640 });
-    guion(mano).then(() => acaba.current?.()).catch((e) => e.name !== 'AbortError' && console.warn('[demostración]', e)).finally(() => !corte.signal.aborted && mano.esconde());
+    (async () => {
+      do await guion(mano);
+      while (repite && !corte.signal.aborted);
+    })().then(() => acaba.current?.()).catch((e) => e.name !== 'AbortError' && console.warn('[demostración]', e)).finally(() => !corte.signal.aborted && mano.esconde());
     return () => {
       corte.abort();
       mano.esconde();
