@@ -131,4 +131,5 @@ No se tocaron. Hay que decidir qué hacer con cada uno.
 | `/morphiqpos`, módulos | Inventario, citas, compras, portal del cliente y varias sucursales | No tienen pantalla todavía: se dibujaron con las mismas piezas |
 | `/morphiqpos`, portada y giros | Cinco modelos de negocio | En el repo sólo está el de restaurante |
 | `/morphiqpos`, portada | Ocho estilos visuales | No existen con nombre: cada uno es una combinación de ajustes |
+| `/morphiqpos`, «Un día completo» | Las horas del día: 13:02, 13:06, 13:07, 13:41, 22:15 y 22:20 | El restaurante de ejemplo siempre está a las 19:40, y esa hora se lee en el mapa de mesas |
 | `/servicios` | «Cinco frentes» | La misma página enseña seis («Los seis frentes») |
